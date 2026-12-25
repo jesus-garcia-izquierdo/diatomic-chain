@@ -1,0 +1,256 @@
+\parte{5}{Simulaciones}
+\begin{esquema}\begin{tikzpicture}[x=1cm,y=1cm,md/.style={draw=#1,fill=#1!7,rounded corners=1mm,line width=.8pt,inner sep=1.3mm,align=center,font=\sffamily\fontsize{8}{10}\selectfont}]
+\path (0,0) rectangle (27.75,-4.55);
+\node[anchor=north west,draw=pc!60,rounded corners=1mm,line width=.8pt,inner sep=2mm,text width=8.2cm] at (0,0) {\limpio\key{DOS CAMINOS INDEPENDIENTES}\\[1.5mm]
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={draw=gris,rounded corners=1mm,inner sep=1.4mm,align=center}]
+\node(i)at(0,0){estado inicial\\$\vec q(0),\dot{\vec q}(0)$};
+\node[fill=cmod!8,draw=cmod](m)at(3.5,.75){\modo{modos normales}\\solución exacta};
+\node[fill=pc!8,draw=pc](n)at(3.5,-.75){\key{Newton}\\átomo a átomo};
+\node(f)at(6.7,0){$\vec q(t)$};
+\draw[fl](i)--(m);\draw[fl](i)--(n);\draw[fl](m)--(f);\draw[fl](n)--(f);
+\end{tikzpicture}\\[1mm]
+Si coinciden, el resultado no se debe a un error en uno de los dos.};
+\node[anchor=north west,draw=pc!60,rounded corners=1mm,line width=.8pt,inner sep=2mm,text width=17.9cm] at (9.2,0) {\limpio\key{ESTRUCTURA DEL PROGRAMA}\\[1mm]
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[md=tinta](p)at(1.3,0){\textbf{parameters}\\$m_1,m_2,K_1,K_2,a$};
+\node[md=cmod](nm)at(5.9,1.15){\textbf{normal\_modes, monatomic}\\$(\Mm,\Kk)\to\omega_\alpha,\Aa$};
+\node[md=t3](d)at(5.9,0){\textbf{dispersion}\\$\omega_\pm(k)$, $\vec e(k)$, $v_g(k)$};
+\node[md=t3](r)at(5.9,-1.15){\textbf{real\_space}\\anillo de $2N$ átomos};
+\node[md=csim](w)at(11,1.15){\textbf{wavepacket, spectroscopy}\\paquetes, $S(k,\omega)$, $\kappa(\omega)$};
+\node[md=cter](g)at(11,0){\textbf{dos $\to$ thermodynamics}\\$g(\omega)$, $U$, $C_V$, $F$, $S$};
+\node[md=pc](l)at(11,-1.15){\textbf{langevin, observables}\\trayectorias, fluctuaciones};
+\node[md=cter](mo)at(15.9,0){\textbf{models}\\Debye, Einstein};
+\node[md=tinta](fi)at(15.9,1.15){\textbf{simulations/}\\figuras y resultados};
+\draw[fl](p)--(d);\draw[fl](p)--(r.west);\draw[fl](d.east)--(w.south west);\draw[fl](d)--(g);\draw[fl](g)--(mo);\draw[fl](r.north east)--(w.west);
+\draw[fl](w)--(fi);\draw[fl](mo)--(fi);\draw[fl](nm.north)--++(0,.2)-|(fi.north);
+\draw[fl](p.south)--++(0,-1.3)-|(l.south);\draw[fl](l.east)-|(17.55,1.15)--(fi.east);
+\end{tikzpicture}};
+\end{tikzpicture}\end{esquema}
+\vspace{1mm}\autoalto
+\noindent\colesq[108]{\altoesq}{.655}{%
+\begin{blq}{1}{Simulaciones: pregunta y resultado}
+\renewcommand\arraystretch{1.32}\begin{tabular}{@{}r@{\hspace{2mm}}>{\raggedright}p{33mm}>{\raggedright}p{55mm}>{\raggedright\arraybackslash}p{49mm}@{}}
+&\key{Sistema}&\key{Pregunta}&\key{Resultado}\\\hline
+1&dos osciladores&¿quién intercambia energía?&las masas; los modos, no\\
+2&cadena monoatómica&¿qué hace la dispersión con un pulso?&el estrecho pierde el 26\,\% de altura\\
+3&dos ramas&¿coincide Bloch con el anillo completo?&sí, diferencia de $2\times10^{-8}$\\
+4&forma de los modos&¿qué átomo se mueve en cada rama?&en el borde, solo uno de los dos\\
+5&paquetes de ondas&¿a qué velocidad viaja la energía?&a $\dd\omega/\dd k$, con error $<4\times10^{-4}$\\
+6&fuerza en un extremo&¿qué frecuencias atraviesan la cadena?&las bandas; $\kappa_{\max}a=\ln(m_2/m_1)$\\
+7&movimiento térmico&¿se puede medir $\omega(k)$?&sí, con resolución $\delta\omega=0.004$\\
+8&densidad de estados&¿dónde se acumulan los modos?&en los tres bordes de banda\\
+9&calor específico&¿cuánto fallan los modelos?&Debye 11\,\%, combinado 6\,\%\\
+10&baño térmico&¿da la dinámica la estadística correcta?&$C_V=1.996\pm0.025$ (exacto $1.992$)\\
+\end{tabular}
+\end{blq}\vfill
+\begin{blq}{2}{Simulaciones: paquete óptico, atenuación y densidad espectral}
+{\centering\includegraphics[height=37mm]{05_paquetes_c}\hfill\includegraphics[height=37mm]{06_respuesta_forzada_c}\hfill\includegraphics[height=37mm]{07_densidad_espectral_b}\par}
+\end{blq}}\hfill
+\colesq[112]{\altoesq}{.33}{%
+\begin{blq}{3}{Datos: tipos y motivo}
+\key{dataclass inmutable}: parámetros y modos. No pueden cambiar a mitad de un cálculo.\\
+\key{ndarray float64}: $k$, $\omega$, $T$, $\vec q$. Se opera con el vector entero, sin bucles.\\
+\key{ndarray complex128}: $\hat D(k)$, $C(k)$. Módulo y fase de cada onda en un solo número.\\
+\key{ndarray float32}: velocidades de las trayectorias. Es el objeto más grande y basta con 7 cifras.\\
+\key{dict, archivo JSON}: resultados de cada simulación.
+\end{blq}\vfill
+\begin{blq}{4}{Algoritmo de Verlet: un paso}
+\[\vec v\mathrel{+}=\tfrac{\delta t}2\vec a(\vec q),\ \ \vec q\mathrel{+}=\delta t\,\vec v,\ \ \vec v\mathrel{+}=\tfrac{\delta t}2\vec a(\vec q)\]
+El error de la energía está acotado. Las frecuencias se desvían en una fracción $(\omega\,\delta t)^2/24$.
+\end{blq}\vfill
+\begin{blq}{5}{Ecuación de Langevin: baño térmico}
+\[m\ddot q=F-\gamma m\dot q+\sqrt{2m\gamma\kB T}\,\xi(t)\]
+La fricción quita la energía que el ruido devuelve.
+\mini{.62}{10_langevin_a}
+\end{blq}}
+\clearpage\begin{multicols}{3}
+\concepto{sim}{Simulación}
+\definicion
+Una \key{simulación} es el cálculo numérico de la evolución o de las propiedades de un modelo. Aquí se usa para comprobar la teoría: cada resultado de los temas anteriores se obtiene de nuevo por un camino que no utiliza la fórmula que se pone a prueba.
+
+\elementos{Programa, datos y salida}
+El programa está escrito en Python y se divide en una biblioteca, \texttt{diatomic\_chain}, con las funciones físicas, y diez archivos en \texttt{simulations} que las usan. El punto de partida es siempre el objeto \texttt{ChainParameters}, que reúne masas, muelles y parámetro de red. Los tipos de datos y el motivo de cada uno están en el esquema del tema.
+
+\ejemplo{Ejecución}
+Se necesita Python 3.10 o posterior con \texttt{numpy}, \texttt{scipy} y \texttt{matplotlib}. Desde la carpeta del repositorio:
+
+\smallskip\noindent{\small\ttfamily pip install -r requirements.txt\\
+python tests/run\_tests.py\\
+python simulations/run\_all.py}
+
+\smallskip\noindent La primera orden instala las bibliotecas, la segunda ejecuta 38 comprobaciones frente a resultados exactos y la tercera repite las diez simulaciones en dos o tres minutos. Cada una guarda sus números en \texttt{results} y sus figuras en \texttt{figures}.
+
+\propiedades{Comprobación independiente}
+Los caminos alternativos son tres: integrar las ecuaciones de Newton átomo a átomo, diagonalizar la cadena completa sin aplicar la simetría y resolver un sistema lineal a frecuencia fija. Las simulaciones 1 a 4, 8 y 9 corresponden a las figuras de los temas anteriores. En este se explican las demás.
+
+\conexiones
+Parte de las ecuaciones de movimiento de la \verc{matriz} antes de introducir los modos. Como la mayor parte de los cálculos las integra en el tiempo, se describe primero el algoritmo.
+
+\preguntas
+\preg{¿Cómo se cambia la cadena que se simula?}{Con las masas y los muelles de \texttt{REF} en el archivo \texttt{simulations/common.py}. Todas las simulaciones de la cadena diatómica los leen de ahí.}
+
+\concepto{verlet}{Algoritmo de Verlet}
+\definicion
+El \key{algoritmo de Verlet con velocidades} es un método para integrar las ecuaciones de Newton en pasos de tiempo pequeños. Se elige porque conserva la energía durante tiempos muy largos.
+
+\elementos{Paso de tiempo}
+Cada paso de duración $\delta t$ consta de medio cambio de velocidad, un cambio de posición y otro medio cambio de velocidad con las fuerzas nuevas:
+\begin{equation}
+\begin{aligned}
+\vec v_{i+1/2}&=\vec v_i+\tfrac{\delta t}2\,\vec a(\vec q_i),\\
+\vec q_{i+1}&=\vec q_i+\delta t\,\vec v_{i+1/2},\\
+\vec v_{i+1}&=\vec v_{i+1/2}+\tfrac{\delta t}2\,\vec a(\vec q_{i+1}).
+\end{aligned}
+\end{equation}
+
+\propiedades{Error en la frecuencia}
+Aplicado a un oscilador de frecuencia $\omega$, da otra oscilación armónica de frecuencia
+\begin{equation}\label{eq:desfase}
+\omega'\simeq\omega\left[1+\frac{(\omega\,\delta t)^2}{24}\right].
+\end{equation}
+La energía no crece ni decae, y el único efecto es un pequeño desfase que se acumula. Con $\delta t=0.01$ y $\omega=1.6$, tras $t=600$ es de $0.01$ rad.
+
+\conexiones
+No usa ningún resultado de \verc{modo}, y por eso sirve para comprobarlos. La primera aplicación es seguir un paquete de ondas.
+
+\preguntas
+\preg{¿Cómo de grande puede ser $\delta t$?}{Debe cumplir $\omega\,\delta t<2$ para la frecuencia más alta, o la solución crece sin límite. En la práctica se toma mucho menor, para que el desfase sea despreciable.}
+
+\concepto{simpaquete}{Simulación de un paquete de ondas}
+\definicion
+La \key{simulación de un paquete de ondas} sigue la energía de un paquete a lo largo de la cadena para medir su velocidad y compararla con $\dd\omega/\dd k$.
+
+\elementos{Estado inicial y posición de la energía}
+En una cadena de 400 celdas se construye un estado formado solo por modos de una rama, con amplitudes gaussianas en torno a $k_0$:
+\begin{equation}
+u_{s,n}(0)=\Ree\sum_k\ee^{-(k-k_0)^2/4\sigma_k^2}\,\frac{e_s(k)}{\sqrt{m_s}}\,\ee^{\ii k(na-x_0)}.
+\end{equation}
+Con él se integran las ecuaciones de Newton. En cada instante se calcula la energía de cada celda, repartiendo a medias la de los muelles que unen dos celdas, y la posición media de la energía. La pendiente de esa posición frente al tiempo es la velocidad medida.
+
+\begin{cuidado}
+Un autovector queda definido salvo una fase, y el algoritmo de diagonalización devuelve una distinta para cada $k$. Al sumar ondas con fases arbitrarias no se forma ningún paquete. Antes de sumar se fija la fase haciendo real y positiva la componente de mayor peso en la rama.
+\end{cuidado}
+
+\gfig{05_paquetes_a}{Desplazamiento de los átomos ligeros en dos instantes, para un paquete acústico con $k_0=0.3\pi/a$.}
+
+\propiedades{Velocidad medida en cada rama}
+El paquete acústico de $k_0=0.7\pi/a$ avanza a $0.2995$, frente a $v_g=0.3000$, mientras que las crestas van a $v_f=0.377$. El óptico de $k_0=0.6\pi/a$ se mueve hacia la izquierda, a $-0.1558$, mientras sus crestas avanzan hacia la derecha a $0.834$.
+
+\gfig{05_paquetes_b}{Energía por celda de un paquete acústico en función de la posición y del tiempo, con las rectas de velocidad de grupo y de fase.}
+
+\gfig{05_paquetes_c}{Lo mismo para un paquete óptico. La energía va hacia la izquierda y las crestas hacia la derecha.}
+
+Al repetir la medida para nueve valores de $k_0$ en cada rama, la diferencia máxima con $\dd\omega/\dd k$ es de $3\times10^{-4}$.
+
+\gfig{05_paquetes_d}{Velocidad medida para distintos $k_0$ y derivada de $\omega(k)$.}
+
+\conexiones
+Comprueba la velocidad de grupo del \verc{paquete} y su signo en la \verc{optica}. En lugar de un estado inicial se puede aplicar una fuerza y observar qué llega al otro lado.
+
+\preguntas
+\preg{¿Por qué se sigue la energía y no el máximo del desplazamiento?}{Porque las crestas se mueven dentro del paquete con otra velocidad y el máximo salta de una a otra. La energía varía de forma suave.}
+
+\concepto{simfuerza}{Simulación de la respuesta forzada}
+\definicion
+La \key{simulación de la respuesta forzada} aplica una fuerza periódica en un extremo de la cadena y mide la amplitud que llega a cada celda. Indica qué frecuencias se transmiten.
+
+\elementos{Fuerza, cadena abierta y zona absorbente}
+Se aplica $\ee^{-\ii\omega t}$ al primer átomo de una cadena abierta de 120 celdas y se resuelve el estado estacionario con~\eqref{eq:resp} para 1100 frecuencias. En una cadena finita la onda se reflejaría en el otro extremo. Para evitarlo, las últimas 70 celdas llevan una fricción que aumenta poco a poco y absorbe la onda sin devolverla, de modo que la cadena se comporta como si fuera semiinfinita.
+
+\propiedades{Transmisión y atenuación}
+En las dos bandas la amplitud que llega a la celda 40 es la misma que en el origen. En la banda prohibida cae hasta $10^{-12}$, y por encima de $\omega_+(0)$ mucho más.
+
+\gfig{06_respuesta_forzada_a}{Amplitud en la celda 40 respecto a la primera.}
+
+\gfig{06_respuesta_forzada_b}{Amplitud a lo largo de la cadena para una frecuencia de cada zona. Las curvas de las dos bandas se superponen.}
+
+De la pendiente en escala logarítmica se obtiene $\kappa(\omega)$, que coincide con~\eqref{eq:kappa}. Su máximo en la banda prohibida es $\kappa a=0.693$, es decir, $\ln2$, como predice~\eqref{eq:ln} para $m_2/m_1=2$. La amplitud se divide por dos en cada celda y la vibración penetra unas $1.4$ celdas.
+
+\gfig{06_respuesta_forzada_c}{Coeficiente de atenuación, ajustado a la simulación y calculado con el número de onda complejo.}
+
+\conexiones
+Aplica la \verc{forzada} a la cadena y confirma la \verc{evanescente}. Con una fuerza se exploran las frecuencias de una en una. El movimiento térmico permite obtenerlas todas a la vez.
+
+\preguntas
+\preg{¿Tiene alguna aplicación este filtrado?}{Es el principio de los metamateriales acústicos, estructuras periódicas diseñadas para que su banda prohibida coincida con las vibraciones que se quieren bloquear.}
+
+\concepto{espectral}{Densidad espectral}
+\definicion
+La \key{densidad espectral} $S(k,\omega)$ es la intensidad con la que aparece cada pareja de número de onda y frecuencia en el movimiento de los átomos. Permite medir la relación de dispersión en una trayectoria, sin diagonalizar nada.
+
+\elementos{Transformada en el espacio y en el tiempo}
+Si $v_{s,n}(t)$ es la velocidad del átomo $s$ de la celda $n$,
+\begin{equation}
+S(k,\omega)=\sum_sm_s\Big\langle\Big|\sum_n\!\int\!v_{s,n}(t)\,\ee^{-\ii(kna-\omega t)}\dd t\Big|^2\Big\rangle .
+\end{equation}
+El programa genera 24 estados iniciales de 256 átomos según la distribución canónica clásica, integra cada uno con Newton y promedia.
+
+\gfig{07_densidad_espectral_a}{Densidad espectral obtenida de las trayectorias, en escala logarítmica.}
+
+\propiedades{Intensidad sobre las ramas}
+A temperatura $T$ todos los modos están excitados a la vez y el movimiento de un átomo parece desordenado. Pero un modo de número de onda $k$ solo oscila a $\omega_\pm(k)$, luego $S$ es nula salvo en las dos curvas. El máximo en cada $k$ se separa de $\omega_\pm(k)$ como mucho $0.0024$, menos que la resolución $\delta\omega=0.0038$ que permite la duración de la trayectoria. La intensidad dentro de la banda prohibida es $2\times10^{-7}$ del total.
+
+\gfig{07_densidad_espectral_b}{El mismo resultado con $\omega_\pm(k)$ superpuesta.}
+
+Por equipartición todos los modos tienen la misma energía media, y la suma de $S$ sobre $k$ es proporcional a la densidad de estados.
+
+\gfig{07_densidad_espectral_c}{Suma de $S$ sobre $k$, normalizada a dos modos por celda, y densidad de estados exacta.}
+
+\conexiones
+Es la magnitud que se obtiene al medir la \verc{dispersion} con neutrones, y su suma da la \verc{densidad}. Las trayectorias empleadas parten de un estado térmico pero están aisladas. Para estudiar el equilibrio hay que añadir el baño.
+
+\preguntas
+\preg{¿De qué depende la resolución en frecuencia?}{De la duración total: $\delta\omega=2\pi/t_{\text{total}}$. Para distinguir dos frecuencias próximas hay que observar hasta que se desfasen.}
+
+\concepto{langevin}{Ecuación de Langevin}
+\definicion
+La \key{ecuación de Langevin} es la ecuación de movimiento de un sistema en contacto con un baño térmico, en la que el efecto del entorno se representa con una fricción y una fuerza aleatoria. Hace falta porque una cadena armónica aislada conserva la energía de cada modo y nunca alcanza el equilibrio por sí sola.
+
+\elementos{Fricción y ruido}
+\begin{formula}{Ecuación de Langevin}
+\begin{equation}
+m_i\ddot q_i=F_i-\gamma m_i\dot q_i+\sqrt{2m_i\gamma\kB T}\;\xi_i(t)
+\end{equation}
+\end{formula}
+$\xi_i$ es un ruido blanco de varianza unidad y $\gamma$ el coeficiente de fricción. Los dos términos están relacionados por el teorema de fluctuación-disipación: la energía que la fricción quita es, en promedio, la que el ruido devuelve, y la temperatura que resulta es $T$.
+
+\propiedades{Calor específico a partir de fluctuaciones}
+En la colectividad canónica la varianza de la energía da el calor específico sin variar la temperatura,
+\begin{equation}\label{eq:fluc}
+\langle E^2\rangle-\langle E\rangle^2=\kB T^2\,C_V .
+\end{equation}
+Con 64 celdas y $\kB T=0.5$, $1$ y $1.5$ se obtiene $C_V/N\kB=1.956\pm0.023$, $1.996\pm0.025$ y $1.996\pm0.024$. El valor exacto del anillo clásico es $2-1/2N=1.992$.
+
+\gfig{10_langevin_a}{Distribución de la energía a tres temperaturas, en unidades de la desviación típica exacta.}
+
+\ejemplo{Desplazamiento relativo}
+La distancia entre dos átomos separados $r$ celdas fluctúa como~\eqref{eq:orden} para $r$ pequeño, y se curva porque la cadena está cerrada. En un anillo $r$ y $N-r$ son la misma separación, y la varianza es $2r(1-r/N)\kB T/K$.
+
+\gfig{10_langevin_b}{Desplazamiento cuadrático medio entre dos átomos separados $r$ celdas.}
+
+\ejemplo{Fluctuación de un enlace}
+La versión clásica se anula a $T=0$ y la cuántica no: conserva $0.545\,\hbar/\sqrt{Km_1}$ por el movimiento de punto cero.
+
+\gfig{10_langevin_c}{Fluctuación cuadrática de la longitud de un enlace.}
+
+\conexiones
+Los tres valores de $C_V$ coinciden porque la simulación es clásica: reproduce la ley de Dulong-Petit del \verc{calor}, no la congelación de los modos, que es un efecto cuántico. Con este resultado quedan comprobadas por separado la dinámica y la estadística de la cadena.
+
+El límite de todo el tratamiento es la aproximación armónica de \verc{pequena}. Si se conservan los términos cúbicos de $U$, los modos dejan de ser independientes e intercambian energía. De ellos dependen la dilatación térmica, la vida media de los fonones y la resistencia térmica de un cristal, que en la cadena armónica no existen.
+
+\preguntas
+\preg{¿Afecta el valor de $\gamma$ al resultado?}{A los promedios de equilibrio, no. Determina cuánto tarda la cadena en llegar a él, del orden de $1/\gamma$, y por tanto el error estadístico para una duración dada.}
+
+\begin{cadena}[Síntesis del tema]
+Ecuaciones de Newton \flecha Verlet \flecha paquete: $v_g$ \flecha fuerza en un extremo: bandas y $\kappa$ \flecha movimiento térmico: $S(k,\omega)$ \flecha baño: fluctuaciones y $C_V$ \flecha acuerdo con la solución por modos.
+\end{cadena}
+
+\anexo
+\ejer{1. Elección del paso de tiempo.} Se quiere que el desfase tras $t=1000$ sea menor que $0.05$ rad para la frecuencia más alta, $\omega=1.73$. De~\eqref{eq:desfase}, $\omega t(\omega\,\delta t)^2/24<0.05$ da $(\omega\,\delta t)^2<6.9\times10^{-4}$ y $\delta t<0.015$.
+
+\ejer{2. Grosor de un filtro.} Con $m_2/m_1=3$, la atenuación máxima es $\kappa a=\ln3=1.10$. Para reducir la amplitud mil veces hacen falta $\ln1000/\ln3=6.3$, es decir, 7 celdas. Con $m_2/m_1=1.1$ serían 73.
+
+\ejer{3. Término $1/2N$ en el calor específico.} El anillo tiene $2N$ energías cinéticas cuadráticas y $2N$ muelles, pero las elongaciones suman cero al cerrar el anillo y solo $2N-1$ son independientes. Por equipartición, $C_V=\frac12\kB(4N-1)$, que por celda es $2\kB-\kB/2N$.
+
+\ejer{4. Resolución de una medida.} Dos modos de la rama óptica difieren en $\Delta\omega=0.01$. Para separarlos se necesita $2\pi/t<0.01$, es decir, $t>630$. Las trayectorias de la simulación duran $1638$, y su resolución es $2\pi/1638=0.0038$.
+\end{multicols}

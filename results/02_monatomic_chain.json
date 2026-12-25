@@ -1,0 +1,8 @@
+{
+  "ring_vs_formula_max_diff": 8.881784197001252e-16,
+  "fft_vs_newton_max_diff": 1.0445685330262577e-05,
+  "peak_kept_sigma_2": 0.7374978947178467,
+  "dx_dk_sigma_2": 0.4999999999999999,
+  "peak_kept_sigma_14": 0.9999309263739726,
+  "dx_dk_sigma_14": 0.49999999999999994
+}

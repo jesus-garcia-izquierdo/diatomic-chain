@@ -1,0 +1,292 @@
+\parte{3}{La cadena diatómica}
+\begin{esquema}\begin{tikzpicture}[x=1cm,y=1cm]
+\path (0,0) rectangle (27.75,-3.5);
+\node[anchor=north west,draw=pc!60,fill=pc!4,rounded corners=1mm,line width=.8pt,inner sep=2mm,text width=11.4cm] (a) at (0,0) {\limpio\key{CADENA DIATÓMICA}: masas $m_1<m_2$ alternadas, muelles $K$\\[1mm]
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[csim!14](1,-.75)rectangle(4,.75);
+\muelle{0}{1.6}{0}\muelle{1.9}{3.2}{0}\muelle{3.65}{4.95}{0}\muelle{5.25}{6.55}{0}\muelle{7}{8.3}{0}\muelle{8.6}{9.9}{0}
+\ligera{1.75}{0}\pesada{3.42}{0}\ligera{5.1}{0}\pesada{6.78}{0}\ligera{8.45}{0}
+\node at(1.75,.45){$u_{1,n}$};\node at(3.42,.47){$u_{2,n}$};\node at(5.2,.45){$u_{1,n+1}$};\node at(6.9,.47){$u_{2,n+1}$};\node at(2.55,-.5){celda $n$};
+\draw[<->](1.75,-.95)--(5.1,-.95)node[midway,below]{$a=2\ell_0$};
+\end{tikzpicture}};
+\node[caja,anchor=west,text width=6.1cm] (b) at (12.8,-.85) {\textbf{Entre celdas}: simetría de traslación\\la fase $\ee^{\ii ka}$, con \mbox{$-\pi/a<k\le\pi/a$}};
+\node[caja,anchor=west,text width=6.1cm] (c) at (12.8,-2.55) {\textbf{Dentro de la celda}: dos átomos\\dos amplitudes $e_1$, $e_2$ por determinar};
+\node[caja=pc,fill=pc!7,anchor=west,text width=6.3cm] (d) at (21,-1.7) {\key{Un problema $2\times2$ por cada $k$}\\[1pt]\mbox{$\hat D(k)\,\vec e=\omega^2\vec e$}\\$N$ valores de $k$ por 2 ramas: $2N$ modos};
+\draw[fl](a.east|-b.west)--(b.west);\draw[fl](a.east|-c.west)--(c.west);\draw[fl](b.east)--(d.west);\draw[fl](c.east)--(d.west);
+\end{tikzpicture}\end{esquema}
+\vspace{1mm}\autoalto
+\noindent\colesq[125]{\altoesq}{.325}{%
+\begin{blq}{1}{Red con base: teorema de Bloch}
+Trasladar $\ell_0$ cambia una masa por otra y ya no es simetría. Trasladar $a$ sí.
+\[u_{s,n}=\frac{e_s}{\sqrt{m_s}}\,\ee^{\ii(kna-\omega t)}\]
+\end{blq}\vfill
+\begin{blq}{2}{Matriz dinámica: elementos}
+\[\hat D=\begin{pmatrix}\dfrac{2K}{m_1}&-\dfrac{K(1+\ee^{-\ii ka})}{\sqrt{m_1m_2}}\\[2.5mm]-\dfrac{K(1+\ee^{\ii ka})}{\sqrt{m_1m_2}}&\dfrac{2K}{m_2}\end{pmatrix}\]
+Diagonal: cada átomo con los vecinos fijos. Fuera de ella: acoplamiento entre los dos.
+\end{blq}\vfill
+\begin{blq}{3}{Rama: relación de dispersión}
+\[\fm{\omega_\pm^2=\frac K\mu\pm K\sqrt{\frac1{\mu^2}-\frac{4}{m_1m_2}\sin^2\!\frac{ka}2}}\]
+con $1/\mu=1/m_1+1/m_2$.\\[1.5mm]
+\centering\renewcommand\arraystretch{1.3}\begin{tabular}{@{}lll@{}}&$k\to0$&$k=\pi/a$\\\hline
+\acu{acústica}&$v_s|k|$&$\sqrt{2K/m_2}$\\\opt{óptica}&$\sqrt{2K/\mu}$&$\sqrt{2K/m_1}$\\\end{tabular}\par
+\end{blq}}\hfill
+\colesq[125]{\altoesq}{.325}{%
+\begin{blq}{4}{Ramas acústica y óptica: forma}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[eje](-3.5,0)--(3.8,0)node[above]{$k$};\draw[eje](0,0)--(0,4.6)node[right]{$\omega$};
+\fill[black!9](-3.1,2.2)rectangle(3.1,3.11);\node at(0,2.65){frecuencias prohibidas};
+\draw[cur,cacu]plot[domain=-180:180,samples=90]({3.1*\x/180},{2.2*sqrt(1.5-sqrt(2.25-2*sin(\x/2)^2))});
+\draw[cur,copt]plot[domain=-180:180,samples=90]({3.1*\x/180},{2.2*sqrt(1.5+sqrt(2.25-2*sin(\x/2)^2))});
+\draw[gui](0,0)--(2.2,2.0);\node[gris]at(1.95,.75){$v_s|k|$};\draw[gris,line width=.4pt](1.6,.95)--(1.2,1.1);
+\node[below]at(-3.1,0){$-\pi/a$};\node[below]at(3.1,0){$\pi/a$};
+\node at(2.3,4.05){\opt{óptica}};\node at(-2.75,.8){\acu{acústica}};
+\end{tikzpicture}\end{adjustbox}\par
+\end{blq}\vfill
+\begin{blq}{5}{Ramas acústica y óptica: movimiento}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y/\c/\t/\r/\da/\db/\dc/\dd in {0/cacu/{$k\to0$}/{$u_2=u_1$}/.55/.55/.55/.55,-.85/cacu/{$k=\pi/a$}/{$u_1=0$}/0/.55/0/-.55,-1.7/copt/{$k=0$}/{$m_1u_1=-m_2u_2$}/.55/-.3/.55/-.3,-2.55/copt/{$k=\pi/a$}/{$u_2=0$}/.55/0/-.55/0}{
+\node[anchor=east,text=\c]at(-.3,\y){\t};\draw[gris!60](0,\y-.1)--(4.2,\y-.1);
+\draw[\c,fill=white,line width=1pt](.4,\y-.1)circle(.13);\fill[\c](1.5,\y-.1)circle(.19);\draw[\c,fill=white,line width=1pt](2.6,\y-.1)circle(.13);\fill[\c](3.7,\y-.1)circle(.19);
+\foreach \px/\d in {.4/\da,1.5/\db,2.6/\dc,3.7/\dd}{\ifdim\d pt=0pt\else\draw[->,\c,line width=.8pt](\px,\y+.22)--++(\d,0);\fi}
+\node[anchor=west]at(4.3,\y){\r};}
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+Con cargas opuestas, el modo óptico de $k=0$ es un dipolo oscilante y absorbe luz.
+\end{blq}}\hfill
+\colesq[125]{\altoesq}{.325}{%
+\begin{blq}{6}{Rama acústica: velocidad del sonido}
+\[v_s=a\sqrt{\frac K{2(m_1+m_2)}}\]
+Masa total de la celda y dos muelles en serie.
+\end{blq}\vfill
+\begin{blq}{7}{Banda prohibida: origen}
+Con $m_1=m_2$ las ramas son la monoatómica plegada y se tocan en $k=\pi/a$. La diferencia de masas acopla esos dos modos y los separa:
+\[\omega_\pm^2=\underbrace{K\Big(\frac1{m_1}+\frac1{m_2}\Big)}_{\text{media}}\pm\underbrace{K\Big(\frac1{m_1}-\frac1{m_2}\Big)}_{\text{acoplamiento }K'}\]
+Es la hibridación con $k_1=k_2$. Con masas iguales no hay banda prohibida.
+\end{blq}\vfill
+\begin{blq}{8}{Onda evanescente: atenuación}
+Si $\omega$ está prohibida, $k=\pi/a+\ii\kappa$ y $u_n\propto(-1)^n\ee^{-\kappa na}$.\\[1mm]
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[eje](0,0)--(6.6,0)node[below left]{$na$};\draw[eje](0,-1.05)--(0,1.25)node[right]{$u_n$};
+\draw[gui]plot[domain=0:6,samples=40](\x,{exp(-\x/1.7)});\draw[gui]plot[domain=0:6,samples=40](\x,{-exp(-\x/1.7)});
+\foreach \n in {0,...,9}{\draw[pc,line width=.8pt](\n*.65,0)--(\n*.65,{exp(-\n*.65/1.7)*(1-2*mod(\n,2))});\fill[pc](\n*.65,{exp(-\n*.65/1.7)*(1-2*mod(\n,2))})circle(.085);}
+\node at(4.6,.75){\fm{\kappa_{\max}a=\ln(m_2/m_1)}};
+\end{tikzpicture}\end{adjustbox}\par
+\end{blq}}
+\clearpage\begin{multicols}{3}
+\concepto{red}{Red con base}
+\definicion
+Una \key{red con base} es un cristal formado por la repetición de una celda que contiene más de un átomo. La cadena diatómica es la más sencilla: dos masas $m_1<m_2$ alternadas, separadas una distancia $\ell_0$ y unidas por muelles iguales $K$.
+
+\elementos{Celda unidad y base}
+La traslación de $\ell_0$ lleva cada masa ligera a la posición de una pesada. El operador que la representa no conmuta con $\Mm$ y deja de ser una simetría. La traslación más corta que deja igual la cadena es $a=2\ell_0$. El cristal se describe con una \key{celda unidad} de longitud $a$ y una \key{base} de dos átomos, $s=1,2$. El desplazamiento del átomo $s$ de la celda $n$ es $u_{s,n}$.
+
+\propiedades{Teorema de Bloch}
+El argumento de simetría se aplica igual, pero de celda en celda. Al pasar de la celda $n$ a la $n+1$ el modo solo adquiere una fase $\ee^{\ii ka}$. Dentro de la celda la simetría no dice nada, y quedan dos amplitudes por determinar:
+\begin{formula}{Teorema de Bloch}
+\begin{equation}\label{eq:bloch}
+u_{s,n}(t)=\frac{e_s}{\sqrt{m_s}}\;\ee^{\ii(kna-\omega t)}
+\end{equation}
+\end{formula}
+El factor $1/\sqrt{m_s}$ es el cambio $\vec e=\Mm^{1/2}\vec A$ de~\eqref{eq:D}, y hace que la matriz del problema sea hermítica. La zona de Brillouin es ahora $-\pi/a<k\le\pi/a$, la mitad que con una sola masa.
+
+\conexiones
+Generaliza la \verc{onda}, que es el caso de un átomo por celda. La \verc{brillouin} se reduce a la mitad, pero en cada $k$ hay dos modos, de modo que el número total se conserva. Para hallarlos se escribe la ecuación de movimiento dentro de la celda.
+
+\preguntas
+\preg{¿Importa qué dos átomos se eligen como celda?}{No. Elegir el par contiguo cambia la fase relativa de $e_1$ y $e_2$, pero no las frecuencias ni el movimiento de los átomos.}
+
+\concepto{matriz}{Matriz dinámica}
+\definicion
+La \key{matriz dinámica} $\hat D(k)$ es la matriz cuyos autovalores son los cuadrados de las frecuencias de los modos con número de onda $k$. Su tamaño es el número de átomos por celda, no el del cristal.
+
+\elementos{Ecuaciones de la celda}
+Cada átomo está unido a sus dos vecinos, que son siempre de la otra clase:
+\begin{equation}\label{eq:diat}
+\begin{aligned}
+m_1\ddot u_{1,n}&=-K(2u_{1,n}-u_{2,n}-u_{2,n-1}),\\
+m_2\ddot u_{2,n}&=-K(2u_{2,n}-u_{1,n}-u_{1,n+1}).
+\end{aligned}
+\end{equation}
+Al sustituir~\eqref{eq:bloch}, los átomos de las celdas contiguas aportan un factor $\ee^{\pm\ii ka}$ y la dependencia en $n$ desaparece. Queda $\hat D(k)\,\vec e=\omega^2\vec e$ con
+\begin{equation}\label{eq:Dk}
+\hat D(k)=\begin{pmatrix}\dfrac{2K}{m_1}&-\dfrac{K(1+\ee^{-\ii ka})}{\sqrt{m_1m_2}}\\[3mm]-\dfrac{K(1+\ee^{\ii ka})}{\sqrt{m_1m_2}}&\dfrac{2K}{m_2}\end{pmatrix}.
+\end{equation}
+
+\propiedades{Traza, determinante y número de modos}
+La suma de los dos autovalores es la traza, $2K/\mu$, con la masa reducida $1/\mu=1/m_1+1/m_2$, y no depende de $k$. Su producto es el determinante:
+\begin{equation}\label{eq:det}
+\omega_+^2\,\omega_-^2=\frac{2K^2(1-\cos ka)}{m_1m_2}=\frac{4K^2}{m_1m_2}\sin^2\frac{ka}2 .
+\end{equation}
+La matriz de tamaño $2N$ se ha dividido en $N$ bloques de tamaño $2$, uno por cada $k$ permitido, y hay $2N$ modos en total.
+
+\conexiones
+Es la matriz $\hat D$ de \verc{modo}, escrita en la base de ondas planas. Con su traza y su determinante la ecuación de segundo grado se resuelve de inmediato, y cada solución es una rama.
+
+\preguntas
+\preg{¿Qué tamaño tendría en un cristal de tres dimensiones?}{$3p\times3p$ con $p$ átomos por celda, porque cada átomo se mueve en tres direcciones. Resultan $3p$ ramas: 3 acústicas y $3p-3$ ópticas.}
+
+\concepto{rama}{Rama}
+\definicion
+Una \key{rama} es cada una de las curvas continuas $\omega(k)$ que forman la relación de dispersión de un cristal con base. La cadena diatómica tiene dos.
+
+\elementos{Ramas inferior y superior}
+La ecuación $\det(\hat D-\omega^2)=0$ es de segundo grado en $\omega^2$ y sus soluciones son
+\begin{formula}{Relación de dispersión de la cadena diatómica}
+\begin{equation}\label{eq:disp}
+\omega_\pm^2(k)=\frac K\mu\pm K\sqrt{\frac1{\mu^2}-\frac4{m_1m_2}\sin^2\frac{ka}2}
+\end{equation}
+\end{formula}
+El signo menos da la \acu{rama acústica} y el signo más la \opt{rama óptica}.
+
+\gfig{03_dispersion_a}{Las dos ramas para $m_2/m_1=2$ y las frecuencias de un anillo de 24 átomos, obtenidas al diagonalizar las matrices $24\times24$ sin usar la simetría.}
+
+\propiedades{Valores en el centro y en el borde}
+Como la traza no depende de $k$, si una rama sube la otra baja. Las dos fórmulas exactas y las frecuencias del anillo completo coinciden con una diferencia de $2\times10^{-8}$. Los valores extremos son
+\fig{\small\renewcommand\arraystretch{1.35}\begin{tabular}{lll}\toprule&$k\to0$&$k=\pi/a$\\\midrule
+\acu{Acústica}&$v_s|k|$&$\sqrt{2K/m_2}$\\\opt{Óptica}&$\sqrt{2K/\mu}$&$\sqrt{2K/m_1}$\\\bottomrule\end{tabular}}{Frecuencias de las dos ramas en el centro y en el borde de la zona.}
+
+\conexiones
+Las ramas son la \verc{dispersion} de una red con base. Cada una corresponde a un tipo de movimiento distinto, que se estudia por separado: primero la acústica y después la óptica.
+
+\preguntas
+\preg{¿Pueden cruzarse las dos ramas?}{No si $m_1\ne m_2$. La raíz de~\eqref{eq:disp} se anularía solo con $(m_1+m_2)^2=4m_1m_2\sin^2(ka/2)$, que exige masas iguales y $k=\pi/a$.}
+
+\concepto{acustica}{Rama acústica}
+\definicion
+La \key{rama acústica} es la rama cuya frecuencia se anula cuando $k\to0$. En ella los dos átomos de la celda se mueven en el mismo sentido, y para ondas largas es el sonido.
+
+\elementos{Cociente de amplitudes}
+De la primera fila de~\eqref{eq:Dk} se obtiene el movimiento relativo de los dos átomos en cualquier modo,
+\begin{equation}\label{eq:coc}
+\frac{u_2}{u_1}=\frac{2K-m_1\omega^2}{K(1+\ee^{-\ii ka})}.
+\end{equation}
+En la rama acústica vale $1$ cuando $k\to0$ y crece hacia el borde de la zona, donde $u_1=0$ y solo se mueve la masa \acu{pesada}.
+
+\gfig{04_modos_b}{Cociente de amplitudes a lo largo de cada rama: positivo en la acústica y negativo en la óptica.}
+
+\propiedades{Velocidad del sonido}
+Cuando $k\to0$ el producto~\eqref{eq:det} tiende a cero. Con $\omega_+^2\simeq2K/\mu$ se obtiene $\omega_-\simeq v_s|k|$ y
+\begin{formula}{Velocidad del sonido}
+\begin{equation}\label{eq:vs}
+v_s=a\sqrt{\frac{K}{2(m_1+m_2)}}
+\end{equation}
+\end{formula}
+Una onda larga desplaza la celda casi como un bloque. Cuenta la masa total, $m_1+m_2$, y la rigidez de los dos muelles de la celda puestos en serie, $K/2$. En $k=0$ exacto todos los átomos se mueven igual y la frecuencia es cero: es la traslación libre de la cadena entera.
+
+\conexiones
+Para ondas largas se comporta como la cuerda del \verc{continuo}, con densidad $(m_1+m_2)/a$. En la rama que queda los dos átomos se mueven en sentidos opuestos.
+
+\preguntas
+\preg{¿Por qué siempre hay una rama que empieza en cero?}{Porque desplazar el cristal entero no cuesta energía. Ocurre en cualquier cristal, y en tres dimensiones hay tres ramas así, una por cada dirección.}
+
+\concepto{optica}{Rama óptica}
+\definicion
+La \key{rama óptica} es la rama cuya frecuencia no se anula en $k=0$. En ella los dos átomos de la celda se mueven uno contra otro.
+
+\elementos{Movimiento relativo}
+En $k=0$ la frecuencia es $\omega_+(0)=\sqrt{2K/\mu}$, la más alta de toda la cadena, y~\eqref{eq:coc} da $u_2/u_1=-m_1/m_2$, es decir,
+\begin{equation}
+m_1u_1+m_2u_2=0 .
+\end{equation}
+El centro de masas de la celda está en reposo y todas las celdas oscilan en fase. En el borde de la zona solo se mueve la masa \opt{ligera}.
+
+\gfig{04_modos_c}{Desplazamientos en los casos límite, con la masa ligera en blanco y la pesada en color. El primero está dibujado con $k=2\pi/6a$ para que se vea la onda.}
+
+\propiedades{Acoplamiento con la luz y velocidad de grupo negativa}
+Si los átomos son iones de carga opuesta, el movimiento de $k=0$ forma un dipolo eléctrico que oscila y se acopla con la luz. Un fotón infrarrojo de la misma frecuencia tiene un número de onda decenas de miles de veces menor que el borde de la zona, porque la velocidad de la luz es mucho mayor que $v_s$, de modo que solo excita modos con $k\simeq0$. De ahí el nombre de la rama.
+
+La frecuencia disminuye al aumentar $k$, luego $v_g<0$ para $k>0$. La energía de un paquete óptico viaja en sentido contrario al de sus crestas.
+
+\gfig{03_dispersion_c}{Velocidad de grupo de las dos ramas. En la óptica tiene signo contrario a $k$.}
+
+\conexiones
+Las velocidades de grupo de las dos ramas tienen signos opuestos, y la del \verc{paquete} óptico se comprueba en el tema 5 \ver{simpaquete}. Entre el máximo de la \verc{acustica} y el mínimo de la óptica queda un intervalo sin modos.
+
+\preguntas
+\preg{¿Existe rama óptica en un cristal de un solo elemento?}{Sí, si la celda contiene más de un átomo. El diamante tiene dos átomos de carbono por celda y tres ramas ópticas, aunque no absorben luz infrarroja a primer orden porque los átomos no tienen carga distinta.}
+
+\concepto{banda}{Banda prohibida}
+\definicion
+Una \key{banda prohibida} es un intervalo de frecuencias en el que el cristal no tiene ningún modo. En la cadena diatómica va de $\sqrt{2K/m_2}$ a $\sqrt{2K/m_1}$.
+
+\elementos{Modos del borde de la zona}
+En $k=\pi/a$ se cumple $1+\ee^{\ii ka}=0$ y la matriz~\eqref{eq:Dk} es diagonal. Los dos átomos quedan desacoplados. En la rama acústica solo se mueve la masa pesada y en la óptica solo la ligera, y en ambos casos las que se mueven alternan su sentido de una celda a la siguiente. La masa en reposo recibe de sus dos vecinas fuerzas iguales y opuestas.
+
+\gfig{04_modos_a}{Parte de la energía cinética que lleva la masa ligera. En la rama acústica pasa de $1/3$ a cero, y en la óptica de $2/3$ a uno.}
+
+\propiedades{Origen y anchura}
+Partimos de $m_1=m_2$. En ese caso la cadena es la monoatómica descrita con una celda del doble de tamaño, y su curva aparece plegada en la zona más pequeña. Lo que llamamos ramas acústica y óptica son dos trozos de la misma curva, que se unen en $k=\pi/a$. Allí hay dos ondas estacionarias distintas con igual frecuencia, una con los nodos en los átomos 1 y otra con los nodos en los átomos 2. En la base $(e_1\pm e_2)/\sqrt2$ la matriz en ese punto es
+\begin{equation}
+\hat D=\begin{pmatrix}K/\mu&K'\\K'&K/\mu\end{pmatrix},\quad K'=K\Big(\frac1{m_1}-\frac1{m_2}\Big).
+\end{equation}
+La diferencia de masas hace de acoplamiento, rompe la degeneración y separa los niveles en $\omega_+^2-\omega_-^2=2K'$. Lejos del borde las frecuencias que se acoplan son muy distintas y el efecto es pequeño.
+
+\gfig{03_dispersion_b}{Apertura de la banda prohibida al separar las masas, con $m_1+m_2$ fija.}
+
+\gfig{03_dispersion_d}{Bandas permitidas en función del cociente de masas, con $m_1$ y $K$ fijas.}
+
+\conexiones
+Es la \verc{hibridacion} de dos osciladores con $k_1=k_2=K/\mu$. El mismo mecanismo abre las bandas prohibidas de energía de los electrones en un cristal. Que no haya modos no impide aplicar una fuerza con esa frecuencia, y lo que ocurre entonces es una onda evanescente.
+
+\preguntas
+\preg{¿Hace falta que las masas sean distintas?}{No. Basta con que la traslación de $\ell_0$ deje de ser simetría. Con masas iguales y muelles alternados $K_1\ne K_2$ también aparece, como se ve en el ejercicio 2.}
+
+\concepto{evanescente}{Onda evanescente}
+\definicion
+Una \key{onda evanescente} es una vibración cuya amplitud decae de forma exponencial al alejarse de la fuente. Es la respuesta del cristal a una frecuencia prohibida.
+
+\elementos{Número de onda complejo}
+Despejamos $k$ en función de $\omega$. De la suma y el producto de los autovalores,
+\begin{equation}\label{eq:s}
+\sin^2\frac{ka}2=s(\omega),\quad s(\omega)=\frac{m_1m_2}{4K^2}\,\omega^2\Big(\frac{2K}\mu-\omega^2\Big).
+\end{equation}
+Dentro de las bandas $0\le s\le1$ y $k$ es real. En la banda prohibida $s>1$ y no existe ningún $k$ real, pero sí complejo, $k=\pi/a+\ii\kappa$. La onda $\ee^{\ii kna}$ es entonces $(-1)^n\ee^{-\kappa na}$, con
+\begin{equation}\label{eq:kappa}
+\cosh\kappa a=2s(\omega)-1 .
+\end{equation}
+
+\propiedades{Atenuación máxima}
+La atenuación es máxima donde lo es $s$, en $\omega^2=K/\mu$. Allí $s=(m_1+m_2)^2/4m_1m_2$, de donde $\cosh\kappa a=\frac12(m_2/m_1+m_1/m_2)$ y
+\begin{formula}{Atenuación máxima en la banda prohibida}
+\begin{equation}\label{eq:ln}
+\kappa_{\max}\,a=\ln\frac{m_2}{m_1}
+\end{equation}
+\end{formula}
+Por cada celda la amplitud se multiplica por $m_1/m_2$. El resultado no depende de $K$, que solo fija la escala de frecuencias. Por encima de $\omega_+(0)$ ocurre algo parecido con $s<0$, y $\cosh\kappa a=1-2s$ crece sin límite.
+
+\conexiones
+Extiende la \verc{rama} a valores complejos de $k$. Se comprueba en el tema 5 al aplicar una fuerza en un extremo, según \verc{forzada}. Conocidas todas las frecuencias, el tema siguiente las utiliza para calcular cuánta energía almacena la cadena a una temperatura dada.
+
+\preguntas
+\preg{¿Dónde va la energía que se aplica a una frecuencia prohibida?}{Queda junto a la fuente. En el estado estacionario y sin fricción, la fuerza devuelve en medio ciclo la energía que entrega en el otro, y el trabajo medio es cero.}
+
+\begin{cadena}[Síntesis del tema]
+Dos átomos por celda \flecha teorema de Bloch \flecha matriz $2\times2$ \flecha ramas $\omega_\pm(k)$ \flecha pendiente en el origen: sonido \flecha separación en el borde: banda prohibida \flecha $k$ complejo: atenuación.
+\end{cadena}
+
+\anexo
+\ejer{1. Límite de ondas largas.} Desarrollamos~\eqref{eq:disp} para $ka\ll1$. Con $\sin^2(ka/2)\simeq k^2a^2/4$ y $\sqrt{1-x}\simeq1-x/2$,
+\[\omega_-^2\simeq\frac K\mu\cdot\frac12\cdot\frac{4\mu^2}{m_1m_2}\cdot\frac{k^2a^2}4=\frac{K\mu}{2m_1m_2}\,k^2a^2 ,\]
+y como $\mu/m_1m_2=1/(m_1+m_2)$, se obtiene~\eqref{eq:vs}. En un cálculo numérico con $k$ muy pequeño no conviene restar los dos términos de~\eqref{eq:disp}, casi iguales, porque se pierden las cifras significativas. Se calcula $\omega_+^2$ y se usa el producto~\eqref{eq:det}.
+
+\ejer{2. Muelles distintos.} Si los enlaces dentro de la celda y entre celdas tienen constantes $K_1$ y $K_2$, basta sustituir en~\eqref{eq:Dk} $2K$ por $\sigma=K_1+K_2$ y $K(1+\ee^{\pm\ii ka})$ por $K_1+K_2\ee^{\pm\ii ka}$:
+\[\omega_\pm^2=\frac\sigma{2\mu}\pm\sqrt{\frac{\sigma^2}{4\mu^2}-\frac{4K_1K_2}{m_1m_2}\sin^2\frac{ka}2}.\]
+Con masas iguales, en $k=\pi/a$ resulta $\omega_\pm^2=(\sigma\pm|K_1-K_2|)/m$, y hay banda prohibida si $K_1\ne K_2$. El programa resuelve este caso general.
+
+\ejer{3. Velocidad de grupo.} Al derivar~\eqref{eq:disp}, la raíz $R=\sqrt{1/\mu^2-(4/m_1m_2)\sin^2(ka/2)}$ pasa al denominador:
+\[\frac{\dd\omega_\pm}{\dd k}=\mp\frac{Ka\sin ka}{2\,m_1m_2\,\omega_\pm R}.\]
+Los signos son opuestos en las dos ramas. En $k=\pi/a$ ambas velocidades se anulan si $m_1\ne m_2$. Con masas iguales también $R=0$ y el límite es finito: la curva atraviesa el borde sin hacerse horizontal.
+
+\ejer{4. Órdenes de magnitud.} Con las masas del sodio y del cloro ($22.99$ y $35.45$ u), $a=5.64$ Å y un muelle de $K=15$ N/m, elegido solo para fijar la escala, se obtiene:
+
+\fig{\small\begin{tabular}{ll}\toprule
+$\omega_+(0)$ & $3.6\times10^{13}$ rad/s ($5.7$ THz)\\
+$\hbar\omega_+(0)$ & $24$ meV\\
+$\hbar\omega_+(0)/\kB$ & $275$ K\\
+$v_s$ & $5.0$ km/s\\\bottomrule\end{tabular}}{Escalas de una cadena con las masas del NaCl.}
+
+Son valores típicos de un cristal iónico: infrarrojo lejano, energía comparable a la térmica a temperatura ambiente y velocidad del sonido de unos kilómetros por segundo.
+
+\ejer{5. Proyección sobre los modos.} Los vectores $\vec e_b(k)$, con $b=\pm$, son ortonormales para cada $k$. La proyección~\eqref{eq:proy} de un estado de la cadena es
+\[Q_{b}(k)=\frac1{\sqrt N}\sum_{n,s}\sqrt{m_s}\;e_{s,b}^*(k)\,u_{s,n}\,\ee^{-\ii kna},\]
+una transformada de Fourier sobre las celdas seguida de un cambio de base dentro de la celda. La energía total es $\frac12\sum_{k,b}(|\dot Q_b|^2+\omega_b^2|Q_b|^2)$, una suma de $2N$ osciladores.
+\end{multicols}

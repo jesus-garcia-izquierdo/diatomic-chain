@@ -1,0 +1,280 @@
+\parte{1}{Normal modes}
+\begin{esquema}\begin{tikzpicture}[x=1cm,y=1cm]
+\path (0,0) rectangle (27.75,-3.9);
+\node[caja=pc,fill=pc!7,anchor=west,text width=5.2cm] (s) at (0,-1.75) {\key{COUPLED SYSTEM}\\$N$ degrees of freedom\\close to a stable equilibrium\\[2pt]\mbox{$\Mm\ddot{\vec q}+\Kk\vec q=0$}};
+\node[caja,anchor=west,text width=4.7cm] (o) at (7.4,-.75) {\textbf{Original coordinates $q_i$}\\each equation contains the others};
+\node[caja=pc,fill=pc!7,anchor=west,text width=4.7cm] (n) at (7.4,-2.75) {\key{Normal coordinates $Q_\alpha$}\\\mbox{$\ddot Q_\alpha+\omega_\alpha^2Q_\alpha=0$}, uncoupled};
+\draw[fl](s.east)--(o.west);\draw[fl](s.east)--(n.west);
+\draw[fl=pc](o.south)--node[right]{$\vec q=\Aa\vec Q$}(n.north);
+\node[anchor=north west,draw=pc!60,rounded corners=1mm,line width=.8pt,text width=13.6cm,inner sep=2mm] at (13.7,0) {\limpio\begin{minipage}{6.6cm}\raggedright\key{Two masses and three springs}\\[1mm]
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[line width=1.4pt](0,-.35)--(0,.35);\muelle{0}{1.6}{0}\fill[cacu](1.8,0)circle(.2);\muelle{2}{4}{0}\fill[copt](4.2,0)circle(.2);\muelle{4.4}{6}{0}\draw[line width=1.4pt](6,-.35)--(6,.35);
+\node at(.8,.32){$K$};\node at(3,.32){$K'$};\node at(5.2,.32){$K$};
+\draw[fl=cacu](1.8,.38)--(2.5,.38)node[above,pos=.5]{$q_1$};\draw[fl=copt](4.2,.38)--(4.9,.38)node[above,pos=.5]{$q_2$};
+\end{tikzpicture}\\[1mm]
+$K'$ couples the two equations. Adding and subtracting them separates them.\end{minipage}\hfill
+\begin{minipage}{6.7cm}\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y/\s/\n/\w in {0/1/symmetric/$\omega_1=\sqrt{K/m}$,-1.45/-1/antisymmetric/$\omega_2=\sqrt{(K+2K')/m}$}{
+\draw[line width=1pt](0,\y-.25)--(0,\y+.25);\draw[line width=1pt](3,\y-.25)--(3,\y+.25);\draw[gris](0,\y)--(3,\y);
+\fill[cacu](.9,\y)circle(.16);\fill[copt](2.1,\y)circle(.16);
+\draw[fl=cmod](.9,\y+.3)--(1.45,\y+.3);\draw[fl=cmod](2.1,\y+.3)--({2.1+.55*\s},\y+.3);
+\node[anchor=west]at(3.1,\y+.2){\modo{\n}};\node[anchor=west]at(3.1,\y-.25){\w};}
+\end{tikzpicture}\end{minipage}};
+\end{tikzpicture}\end{esquema}
+\vspace{1mm}\autoalto
+\noindent\colesq[114]{\altoesq}{.325}{%
+\begin{blq}{1}{Small oscillation: quadratic energies}
+$U$ is expanded about its minimum. The linear term vanishes, because there is no force at equilibrium, and what remains is
+\[T=\tfrac12\dot{\vec q}^{\,t}\Mm\dot{\vec q},\qquad U=\tfrac12\vec q^{\,t}\Kk\vec q\]
+\key{Inertia} $\Mm$: real, symmetric, positive definite.\\
+\key{Stiffness} $K_{ij}=\partial^2U/\partial q_i\partial q_j$: real, symmetric, positive semidefinite.\\[1mm]
+\centering\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[eje](-2.6,0)--(3,0)node[below left]{$q$};\draw[eje](0,0)--(0,1.75)node[right]{$U$};
+\draw[cur,gris]plot[domain=-1.55:2.55,samples=60](\x,{.55*\x*\x-.13*\x*\x*\x});
+\draw[cur,cmod,densely dashed]plot[domain=-1.7:1.7,samples=60](\x,{.55*\x*\x});
+\node[gris]at(2.35,.95){$U(q)$};\node at(-2.3,1.2){\modo{$\frac12Kq^2$}};
+\end{tikzpicture}\par
+\end{blq}\vfill
+\begin{blq}{2}{Normal mode: eigenvalues}
+All the coordinates oscillate with the same frequency, $\vec q=\vec A\,\ee^{-\ii\omega t}$:
+\[(\Kk-\omega^2\Mm)\vec A=0\ \Rightarrow\ \fm{\det(\Kk-\omega^2\Mm)=0}\]
+There are $N$ frequencies $\omega_\alpha\ge0$ and $N$ eigenvectors $\vec A_\alpha$. Greek index: mode. Latin index: coordinate.
+\end{blq}\vfill
+\begin{blq}{3}{Normal mode: orthogonality}
+\[\vec A_\alpha^{\,t}\Mm\vec A_\beta=\delta_{\alpha\beta},\qquad\vec A_\alpha^{\,t}\Kk\vec A_\beta=\omega_\alpha^2\delta_{\alpha\beta}\]
+It is an inner product that weights each coordinate with its inertia.
+\end{blq}}\hfill
+\colesq[105]{\altoesq}{.325}{%
+\begin{blq}{4}{Normal coordinate: energy}
+\[T=\tfrac12\sum_\alpha\dot Q_\alpha^2,\qquad U=\tfrac12\sum_\alpha\omega_\alpha^2Q_\alpha^2\]
+The energy of each mode is constant. The coupling depends on the chosen coordinates; it is not a property of the system.
+\end{blq}\vfill
+\begin{blq}{5}{Normal coordinate: initial conditions}
+$Q_\alpha=\vec A_\alpha^{\,t}\Mm\vec q$ measures how much of mode $\alpha$ is contained in $\vec q$.
+\[\vec q(t)=\sum_\alpha\vec A_\alpha\Ree\!\left[C_\alpha\ee^{-\ii\omega_\alpha t}\right],\quad C_\alpha=Q_\alpha(0)+\ii\frac{\dot Q_\alpha(0)}{\omega_\alpha}\]
+If $\omega_\alpha=0$ the system translates: $Q_\alpha=Q_\alpha(0)+\dot Q_\alpha(0)t$.
+\end{blq}\vfill
+\begin{blq}{6}{Two oscillators: energy exchange}
+\mini{.66}{01_coupled_oscillators_c}
+\end{blq}\vfill
+\begin{blq}{7}{Forced response: one oscillator per mode}
+\[\Mm\ddot{\vec q}+\hat C\dot{\vec q}+\Kk\vec q=\vec f(t)\]
+If $\Aa^t\hat C\Aa$ is diagonal, $\ddot Q_\alpha+\gamma_\alpha\dot Q_\alpha+\omega_\alpha^2Q_\alpha=F_\alpha$. Otherwise, it is solved at fixed frequency:
+\[(\Kk-\ii\omega\hat C-\omega^2\Mm)\,\vec q(\omega)=\vec f\]
+\end{blq}}\hfill
+\colesq[114]{\altoesq}{.325}{%
+\begin{blq}{8}{Hybridisation: level repulsion}
+\[\omega_{1,2}^2=\frac{k_1+k_2}2\mp\sqrt{\Big(\frac{k_1-k_2}2\Big)^2+K'^2}\]
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[eje](0,0)--(6.8,0)node[below left]{$k_1$};\draw[eje](0,0)--(0,3.5)node[right]{$\omega^2$};
+\draw[gui](.4,.5)--(6.2,3.2);\draw[gui](.4,1.85)--(6.2,1.85)node[right]{$k_2$};
+\draw[cur,cacu]plot[domain=.4:6.2,samples=60](\x,{(.5+(\x-.4)*2.7/5.8+1.85)/2-sqrt(((.5+(\x-.4)*2.7/5.8-1.85)/2)^2+.15)});
+\draw[cur,copt]plot[domain=.4:6.2,samples=60](\x,{(.5+(\x-.4)*2.7/5.8+1.85)/2+sqrt(((.5+(\x-.4)*2.7/5.8-1.85)/2)^2+.15)});
+\draw[<->](3.3,1.46)--(3.3,2.24);\node[anchor=west,fill=white,inner sep=.5pt]at(3.4,1.62){$2|K'|$};
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+The coupling pushes the frequencies apart. If they were equal, it splits them by $2|K'|$. This mechanism opens the band gap of the diatomic chain.
+\end{blq}\vfill
+\begin{blq}{9}{Hybridisation: degree of mixing}
+\[\tan2\theta=\frac{2K'}{k_1-k_2}\]
+$|K'|\ll|k_1-k_2|$: each mode keeps its character.\\ $|K'|\gg|k_1-k_2|$: complete mixing, $\vec A\propto(1,\pm1)$.
+\end{blq}}
+\clearpage\begin{multicols}{3}
+\concepto{pequena}{Small oscillation}
+\definicion
+A \key{small oscillation} is the motion of a system around a position of stable equilibrium, with displacements so small that the forces are proportional to them. Almost any system admits this description if it stays close to equilibrium, and within it the equations of motion are linear, which allows a general solution.
+
+\elementos{Coordinates, inertia matrix and stiffness matrix}
+The system has $N$ degrees of freedom and is described by the generalised coordinates $\vec q=(q_1,\dots,q_N)$, with the origin at the equilibrium. The kinetic energy is a quadratic form of the velocities,
+\begin{equation}
+T=\frac12\sum_{ij}M_{ij}(\vec q)\,\dot q_i\dot q_j,\quad M_{ij}=\sum_am_a\frac{\partial\vec x_a}{\partial q_i}\cdot\frac{\partial\vec x_a}{\partial q_j},
+\end{equation}
+where $\vec x_a$ is the position of particle $a$. The potential energy may be a complicated function, but for small motions its Taylor expansion is enough:
+\begin{equation}
+U=U(0)+\sum_i\frac{\partial U}{\partial q_i}\Big|_0q_i+\frac12\sum_{ij}\frac{\partial^2U}{\partial q_i\partial q_j}\Big|_0q_iq_j+\dots
+\end{equation}
+The first term is a constant and produces no force. The second one vanishes, because the force is zero at equilibrium. The first one that matters is the quadratic term, and its coefficients form the \key{stiffness matrix} $K_{ij}$. In $T$ the velocities are already small, so $M_{ij}$ is evaluated at $\vec q=0$, which gives the \key{inertia matrix}.
+
+\propiedades{Equation of motion and sign of the matrices}
+The Euler-Lagrange equations of $L=T-U$ are linear:
+\begin{formula}{Equation of small oscillations}
+\begin{equation}\label{eq:mov}\Mm\ddot{\vec q}+\Kk\vec q=0\end{equation}
+\end{formula}
+It has the form of the equation of a spring, $m\ddot q+Kq=0$, with matrices instead of numbers. Both matrices are real and symmetric. $\Mm$ is positive definite, because the kinetic energy is positive whenever something moves. $\Kk$ is positive semidefinite, because the equilibrium is stable and $U$ cannot decrease when moving away from it.
+
+\conexiones
+The difficulty of~\eqref{eq:mov} lies in the off-diagonal elements, which make the equation of $q_1$ contain $q_2$. If $\Mm$ and $\Kk$ were diagonal we would have $N$ problems of a single variable. The next step is to look for motions in which all the coordinates evolve together in a simple way.
+
+\preguntas
+\preg{Up to what amplitude is it valid?}{Until the cubic terms of $U$ are no longer negligible compared with the quadratic ones. In a crystal at room temperature the atoms move by a small percentage of their separation, and the approximation is good.}
+
+\concepto{modo}{Normal mode}
+\definicion
+A \key{normal mode} is a motion in which all the coordinates oscillate with the same frequency and with fixed relative amplitudes. It matters because it is the simplest motion that a coupled system admits, and because any other motion is obtained by adding modes.
+
+\elementos{Normal frequency and eigenvector}
+We write the mode as $\vec q(t)=\vec A\,\ee^{-\ii\omega t}$, where $\omega$ is the \modo{normal frequency} and the vector $\vec A$ contains the amplitudes. The physical displacement is the real part. Each time derivative multiplies by $-\ii\omega$, and~\eqref{eq:mov} becomes an algebraic problem:
+\begin{formula}{Generalised eigenvalues}
+\begin{equation}\label{eq:autov}
+\Kk\vec A_\alpha=\omega_\alpha^2\,\Mm\vec A_\alpha,\qquad \det(\Kk-\omega^2\Mm)=0
+\end{equation}
+\end{formula}
+The condition on the determinant is necessary: if $\Kk-\omega^2\Mm$ had an inverse, the only solution would be $\vec A=0$, the system at rest. The determinant is a polynomial of degree $N$ in $\omega^2$, and its roots are the $N$ normal frequencies. The Greek index $\alpha$ labels the modes, and Latin indices label the coordinates.
+
+\propiedades{Real frequencies and orthogonal eigenvectors}
+Since $\Mm$ is positive definite, $\Mm^{1/2}$ exists and has an inverse. With $\vec e=\Mm^{1/2}\vec A$, equation~\eqref{eq:autov} becomes an ordinary eigenvalue problem,
+\begin{equation}\label{eq:D}
+\hat D\,\vec e_\alpha=\omega_\alpha^2\,\vec e_\alpha,\qquad \hat D=\Mm^{-1/2}\Kk\,\Mm^{-1/2}.
+\end{equation}
+$\hat D$ is real and symmetric, and the spectral theorem guarantees $N$ real orthonormal eigenvectors. Its eigenvalues are non-negative, because $\vec e^{\,t}\hat D\vec e=\vec A^t\Kk\vec A=2U\ge0$. Undoing the change,
+\begin{equation}\label{eq:orto}
+\vec A_\alpha^{\,t}\Mm\vec A_\beta=\delta_{\alpha\beta},\qquad \vec A_\alpha^{\,t}\Kk\vec A_\beta=\omega_\alpha^2\delta_{\alpha\beta}.
+\end{equation}
+The first equality is an orthogonality with a metric different from the usual one: the inner product of two configurations weights each coordinate with its inertia.
+
+\conexiones
+The modes diagonalise at once the two matrices of \verc{pequena}. Since there are $N$ orthogonal eigenvectors, they form a basis, and any configuration can be expressed in it. The components in that basis are the normal coordinates.
+
+\preguntas
+\preg{What happens if two frequencies coincide?}{Any combination of their eigenvectors is also a mode. Two that satisfy~\eqref{eq:orto} are chosen, and there are infinitely many valid choices.}
+
+\concepto{coordenada}{Normal coordinate}
+\definicion
+A \key{normal coordinate} $Q_\alpha$ is the amount of mode $\alpha$ contained in a configuration of the system. Describing the motion with these coordinates, instead of the original ones, removes the coupling.
+
+\elementos{Change of basis and projection}
+Any configuration is written as a sum of modes,
+\begin{equation}
+\vec q=\sum_\alpha\vec A_\alpha Q_\alpha=\Aa\vec Q,
+\end{equation}
+with $\Aa$ the matrix whose columns are the $\vec A_\alpha$. To isolate $Q_\alpha$ we multiply by $\vec A_\alpha^{\,t}\Mm$, and by~\eqref{eq:orto} only one term survives:
+\begin{equation}\label{eq:proy}
+Q_\alpha=\vec A_\alpha^{\,t}\Mm\,\vec q .
+\end{equation}
+There is no need to invert $\Aa$, because $\Aa^{-1}=\Aa^t\Mm$.
+
+\propiedades{Separation of the energies and general solution}
+Substituting in $T$ and $U$ and using~\eqref{eq:orto},
+\begin{equation}
+T=\tfrac12\sum_\alpha\dot Q_\alpha^2,\qquad U=\tfrac12\sum_\alpha\omega_\alpha^2Q_\alpha^2 .
+\end{equation}
+The Lagrangian is a sum of independent terms, and each normal coordinate is a harmonic oscillator:
+\begin{formula}{Oscillator of each mode}
+\begin{equation}
+\ddot Q_\alpha+\omega_\alpha^2Q_\alpha=0,\qquad Q_\alpha(t)=\Ree\!\left[C_\alpha\,\ee^{-\ii\omega_\alpha t}\right]
+\end{equation}
+\end{formula}
+Since $Q_\alpha(0)=\Ree C_\alpha$ and $\dot Q_\alpha(0)=\omega_\alpha\Imm C_\alpha$, the initial conditions determine
+\begin{equation}\label{eq:C}
+C_\alpha=Q_\alpha(0)+\ii\,\frac{\dot Q_\alpha(0)}{\omega_\alpha}.
+\end{equation}
+The energy of each mode is $E_\alpha=\frac12\omega_\alpha^2|C_\alpha|^2$ and does not change with time. In the harmonic approximation the modes do not exchange energy.
+
+\begin{cuidado}
+If $\omega_\alpha=0$, expression~\eqref{eq:C} cannot be used. The equation is $\ddot Q_\alpha=0$ and the mode moves at constant velocity, $Q_\alpha(t)=Q_\alpha(0)+\dot Q_\alpha(0)t$. This occurs whenever the system can be translated without deforming any spring.
+\end{cuidado}
+
+\conexiones
+The coupling of \verc{pequena} looked like a physical property, but it depends on the chosen coordinates: the change $\vec q\to\vec Q$ does not alter the system and makes it disappear. The simplest case in which this can be seen is that of two oscillators.
+
+\preguntas
+\preg{Why does $\Mm$ appear in the projection?}{Because the eigenvectors are orthogonal with respect to $\Mm$. With equal masses, $\Mm$ is proportional to the identity and the usual inner product is recovered.}
+
+\concepto{dos}{Two coupled oscillators}
+\definicion
+The system of \key{two coupled oscillators} consists of two masses, each attached to a wall and both attached to each other. It is the smallest system with coupling, and it already contains all the elements of the general case.
+
+\elementos{Masses, springs and equations}
+The two masses $m$ are attached to the walls by springs $K$ and to each other by a spring $K'$. Their equations are
+\begin{equation}
+\begin{aligned}
+m\ddot q_1&=-Kq_1-K'(q_1-q_2),\\ m\ddot q_2&=-Kq_2+K'(q_1-q_2),
+\end{aligned}
+\end{equation}
+that is, $\Mm=m\mathbb 1$ and a matrix $\Kk$ with $K+K'$ on the diagonal and $-K'$ off it.
+
+\propiedades{Symmetric and antisymmetric modes}
+Adding the equations removes $K'$, and subtracting them leaves an equation for the difference alone. The frequencies are
+\begin{equation}
+\omega_1=\sqrt{\frac Km},\qquad\omega_2=\sqrt{\frac{K+2K'}m},
+\end{equation}
+with $\vec A_1\propto(1,1)$ and $\vec A_2\propto(1,-1)$. In the \modo{symmetric} mode the central spring keeps its length and its constant plays no role. In the \modo{antisymmetric} one it stretches by twice the displacement of each mass, hence the term $2K'$.
+
+\gfig{01_coupled_oscillators_a}{Positions with $m=K=1$, $K'=0.15$ and only the first mass displaced. Lines: solution by modes. Dots: integration of Newton's equations.}
+
+\gfig{01_coupled_oscillators_b}{The same motion in normal coordinates: two pure oscillations with close frequencies.}
+
+If only the first mass is displaced, the two modes start in phase and gradually get out of step. After half a period, $\pi/(\omega_2-\omega_1)$, they are in opposition and it is the second mass that moves. The energy passes from one mass to the other with period $2\pi/(\omega_2-\omega_1)=44.8$, while that of each mode remains constant.
+
+\gfig{01_coupled_oscillators_c}{Energy of each mass and of each mode. The masses exchange it and the modes do not.}
+
+\conexiones
+It confirms in a specific case the conservation of the energy of each \verc{coordenada}. Here the two masses are equal, which is why the modes mix them in equal parts. The next concept studies what happens when the oscillators are different.
+
+\preguntas
+\preg{Why do the sum and the difference solve this case and not every case?}{Because the system does not change when the two masses are exchanged. With different masses or springs the right combination is another one, and it has to be computed with~\eqref{eq:autov}.}
+
+\concepto{hibridacion}{Hybridisation}
+\definicion
+\key{Hybridisation} is the mixing of two independent oscillations into two new modes when a coupling is introduced between them. It always comes with a separation of the frequencies, the \key{level repulsion}.
+
+\elementos{Stiffnesses and coupling}
+We consider two oscillators of unit mass and stiffnesses $k_1$ and $k_2$, with a coupling $K'$ off the diagonal of $\Kk$. For the equilibrium to remain stable, $K'^2\le k_1k_2$ must hold.
+
+\propiedades{Level splitting and mixing angle}
+Equation~\eqref{eq:autov} gives
+\begin{formula}{Level repulsion}
+\begin{equation}\label{eq:hibr}
+\omega^2_{1,2}=\frac{k_1+k_2}2\mp\sqrt{\Big(\frac{k_1-k_2}2\Big)^2+K'^2}
+\end{equation}
+\end{formula}
+The root is always larger than $|k_1-k_2|/2$, so the coupling pushes the two frequencies apart. The modes are the original ones rotated by an angle $\theta$, with $\tan2\theta=2K'/(k_1-k_2)$. If the stiffnesses are very different, $\theta\approx K'/(k_1-k_2)$ is small and each mode keeps almost all its character. If they are equal, any coupling, however small, mixes them completely, $\vec A\propto(1,\pm1)$, and splits the levels by $\omega_2^2-\omega_1^2=2|K'|$.
+
+\gfig[.88]{01_coupled_oscillators_d}{Frequencies as the stiffness of one oscillator varies. The coupled curves avoid the crossing they would have without $K'$.}
+
+\conexiones
+With $k_1=k_2=K+K'$ and coupling $-K'$ the frequencies of \verc{dos} are recovered. The same mechanism opens the band gap of the diatomic chain \ver{banda}. So far the system oscillates by itself; it remains to see how it responds to a force.
+
+\preguntas
+\preg{Does the sign of $K'$ matter?}{Not for the frequencies, which depend on $K'^2$. It does for the modes: it decides which of the two, the symmetric or the antisymmetric, has the lower frequency.}
+
+\concepto{forzada}{Forced response}
+\definicion
+The \key{forced response} is the motion of a system acted on by an external force. The case of a periodic force is of particular interest, because its response shows which frequencies the system admits.
+
+\elementos{External force and friction}
+With a force $\vec f(t)$ and a friction proportional to the velocity, with matrix $\hat C$,
+\begin{equation}
+\Mm\ddot{\vec q}+\hat C\dot{\vec q}+\Kk\vec q=\vec f(t).
+\end{equation}
+
+\propiedades{Separation by modes and steady state}
+If the matrix $\Aa^t\hat C\Aa$ is diagonal, with elements $\gamma_\alpha$, the modes remain separate. Each one is a damped oscillator driven by its own force $F_\alpha=\vec A_\alpha^{\,t}\vec f$:
+\begin{equation}
+\ddot Q_\alpha+\gamma_\alpha\dot Q_\alpha+\omega_\alpha^2Q_\alpha=F_\alpha(t).
+\end{equation}
+If it is not, it is convenient to work at fixed frequency. With $\vec f\,\ee^{-\ii\omega t}$, the free motion is damped out and a steady state remains that oscillates at the frequency of the force. Its amplitude is obtained from a linear system:
+\begin{equation}\label{eq:resp}
+(\Kk-\ii\omega\hat C-\omega^2\Mm)\,\vec q(\omega)=\vec f .
+\end{equation}
+
+\conexiones
+The matrix of~\eqref{eq:resp} is that of \verc{modo} with friction. Without it, the matrix would have no inverse at each normal frequency, and the amplitude would grow without limit. This equation is used in chapter 5 to study which frequencies cross the chain \ver{simfuerza}. The systems of this chapter have few degrees of freedom; to treat those of a crystal its symmetry must be exploited.
+
+\preguntas
+\preg{What does a complex amplitude mean?}{Its modulus is the amplitude of the motion and its argument is the phase lag with respect to the force.}
+
+\begin{cadena}[Chapter summary]
+Stable equilibrium \flecha matrices $\Mm$ and $\Kk$ \flecha $\det(\Kk-\omega^2\Mm)=0$ \flecha frequencies and eigenvectors \flecha normal coordinates \flecha independent oscillators \flecha initial conditions \flecha $\vec q(t)$.
+\end{cadena}
+
+\anexo
+\ejer{1. Two coupled pendulums.} Two pendulums of length $\ell_p$ and mass $m$ are joined by a spring $K$ that has its natural length when both hang vertically. The kinetic energy is $\frac12m\ell_p^2(\dot\theta_1^2+\dot\theta_2^2)$, hence $\Mm=m\ell_p^2\,\mathbb 1$. To second order, gravity contributes $\frac12mg\ell_p(\theta_1^2+\theta_2^2)$ and the spring $\frac12K\ell_p^2(\theta_1-\theta_2)^2$, which gives
+\[\Kk=\begin{pmatrix}mg\ell_p+K\ell_p^2&-K\ell_p^2\\-K\ell_p^2&mg\ell_p+K\ell_p^2\end{pmatrix}.\]
+The modes are $\vec A\propto(1,\pm1)$, with $\omega_1=\sqrt{g/\ell_p}$ and $\omega_2=\sqrt{g/\ell_p+2K/m}$. The normalisation $\vec A^t\Mm\vec A=1$ gives the factor $1/(\sqrt{2m}\,\ell_p)$.
+
+\ejer{2. Three oscillators with equal coupling.} With unit masses and $U=\frac12\sum_iq_i^2-\varepsilon(q_1q_2+q_2q_3+q_1q_3)$, the determinant factorises: $(\omega^2-1+2\varepsilon)(\omega^2-1-\varepsilon)^2=0$. There is one mode $\vec A_1=\frac1{\sqrt3}(1,1,1)$ with $\omega_1=\sqrt{1-2\varepsilon}$ and two degenerate ones with $\omega=\sqrt{1+\varepsilon}$. For the latter the only requirement is that the components add up to zero, and an orthogonal choice is $\frac1{\sqrt2}(1,-1,0)$ and $\frac1{\sqrt6}(1,1,-2)$. The equilibrium is stable if $-1\le\varepsilon\le\frac12$.
+
+\ejer{3. Linear molecule.} Three masses $m$, $m'$, $m$ joined by two springs $K$ have $\Mm=\mathrm{diag}(m,m',m)$ and $U=\frac12K(q_1-q_2)^2+\frac12K(q_2-q_3)^2$. The modes are $(1,1,1)$ with $\omega_1=0$, the free translation; $(1,0,-1)$ with $\omega_2=\sqrt{K/m}$, with the centre at rest; and $(1,-2m/m',1)$ with $\omega_3=\sqrt{(K/m)(1+2m/m')}$, in which the centre moves against the ends and the centre of mass stays still. The first and the third anticipate the two branches of the diatomic chain.
+
+\ejer{4. Transverse oscillation.} Two masses joined by three springs of natural length $\ell_n$, stretched to $\ell_0$, move perpendicular to the line. With $\sqrt{\ell_0^2+y^2}\simeq\ell_0+y^2/2\ell_0$, the energy is that of the oscillators of \ver{dos} with an effective stiffness $K(1-\ell_n/\ell_0)$ in the three springs. The frequencies are $\omega_1=\sqrt{(K/m)(1-\ell_n/\ell_0)}$ and $\omega_2=\sqrt3\,\omega_1$. If $\ell_0<\ell_n$ the stiffness is negative and the straight line is not a stable equilibrium.
+\end{multicols}

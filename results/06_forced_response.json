@@ -1,0 +1,9 @@
+{
+  "kappa_max_in_gap": 0.6931434109034696,
+  "omega_of_kappa_max": 1.2240582347588718,
+  "decay_length_cells": 1.4427028869776917,
+  "transmission_centre_of_gap": 9.096318514164895e-13,
+  "transmission_acoustic_w0.7": 0.999999682520419,
+  "transmission_optical_w1.6": 1.0000022257983383,
+  "kappa_max_rel_error": 6.661338147750939e-15
+}

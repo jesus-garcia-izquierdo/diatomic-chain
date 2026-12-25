@@ -1,0 +1,256 @@
+\parte{5}{Simulations}
+\begin{esquema}\begin{tikzpicture}[x=1cm,y=1cm,md/.style={draw=#1,fill=#1!7,rounded corners=1mm,line width=.8pt,inner sep=1.3mm,align=center,font=\sffamily\fontsize{8}{10}\selectfont}]
+\path (0,0) rectangle (27.75,-4.55);
+\node[anchor=north west,draw=pc!60,rounded corners=1mm,line width=.8pt,inner sep=2mm,text width=8.2cm] at (0,0) {\limpio\key{TWO INDEPENDENT ROUTES}\\[1.5mm]
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={draw=gris,rounded corners=1mm,inner sep=1.4mm,align=center}]
+\node(i)at(0,0){initial state\\$\vec q(0),\dot{\vec q}(0)$};
+\node[fill=cmod!8,draw=cmod](m)at(3.5,.75){\modo{normal modes}\\exact solution};
+\node[fill=pc!8,draw=pc](n)at(3.5,-.75){\key{Newton}\\atom by atom};
+\node(f)at(6.7,0){$\vec q(t)$};
+\draw[fl](i)--(m);\draw[fl](i)--(n);\draw[fl](m)--(f);\draw[fl](n)--(f);
+\end{tikzpicture}\\[1mm]
+If they agree, the result is not due to an error in one of them.};
+\node[anchor=north west,draw=pc!60,rounded corners=1mm,line width=.8pt,inner sep=2mm,text width=17.9cm] at (9.2,0) {\limpio\key{STRUCTURE OF THE PROGRAM}\\[1mm]
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[md=tinta](p)at(1.3,0){\textbf{parameters}\\$m_1,m_2,K_1,K_2,a$};
+\node[md=cmod](nm)at(5.9,1.15){\textbf{normal\_modes, monatomic}\\$(\Mm,\Kk)\to\omega_\alpha,\Aa$};
+\node[md=t3](d)at(5.9,0){\textbf{dispersion}\\$\omega_\pm(k)$, $\vec e(k)$, $v_g(k)$};
+\node[md=t3](r)at(5.9,-1.15){\textbf{real\_space}\\ring of $2N$ atoms};
+\node[md=csim](w)at(11,1.15){\textbf{wavepacket, spectroscopy}\\packets, $S(k,\omega)$, $\kappa(\omega)$};
+\node[md=cter](g)at(11,0){\textbf{dos $\to$ thermodynamics}\\$g(\omega)$, $U$, $C_V$, $F$, $S$};
+\node[md=pc](l)at(11,-1.15){\textbf{langevin, observables}\\trajectories, fluctuations};
+\node[md=cter](mo)at(15.9,0){\textbf{models}\\Debye, Einstein};
+\node[md=tinta](fi)at(15.9,1.15){\textbf{simulations/}\\figures and results};
+\draw[fl](p)--(d);\draw[fl](p)--(r.west);\draw[fl](d.east)--(w.south west);\draw[fl](d)--(g);\draw[fl](g)--(mo);\draw[fl](r.north east)--(w.west);
+\draw[fl](w)--(fi);\draw[fl](mo)--(fi);\draw[fl](nm.north)--++(0,.2)-|(fi.north);
+\draw[fl](p.south)--++(0,-1.3)-|(l.south);\draw[fl](l.east)-|(17.55,1.15)--(fi.east);
+\end{tikzpicture}};
+\end{tikzpicture}\end{esquema}
+\vspace{1mm}\autoalto
+\noindent\colesq[108]{\altoesq}{.655}{%
+\begin{blq}{1}{Simulations: question and result}
+\renewcommand\arraystretch{1.32}\begin{tabular}{@{}r@{\hspace{2mm}}>{\raggedright}p{33mm}>{\raggedright}p{55mm}>{\raggedright\arraybackslash}p{49mm}@{}}
+&\key{System}&\key{Question}&\key{Result}\\\hline
+1&two oscillators&which ones exchange energy?&the masses; the modes do not\\
+2&monatomic chain&what does dispersion do to a pulse?&the narrow one loses 26\,\% of height\\
+3&two branches&does Bloch match the full ring?&yes, difference of $2\times10^{-8}$\\
+4&shape of the modes&which atom moves in each branch?&at the edge, only one of them\\
+5&wave packets&how fast does the energy travel?&at $\dd\omega/\dd k$, with error $<4\times10^{-4}$\\
+6&force at one end&which frequencies cross the chain?&the bands; $\kappa_{\max}a=\ln(m_2/m_1)$\\
+7&thermal motion&can $\omega(k)$ be measured?&yes, with resolution $\delta\omega=0.004$\\
+8&density of states&where do the modes accumulate?&at the three band edges\\
+9&heat capacity&how much do the models fail?&Debye 11\,\%, combined 6\,\%\\
+10&heat bath&does the dynamics give the statistics?&$C_V=1.996\pm0.025$ (exact $1.992$)\\
+\end{tabular}
+\end{blq}\vfill
+\begin{blq}{2}{Simulations: optical packet, attenuation and spectral density}
+{\centering\includegraphics[height=37mm]{05_wave_packets_c}\hfill\includegraphics[height=37mm]{06_forced_response_c}\hfill\includegraphics[height=37mm]{07_spectral_density_b}\par}
+\end{blq}}\hfill
+\colesq[112]{\altoesq}{.33}{%
+\begin{blq}{3}{Data: types and reasons}
+\key{immutable dataclass}: parameters and modes. They cannot change halfway through a calculation.\\
+\key{ndarray float64}: $k$, $\omega$, $T$, $\vec q$. The whole vector is processed at once, without loops.\\
+\key{ndarray complex128}: $\hat D(k)$, $C(k)$. Modulus and phase of each wave in a single number.\\
+\key{ndarray float32}: velocities of the trajectories. It is the largest object and 7 digits are enough.\\
+\key{dict, JSON file}: results of each simulation.
+\end{blq}\vfill
+\begin{blq}{4}{Verlet algorithm: one step}
+\[\vec v\mathrel{+}=\tfrac{\delta t}2\vec a(\vec q),\ \ \vec q\mathrel{+}=\delta t\,\vec v,\ \ \vec v\mathrel{+}=\tfrac{\delta t}2\vec a(\vec q)\]
+The energy error is bounded. The frequencies are shifted by a fraction $(\omega\,\delta t)^2/24$.
+\end{blq}\vfill
+\begin{blq}{5}{Langevin equation: heat bath}
+\[m\ddot q=F-\gamma m\dot q+\sqrt{2m\gamma\kB T}\,\xi(t)\]
+Friction removes the energy that the noise returns.
+\mini{.62}{10_langevin_a}
+\end{blq}}
+\clearpage\begin{multicols}{3}
+\concepto{sim}{Simulation}
+\definicion
+A \key{simulation} is the numerical calculation of the evolution or the properties of a model. Here it is used to check the theory: each result of the previous chapters is obtained again by a route that does not use the formula being tested.
+
+\elementos{Program, data and output}
+The program is written in Python and is divided into a library, \texttt{diatomic\_chain}, with the physical functions, and ten files in \texttt{simulations} that use them. The starting point is always the object \texttt{ChainParameters}, which gathers masses, springs and lattice parameter. The data types and the reason for each one are given in the opening diagram of the chapter.
+
+\ejemplo{Execution}
+Python 3.10 or later is required, with \texttt{numpy}, \texttt{scipy} and \texttt{matplotlib}. From the folder of the repository:
+
+\smallskip\noindent{\small\ttfamily pip install -r requirements.txt\\
+python tests/run\_tests.py\\
+python simulations/run\_all.py}
+
+\smallskip\noindent The first command installs the libraries, the second one runs 38 checks against exact results and the third one repeats the ten simulations in two to three minutes. Each one stores its numbers in \texttt{results} and its figures in \texttt{figures}.
+
+\propiedades{Independent check}
+There are three alternative routes: integrating Newton's equations atom by atom, diagonalising the complete chain without applying the symmetry, and solving a linear system at fixed frequency. Simulations 1 to 4, 8 and 9 correspond to the figures of the previous chapters. The others are explained here.
+
+\conexiones
+It starts from the equations of motion of the \verc{matriz} before the modes are introduced. Since most of the calculations integrate them in time, the algorithm is described first.
+
+\preguntas
+\preg{How is the simulated chain changed?}{Through the masses and springs of \texttt{REF} in the file \texttt{simulations/common.py}. All the simulations of the diatomic chain read them from there.}
+
+\concepto{verlet}{Verlet algorithm}
+\definicion
+The \key{velocity Verlet algorithm} is a method for integrating Newton's equations in small time steps. It is chosen because it conserves the energy over very long times.
+
+\elementos{Time step}
+Each step of duration $\delta t$ consists of half a change of velocity, a change of position and another half change of velocity with the new forces:
+\begin{equation}
+\begin{aligned}
+\vec v_{i+1/2}&=\vec v_i+\tfrac{\delta t}2\,\vec a(\vec q_i),\\
+\vec q_{i+1}&=\vec q_i+\delta t\,\vec v_{i+1/2},\\
+\vec v_{i+1}&=\vec v_{i+1/2}+\tfrac{\delta t}2\,\vec a(\vec q_{i+1}).
+\end{aligned}
+\end{equation}
+
+\propiedades{Frequency error}
+Applied to an oscillator of frequency $\omega$, it gives another harmonic oscillation of frequency
+\begin{equation}\label{eq:desfase}
+\omega'\simeq\omega\left[1+\frac{(\omega\,\delta t)^2}{24}\right].
+\end{equation}
+The energy neither grows nor decays, and the only effect is a small phase shift that accumulates. With $\delta t=0.01$ and $\omega=1.6$, after $t=600$ it is $0.01$ rad.
+
+\conexiones
+It uses no result of the \verc{modo}, and this is why it can be used to check them. The first application is to follow a wave packet.
+
+\preguntas
+\preg{How large can $\delta t$ be?}{It must satisfy $\omega\,\delta t<2$ for the highest frequency, or the solution grows without limit. In practice it is taken much smaller, so that the phase shift is negligible.}
+
+\concepto{simpaquete}{Simulation of a wave packet}
+\definicion
+The \key{simulation of a wave packet} follows the energy of a packet along the chain in order to measure its velocity and compare it with $\dd\omega/\dd k$.
+
+\elementos{Initial state and position of the energy}
+In a chain of 400 cells we build a state made only of modes of one branch, with Gaussian amplitudes around $k_0$:
+\begin{equation}
+u_{s,n}(0)=\Ree\sum_k\ee^{-(k-k_0)^2/4\sigma_k^2}\,\frac{e_s(k)}{\sqrt{m_s}}\,\ee^{\ii k(na-x_0)}.
+\end{equation}
+Newton's equations are integrated from it. At each instant we compute the energy of each cell, sharing equally that of the springs that join two cells, and the mean position of the energy. The slope of that position against time is the measured velocity.
+
+\begin{cuidado}
+An eigenvector is defined up to a phase, and the diagonalisation algorithm returns a different one for each $k$. Adding waves with arbitrary phases does not form a packet. Before adding them, the phase is fixed by making the component of largest weight in the branch real and positive.
+\end{cuidado}
+
+\gfig{05_wave_packets_a}{Displacement of the light atoms at two instants, for an acoustic packet with $k_0=0.3\pi/a$.}
+
+\propiedades{Measured velocity on each branch}
+The acoustic packet with $k_0=0.7\pi/a$ advances at $0.2995$, compared with $v_g=0.3000$, while the crests move at $v_f=0.377$. The optical one with $k_0=0.6\pi/a$ moves to the left, at $-0.1558$, while its crests advance to the right at $0.834$.
+
+\gfig{05_wave_packets_b}{Energy per cell of an acoustic packet as a function of position and time, with the lines of group and phase velocity.}
+
+\gfig{05_wave_packets_c}{The same for an optical packet. The energy goes to the left and the crests to the right.}
+
+Repeating the measurement for nine values of $k_0$ on each branch, the maximum difference with $\dd\omega/\dd k$ is $3\times10^{-4}$.
+
+\gfig{05_wave_packets_d}{Velocity measured for different $k_0$ and derivative of $\omega(k)$.}
+
+\conexiones
+It checks the group velocity of the \verc{paquete} and its sign in the \verc{optica}. Instead of an initial state, a force can be applied to observe what reaches the other side.
+
+\preguntas
+\preg{Why follow the energy and not the maximum displacement?}{Because the crests move within the packet at another velocity and the maximum jumps from one to another. The energy varies smoothly.}
+
+\concepto{simfuerza}{Simulation of the forced response}
+\definicion
+The \key{simulation of the forced response} applies a periodic force at one end of the chain and measures the amplitude that reaches each cell. It shows which frequencies are transmitted.
+
+\elementos{Force, open chain and absorbing region}
+We apply $\ee^{-\ii\omega t}$ to the first atom of an open chain of 120 cells and solve the steady state with~\eqref{eq:resp} for 1100 frequencies. In a finite chain the wave would be reflected at the other end. To avoid this, the last 70 cells have a friction that increases gradually and absorbs the wave without returning it, so that the chain behaves as if it were semi-infinite.
+
+\propiedades{Transmission and attenuation}
+In the two bands the amplitude that reaches cell 40 is the same as at the origin. In the gap it falls to $10^{-12}$, and above $\omega_+(0)$ much further.
+
+\gfig{06_forced_response_a}{Amplitude at cell 40 relative to the first one.}
+
+\gfig{06_forced_response_b}{Amplitude along the chain for one frequency in each region. The curves of the two bands overlap.}
+
+The slope on a logarithmic scale gives $\kappa(\omega)$, which agrees with~\eqref{eq:kappa}. Its maximum in the gap is $\kappa a=0.693$, that is, $\ln2$, as~\eqref{eq:ln} predicts for $m_2/m_1=2$. The amplitude is halved in each cell and the vibration penetrates about $1.4$ cells.
+
+\gfig{06_forced_response_c}{Attenuation coefficient, fitted to the simulation and computed with the complex wave number.}
+
+\conexiones
+It applies the \verc{forzada} to the chain and confirms the \verc{evanescente}. With a force the frequencies are explored one at a time. Thermal motion makes it possible to obtain them all at once.
+
+\preguntas
+\preg{Does this filtering have any application?}{It is the principle of acoustic metamaterials, periodic structures designed so that their band gap coincides with the vibrations to be blocked.}
+
+\concepto{espectral}{Spectral density}
+\definicion
+The \key{spectral density} $S(k,\omega)$ is the intensity with which each pair of wave number and frequency appears in the motion of the atoms. It makes it possible to measure the dispersion relation in a trajectory, without diagonalising anything.
+
+\elementos{Transform in space and time}
+If $v_{s,n}(t)$ is the velocity of atom $s$ in cell $n$,
+\begin{equation}
+S(k,\omega)=\sum_sm_s\Big\langle\Big|\sum_n\!\int\!v_{s,n}(t)\,\ee^{-\ii(kna-\omega t)}\dd t\Big|^2\Big\rangle .
+\end{equation}
+The program generates 24 initial states of 256 atoms according to the classical canonical distribution, integrates each one with Newton's equations and averages.
+
+\gfig{07_spectral_density_a}{Spectral density obtained from the trajectories, on a logarithmic scale.}
+
+\propiedades{Intensity on the branches}
+At temperature $T$ all the modes are excited at once and the motion of an atom looks disordered. But a mode of wave number $k$ only oscillates at $\omega_\pm(k)$, hence $S$ is zero except on the two curves. The maximum at each $k$ departs from $\omega_\pm(k)$ by at most $0.0024$, less than the resolution $\delta\omega=0.0038$ allowed by the duration of the trajectory. The intensity inside the band gap is $2\times10^{-7}$ of the total.
+
+\gfig{07_spectral_density_b}{The same result with $\omega_\pm(k)$ superimposed.}
+
+By equipartition all the modes have the same mean energy, and the sum of $S$ over $k$ is proportional to the density of states.
+
+\gfig{07_spectral_density_c}{Sum of $S$ over $k$, normalised to two modes per cell, and exact density of states.}
+
+\conexiones
+It is the quantity obtained when the \verc{dispersion} is measured with neutrons, and its sum gives the \verc{densidad}. The trajectories used start from a thermal state but are isolated. To study equilibrium the bath has to be added.
+
+\preguntas
+\preg{What does the frequency resolution depend on?}{On the total duration: $\delta\omega=2\pi/t_{\text{total}}$. To distinguish two close frequencies one must observe until they get out of step.}
+
+\concepto{langevin}{Langevin equation}
+\definicion
+The \key{Langevin equation} is the equation of motion of a system in contact with a heat bath, in which the effect of the surroundings is represented by a friction and a random force. It is needed because an isolated harmonic chain conserves the energy of each mode and never reaches equilibrium by itself.
+
+\elementos{Friction and noise}
+\begin{formula}{Langevin equation}
+\begin{equation}
+m_i\ddot q_i=F_i-\gamma m_i\dot q_i+\sqrt{2m_i\gamma\kB T}\;\xi_i(t)
+\end{equation}
+\end{formula}
+$\xi_i$ is a white noise of unit variance and $\gamma$ the friction coefficient. The two terms are related by the fluctuation-dissipation theorem: the energy removed by friction is, on average, the one returned by the noise, and the resulting temperature is $T$.
+
+\propiedades{Heat capacity from fluctuations}
+In the canonical ensemble the variance of the energy gives the heat capacity without varying the temperature,
+\begin{equation}\label{eq:fluc}
+\langle E^2\rangle-\langle E\rangle^2=\kB T^2\,C_V .
+\end{equation}
+With 64 cells and $\kB T=0.5$, $1$ and $1.5$ we obtain $C_V/N\kB=1.956\pm0.023$, $1.996\pm0.025$ and $1.996\pm0.024$. The exact value of the classical ring is $2-1/2N=1.992$.
+
+\gfig{10_langevin_a}{Distribution of the energy at three temperatures, in units of the exact standard deviation.}
+
+\ejemplo{Relative displacement}
+The distance between two atoms $r$ cells apart fluctuates as~\eqref{eq:orden} for small $r$, and bends because the chain is closed. In a ring $r$ and $N-r$ are the same separation, and the variance is $2r(1-r/N)\kB T/K$.
+
+\gfig{10_langevin_b}{Mean square displacement between two atoms $r$ cells apart.}
+
+\ejemplo{Fluctuation of a bond}
+The classical version vanishes at $T=0$ and the quantum one does not: it retains $0.545\,\hbar/\sqrt{Km_1}$ because of the zero-point motion.
+
+\gfig{10_langevin_c}{Mean square fluctuation of the length of a bond.}
+
+\conexiones
+The three values of $C_V$ coincide because the simulation is classical: it reproduces the Dulong-Petit law of the \verc{calor}, not the freezing of the modes, which is a quantum effect. With this result the dynamics and the statistics of the chain have been checked separately.
+
+The limit of the whole treatment is the harmonic approximation of the \verc{pequena}. If the cubic terms of $U$ are kept, the modes are no longer independent and exchange energy. Thermal expansion, the lifetime of phonons and the thermal resistance of a crystal depend on them, and they do not exist in the harmonic chain.
+
+\preguntas
+\preg{Does the value of $\gamma$ affect the result?}{Not the equilibrium averages. It determines how long the chain takes to reach equilibrium, of the order of $1/\gamma$, and therefore the statistical error for a given duration.}
+
+\begin{cadena}[Chapter summary]
+Newton's equations \flecha Verlet \flecha packet: $v_g$ \flecha force at one end: bands and $\kappa$ \flecha thermal motion: $S(k,\omega)$ \flecha bath: fluctuations and $C_V$ \flecha agreement with the solution by modes.
+\end{cadena}
+
+\anexo
+\ejer{1. Choice of the time step.} The phase shift after $t=1000$ is required to be below $0.05$ rad for the highest frequency, $\omega=1.73$. From~\eqref{eq:desfase}, $\omega t(\omega\,\delta t)^2/24<0.05$ gives $(\omega\,\delta t)^2<6.9\times10^{-4}$ and $\delta t<0.015$.
+
+\ejer{2. Thickness of a filter.} With $m_2/m_1=3$, the maximum attenuation is $\kappa a=\ln3=1.10$. To reduce the amplitude a thousandfold, $\ln1000/\ln3=6.3$ cells are needed, that is, 7 cells. With $m_2/m_1=1.1$ it would take 73.
+
+\ejer{3. Term $1/2N$ in the heat capacity.} The ring has $2N$ quadratic kinetic energies and $2N$ springs, but the elongations add up to zero when the ring is closed and only $2N-1$ are independent. By equipartition, $C_V=\frac12\kB(4N-1)$, which per cell is $2\kB-\kB/2N$.
+
+\ejer{4. Resolution of a measurement.} Two modes of the optical branch differ by $\Delta\omega=0.01$. Separating them requires $2\pi/t<0.01$, that is, $t>630$. The trajectories of the simulation last $1638$, and their resolution is $2\pi/1638=0.0038$.
+\end{multicols}

@@ -1,0 +1,329 @@
+\parte{2}{Simetría de traslación y Fourier}
+\begin{esquema}\begin{tikzpicture}[x=1cm,y=1cm]
+\path (0,0) rectangle (27.75,-3.7);
+\node[caja=pc,fill=pc!7,anchor=west,text width=5cm] (s) at (0,-1.7) {\key{SIMETRÍA}\\transformación $\hat S$ que deja\\igual las energías $T$ y $U$\\[2pt]\mbox{$\Kk\hat S=\hat S\Kk,\ \ \Mm\hat S=\hat S\Mm$}};
+\node[caja,anchor=west,text width=4.3cm] (r) at (7,-.7) {\textbf{Reflexión}\\\mbox{$s=\pm1$}: modos simétrico y antisimétrico};
+\node[caja=pc,fill=pc!7,anchor=west,text width=4.3cm] (t) at (7,-2.75) {\key{Traslación}\\\mbox{$s=\ee^{\ii k\ell_0}$}: ondas planas};
+\draw[fl](s.east)--(r.west);\draw[fl](s.east)--(t.west);
+\node[anchor=north west,draw=pc!60,rounded corners=1mm,line width=.8pt,text width=14.9cm,inner sep=2mm] (c) at (12.4,0) {\begin{minipage}{7cm}\raggedright\limpio\key{Cadena de masas iguales}\\[1mm]
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x in {0,1.5,3,4.5}{\muelle{\x+.18}{\x+1.32}{0}}
+\foreach \x/\n in {0/j-1,1.5/j,3/j+1,4.5/j+2}{\fill[csim](\x,0)circle(.19);\node at(\x,-.45){$\n$};}
+\draw[<->](1.5,.45)--(3,.45)node[midway,above]{$\ell_0$};\node at(3.75,.3){$K$};\node at(4.5,.4){$m$};
+\end{tikzpicture}\\[1mm]
+Trasladar un sitio no cambia nada: todas las masas oscilan igual y solo varía la fase.\end{minipage}\hfill
+\begin{minipage}{7.6cm}\raggedright\limpio\key{Evolución de cualquier estado}\\[2mm]
+\begin{tikzpicture}[every node/.style={draw=csim,rounded corners=1mm,inner sep=1.6mm}]
+\node(a){$q(x,0)$};\node[right=1.2cm of a](b){$C(k)$};\node[right=2.1cm of b](d){$q(x,t)$};
+\draw[fl](a)--node[above,draw=none,inner sep=1pt]{\scriptsize Fourier}(b);\draw[fl](b)--node[above,draw=none,inner sep=1pt]{$\times\,\ee^{-\ii\omega(k)t}$}(d);
+\end{tikzpicture}\\[2mm]
+El medio interviene únicamente a través de $\omega(k)$.\end{minipage}};
+\draw[fl](t.east)--(t.east-|c.west);
+\end{tikzpicture}\end{esquema}
+\vspace{1mm}\autoalto
+\noindent\colesq[125]{\altoesq}{.325}{%
+\begin{blq}{1}{Onda plana: autovector de la traslación}
+\[\fm{A_j=\ee^{\ii kx_j},\quad x_j=j\ell_0}\]
+$k$: cambio de fase por unidad de longitud. Etiqueta los modos en lugar de $\alpha$. $\lambda=2\pi/k$.
+\end{blq}\vfill
+\begin{blq}{2}{Relación de dispersión: significado}
+\centering\renewcommand\arraystretch{1.25}\begin{tabular}{@{}ll@{}}
+\key{Rasgo de $\omega(k)$}&\key{Magnitud}\\\hline
+cociente $\omega/k$&velocidad de fase\\
+pendiente $\dd\omega/\dd k$&velocidad de la energía\\
+curvatura&deformación de un pulso\\
+valores ausentes&frecuencias prohibidas\\
+\end{tabular}\par\raggedright
+\end{blq}\vfill
+\begin{blq}{3}{Cadena monoatómica: dispersión}
+\[\omega(k)=\omega_c\Big|\sin\frac{k\ell_0}2\Big|,\qquad\omega_c=2\sqrt{K/m}\]
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[eje](-3.3,0)--(3.6,0)node[below]{$k$};\draw[eje](0,0)--(0,2.5)node[right]{$\omega$};
+\draw[gui](0,0)--(1.75,2.4)node[right]{$v|k|$};
+\draw[cur,cmod]plot[domain=-180:180,samples=80]({2.8*\x/180},{1.75*abs(sin(\x/2))});
+\draw[gui](-2.8,0)--(-2.8,1.75)(2.8,0)--(2.8,1.75);
+\node[below]at(-2.8,0){$-\pi/\ell_0$};\node[below]at(2.6,0){$\pi/\ell_0$};\node[above]at(-2.6,1.75){$\omega_c$};
+\end{tikzpicture}\end{adjustbox}\par
+\end{blq}}\hfill
+\colesq[125]{\altoesq}{.325}{%
+\begin{blq}{4}{Zona de Brillouin: números de onda distintos}
+$k$ y $k+2\pi/\ell_0$ mueven igual las masas. Basta
+\[-\pi/\ell_0<k\le\pi/\ell_0\]
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[gris!70,line width=.5pt]plot[domain=0:6,samples=200](\x,{.55*cos(\x*288)});
+\draw[cur,csim]plot[domain=0:6,samples=100](\x,{.55*cos(\x*72)});
+\foreach \j in {0,...,6}{\fill(\j,{.55*cos(\j*72)})circle(.075);}
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+Con $N$ masas en anillo, $k=2\pi n/N\ell_0$: hay $N$ valores, tantos como modos.
+\end{blq}\vfill
+\begin{blq}{5}{Transformada de Fourier: cambio de base}
+\[\tilde f(k)=\frac1{\sqrt{2\pi}}\int f(x)\,\ee^{-\ii kx}\,\dd x\]
+Es un producto escalar: compara $f$ con cada onda plana.\\[1mm]
+\centering\begin{tabular}{@{}lll@{}}
+&$x$ discreto&$x$ continuo\\\hline
+finito&$k$ discreto, finito&$k$ discreto, infinito\\
+infinito&$k$ continuo, acotado&$k$ continuo\\
+\end{tabular}\par\raggedright
+\end{blq}\vfill
+\begin{blq}{6}{Límite continuo: ondas largas}
+Si $k\ell_0\ll1$, la onda no distingue las masas:
+\[\frac{\partial^2q}{\partial t^2}=v^2\frac{\partial^2q}{\partial x^2},\quad v=\ell_0\sqrt{\frac Km}=\sqrt{\frac T{\mu_0}}\]
+\end{blq}}\hfill
+\colesq[125]{\altoesq}{.325}{%
+\begin{blq}{7}{Paquete de ondas: envolvente y portadora}
+$C(k)$ concentrado cerca de $k_0$:
+\[q(x,t)=\Ree\big[A(x-v_gt)\,\ee^{\ii(k_0x-\omega_0t)}\big]\]
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[eje](0,0)--(7.6,0)node[below]{$x$};
+\draw[pc,line width=.9pt]plot[domain=.2:7.2,samples=400](\x,{1*exp(-((\x-3.6)/1.35)^2)*cos(\x*760)});
+\draw[gui]plot[domain=.2:7.2,samples=80](\x,{1*exp(-((\x-3.6)/1.35)^2)});
+\draw[fl](4.3,1.05)--(5.3,1.05)node[right]{$v_g$ envolvente};
+\draw[fl=pc](4.3,-.95)--(5.3,-.95)node[right]{$v_f$ crestas};
+\end{tikzpicture}\end{adjustbox}\par
+\end{blq}\vfill
+\begin{blq}{8}{Paquete de ondas: velocidades}
+\[\fm{v_g=\frac{\dd\omega}{\dd k}}\ \text{energía}\qquad\quad\fm{v_f=\frac\omega k}\ \text{fase}\]
+En la cadena monoatómica $v_g=v\cos(k\ell_0/2)$ si $k>0$: es la velocidad del sonido para ondas largas y cero en el borde de la zona.
+\end{blq}\vfill
+\begin{blq}{9}{Paquete de ondas: anchura y deformación}
+\[\Delta x\,\Delta k\ge\tfrac12\]
+Un pulso estrecho contiene muchos valores de $k$, cada uno con su velocidad, y se deforma antes.
+\end{blq}}
+\clearpage\begin{multicols}{3}
+\concepto{simetria}{Simetría}
+\definicion
+Una \key{simetría} es una transformación de coordenadas que deja el sistema como estaba. Una cadena larga tiene tantas ecuaciones como átomos, y diagonalizar una matriz de ese tamaño no es una estrategia razonable. La simetría permite conocer los autovectores antes de resolver nada.
+
+\elementos{Operador de la transformación}
+Representamos la transformación con una matriz $\hat S$ que actúa sobre las configuraciones. Es simetría si las energías de $\hat S\vec q$ son las de $\vec q$, lo que en términos de matrices significa que conmuta con las dos del sistema:
+\begin{equation}
+\Kk\hat S=\hat S\Kk,\qquad\Mm\hat S=\hat S\Mm .
+\end{equation}
+
+\propiedades{Autovectores comunes}
+Si aplicamos $\hat S$ a la ecuación de autovalores,
+\begin{equation}
+\Kk(\hat S\vec A_\alpha)=\hat S\Kk\vec A_\alpha=\omega_\alpha^2\,\Mm(\hat S\vec A_\alpha),
+\end{equation}
+de modo que $\hat S\vec A_\alpha$ es un modo con la misma frecuencia. Si esa frecuencia no se repite, tiene que ser el mismo modo salvo un factor, $\hat S\vec A_\alpha=s_\alpha\vec A_\alpha$. Si se repite, se puede elegir una base en la que también se cumpla. Los modos son autovectores de la simetría.
+
+\ejemplo{Reflexión}
+En dos osciladores iguales, el intercambio de las masas es una simetría. Aplicada dos veces es la identidad, luego $s^2=1$ y $s=\pm1$. Sus autovectores son justo los modos simétrico y antisimétrico.
+
+\conexiones
+Explica por qué la suma y la diferencia resolvían \verc{dos}. En una cadena larga la simetría útil es la traslación, y sus autovectores son las ondas planas.
+
+\preguntas
+\preg{¿Basta la simetría para resolver el problema?}{Fija la forma de los modos, no sus frecuencias. Para estas hay que volver a las ecuaciones de movimiento.}
+
+\concepto{onda}{Onda plana}
+\definicion
+Una \key{onda plana} es una oscilación en la que todos los puntos tienen la misma amplitud y la fase cambia de forma proporcional a la posición. En un medio que no cambia al trasladarlo, los modos normales son ondas planas.
+
+\elementos{Número de onda, longitud de onda y frecuencia}
+En una cadena de masas iguales separadas $\ell_0$, la traslación de un sitio es $(\hat S\vec A)_j=A_{j+1}$. Ser autovector exige $A_{j+1}=sA_j$ para todo $j$, luego $A_j=s^jA_0$. Si $|s|\ne1$ la amplitud crecería sin límite hacia uno de los lados, así que $s$ es una fase, $s=\ee^{\ii k\ell_0}$, y
+\begin{formula}{Onda plana en una cadena}
+\begin{equation}\label{eq:plana}
+q_j(t)=\Ree\!\left[C\,\ee^{\ii(kx_j-\omega t)}\right],\qquad x_j=j\ell_0
+\end{equation}
+\end{formula}
+El \simet{número de onda} $k$ indica cuánto cambia la fase por unidad de longitud. La \key{longitud de onda} es la distancia en la que la fase completa un ciclo, $\lambda=2\pi/k$, y el \key{periodo} el tiempo en que lo completa, $2\pi/\omega$.
+
+\propiedades{Velocidad de fase y sentido}
+Una cresta es un punto de fase constante, $kx-\omega t=\text{cte}$, y avanza con la \key{velocidad de fase}
+\begin{equation}
+v_f=\frac\omega k .
+\end{equation}
+Con $\omega>0$, la onda va hacia la derecha si $k>0$ y hacia la izquierda si $k<0$. Los átomos no se desplazan con ella: cada uno oscila en torno a su posición.
+
+\conexiones
+Las ondas planas son los \modo{modos normales} \ver{modo} de un medio con \verc{simetria} de traslación, y $k$ sustituye al índice $\alpha$. La frecuencia de cada una es todavía desconocida, y la función que la da es la relación de dispersión.
+
+\preguntas
+\preg{¿Existe una onda plana en un cristal finito?}{De forma exacta solo si se cierra en un anillo. Con los extremos fijos los modos son sumas de dos ondas planas opuestas, es decir, ondas estacionarias. Lejos de los bordes la diferencia no importa.}
+
+\concepto{dispersion}{Relación de dispersión}
+\definicion
+La \key{relación de dispersión} es la función $\omega(k)$ que asigna a cada número de onda la frecuencia de su modo. Enlaza la periodicidad en el espacio, dada por $k$, con la periodicidad en el tiempo, dada por $\omega$.
+
+\elementos{Variable, función y parámetros}
+La variable $k$ recorre los modos. La función queda determinada por las ecuaciones de movimiento, y sus parámetros son las propiedades del medio: masas y constantes elásticas en un cristal, tensión y densidad en una cuerda.
+
+\ejemplo{Cuerda continua}
+Una cuerda de tensión $T$ y densidad $\mu_0$ cumple la ecuación de ondas. Al sustituir una onda plana se obtiene $\omega=v|k|$ con $v=\sqrt{T/\mu_0}$.
+
+\propiedades{Medios dispersivos}
+Si la relación es lineal, todas las ondas viajan a la misma velocidad y un pulso conserva su forma. En cuanto deja de serlo, $v_f$ depende de $k$, cada componente del pulso avanza a una velocidad distinta y el pulso se deforma. El medio se llama entonces \key{dispersivo}. Un medio formado por átomos siempre lo es, porque una onda con $\lambda$ comparable a la separación entre ellos los distingue uno a uno.
+
+\conexiones
+Sustituye al conjunto de frecuencias $\omega_\alpha$ de \verc{modo}: en lugar de una lista hay una función. El caso más sencillo en el que se calcula es la cadena monoatómica.
+
+\preguntas
+\preg{¿Cómo se mide en un cristal?}{Con dispersión inelástica de neutrones. Al chocar, el neutrón cede energía y momento a una vibración, y midiendo ambos se obtiene un punto $(k,\omega)$ de la curva.}
+
+\concepto{mono}{Cadena monoatómica}
+\definicion
+La \key{cadena monoatómica} es una fila de masas iguales unidas a sus vecinas por muelles iguales. Es el modelo más sencillo de un cristal y el punto de partida para el de dos átomos.
+
+\elementos{Masa, muelle y separación}
+Cada masa $m$ está unida a sus dos vecinas por muelles $K$, con separación $\ell_0$:
+\begin{equation}\label{eq:mono}
+m\ddot q_j=-K(q_j-q_{j-1})-K(q_j-q_{j+1}).
+\end{equation}
+Con una onda plana, los vecinos aportan solo factores de fase, $\ee^{\pm\ii k\ell_0}$, y todas las ecuaciones se reducen a una:
+\begin{equation}
+m\omega^2=K\left(2-\ee^{\ii k\ell_0}-\ee^{-\ii k\ell_0}\right)=2K(1-\cos k\ell_0).
+\end{equation}
+
+\propiedades{Relación de dispersión y frecuencia de corte}
+Con $1-\cos x=2\sin^2(x/2)$ queda
+\begin{formula}{Dispersión de la cadena monoatómica}
+\begin{equation}\label{eq:dispmono}
+\omega(k)=\omega_c\left|\sin\frac{k\ell_0}2\right|,\qquad\omega_c=2\sqrt{\frac Km}
+\end{equation}
+\end{formula}
+Existe una \key{frecuencia de corte} $\omega_c$: ningún modo oscila más deprisa. Se alcanza en $k=\pi/\ell_0$, donde los vecinos se mueven en oposición y cada muelle se deforma el máximo posible. Las frecuencias $\omega(k)$ y $\omega(-k)$ coinciden, porque son dos ondas iguales que viajan en sentidos opuestos.
+
+\gfig{02_cadena_monoatomica_a}{Dispersión de la cadena monoatómica y frecuencias de un anillo de 16 masas, obtenidas al diagonalizar $\Kk$ sin usar la simetría.}
+
+\conexiones
+Es la primera \verc{dispersion} calculada a partir de las fuerzas. Sirve también para vibraciones transversales si se sustituye $K$ por $K(1-\ell_n/\ell_0)$, con $\ell_n$ la longitud natural de los muelles. La curva se repite al sumar $2\pi/\ell_0$ a $k$, y ese hecho lleva a la zona de Brillouin.
+
+\preguntas
+\preg{¿Por qué $\omega(0)=0$?}{Con $k=0$ todas las masas se desplazan lo mismo, ningún muelle se deforma y no hay fuerza. Es la traslación libre de la cadena.}
+
+\concepto{brillouin}{Zona de Brillouin}
+\definicion
+La \key{primera zona de Brillouin} es el intervalo de números de onda que contiene todos los modos distintos, cada uno una sola vez. Hace falta porque en un medio discreto hay ondas distintas sobre el papel que producen el mismo movimiento.
+
+\elementos{Periodicidad en $k$ y valores permitidos}
+Al sumar $2\pi/\ell_0$ a $k$, la amplitud no cambia en ninguna masa, porque $\ee^{2\pi\ii j}=1$. Las dos ondas difieren entre las masas, pero ahí no hay nada que se mueva. Se restringe entonces $k$ al intervalo
+\begin{equation}
+-\frac\pi{\ell_0}<k\le\frac\pi{\ell_0}.
+\end{equation}
+Si la cadena tiene $N$ masas y se cierra en un anillo, $q_{j+N}=q_j$ exige $\ee^{\ii kN\ell_0}=1$, es decir, $k=2\pi n/(N\ell_0)$ con $n$ entero.
+
+\gfig{02_cadena_monoatomica_b}{Dos números de onda separados $2\pi/\ell_0$ dan los mismos desplazamientos en todas las masas.}
+
+\propiedades{Número de modos y longitud de onda mínima}
+En la zona caben exactamente $N$ valores permitidos, tantos como modos debe haber. Están repartidos por igual, uno cada $2\pi/(N\ell_0)$, y con esa densidad se contarán los estados en el tema 4 \ver{densidad}. La longitud de onda más corta con sentido es $2\ell_0$.
+
+\conexiones
+Completa la descripción de \verc{mono}. El borde de la zona será el lugar donde se abra la banda prohibida al introducir dos masas distintas \ver{banda}. Con los modos ya contados, falta expresar en ellos una configuración cualquiera.
+
+\preguntas
+\preg{¿Por qué se cierra la cadena en un anillo?}{Para que la traslación sea una simetría exacta. En una cadena larga los extremos afectan a una fracción despreciable de los átomos, y las propiedades del interior no dependen de cómo se traten.}
+
+\concepto{fourier}{Transformada de Fourier}
+\definicion
+La \key{transformada de Fourier} es el cambio de base que expresa una función como suma de ondas planas. No es una herramienta añadida: es el paso $\vec q\to\vec Q$ a coordenadas normales cuando los modos son ondas planas.
+
+\elementos{Producto escalar y base}
+El producto escalar de dos funciones es $\int f^*(x)g(x)\,\dd x$, y mide cuánto se parecen. Si varían de forma parecida la integral es grande, y si no guardan relación las contribuciones se cancelan. Las ondas planas son ortogonales con este producto,
+\begin{equation}\label{eq:ortok}
+\int_{-\infty}^\infty\ee^{\ii(k-k')x}\,\dd x=2\pi\,\delta(k-k').
+\end{equation}
+Al multiplicar $f(x)=\frac1{\sqrt{2\pi}}\int\tilde f(k)\,\ee^{\ii kx}\,\dd k$ por $\ee^{-\ii k'x}$ e integrar solo sobrevive $k'$:
+\begin{formula}{Transformada de Fourier}
+\begin{equation}
+\tilde f(k)=\frac1{\sqrt{2\pi}}\int_{-\infty}^\infty f(x)\,\ee^{-\ii kx}\,\dd x
+\end{equation}
+\end{formula}
+
+\propiedades{Conservación de la norma y evolución temporal}
+El factor $1/\sqrt{2\pi}$ en ambos sentidos hace que $\int|f|^2\dd x=\int|\tilde f|^2\dd k$. Un espacio finito hace que $k$ sea discreto, y un espacio discreto hace que $k$ esté acotado.
+
+En la base de ondas planas el tiempo solo cambia fases. La solución más general es
+\begin{formula}{Evolución de cualquier estado inicial}
+\begin{equation}\label{eq:gen}
+q(x,t)=\Ree\int C(k)\,\ee^{\ii(kx-\omega(k)t)}\,\dd k
+\end{equation}
+\end{formula}
+y si $q(x,0)=f(x)$ y $\dot q(x,0)=g(x)$,
+\begin{equation}
+C(k)=\frac1{\sqrt{2\pi}}\left[\tilde f(k)+\ii\,\frac{\tilde g(k)}{\omega(k)}\right].
+\end{equation}
+El procedimiento tiene tres pasos: descomponer el estado inicial, multiplicar cada componente por $\ee^{-\ii\omega(k)t}$ y volver a sumar.
+
+\conexiones
+La expresión de $C(k)$ es la de $C_\alpha$ en \verc{coordenada}, con $k$ en lugar de $\alpha$. En el anillo de $N$ masas la integral es una suma finita \ver{brillouin}, y es la versión que calcula el ordenador. Cuando solo intervienen valores pequeños de $k$, la cadena se puede sustituir por un medio continuo.
+
+\preguntas
+\preg{¿Por qué exponenciales complejas y no senos y cosenos?}{Porque son los autovectores de la traslación: al desplazarlas solo se multiplican por un número. Un seno desplazado es una mezcla de seno y coseno.}
+
+\concepto{continuo}{Límite continuo}
+\definicion
+El \key{límite continuo} es la descripción de la cadena para ondas mucho más largas que la separación entre masas. En él los átomos dejan de distinguirse y se recupera la ecuación de ondas.
+
+\elementos{Densidad y tensión}
+Las magnitudes que permanecen al hacer $\ell_0\to0$ son la densidad lineal $\mu_0=m/\ell_0$ y el producto $T=K\ell_0$. Este último es la tensión en una cuerda con vibraciones transversales, y el módulo elástico de la cadena si son longitudinales.
+
+\propiedades{Ecuación de ondas y velocidad del sonido}
+El segundo miembro de~\eqref{eq:mono} es una derivada segunda escrita con diferencias, $K[q(x+\ell_0)-2q(x)+q(x-\ell_0)]\simeq K\ell_0^2\,\partial_x^2q$, de donde
+\begin{equation}
+\frac{\partial^2q}{\partial t^2}=v^2\frac{\partial^2q}{\partial x^2},\qquad v=\ell_0\sqrt{\frac Km}=\sqrt{\frac T{\mu_0}}.
+\end{equation}
+En la relación de dispersión equivale a aproximar el seno por su argumento cuando $k\ell_0\ll1$, y queda $\omega\simeq v|k|$. No hay dispersión, y $v$ es la velocidad del sonido.
+
+\conexiones
+Justifica que el sonido, con longitudes de onda de centímetros o metros, se describa sin mencionar los átomos. Cuando la señal contiene ondas cortas hay que volver a la expresión completa \ver{mono}, y su efecto se ve al seguir un pulso.
+
+\preguntas
+\preg{¿Cuándo deja de valer?}{La diferencia entre el seno y su argumento es del 1\,\% cuando $k\ell_0\approx0.5$, es decir, para longitudes de onda de unas 13 separaciones.}
+
+\concepto{paquete}{Paquete de ondas}
+\definicion
+Un \key{paquete de ondas} es una superposición de ondas planas con números de onda próximos, localizada en una región del espacio. Una sola onda plana ocupa toda la cadena y no transporta una señal de un sitio a otro. Para ello hace falta un paquete.
+
+\elementos{Portadora y envolvente}
+Los valores de $k$ se concentran en torno a uno central $k_0$. En ese entorno $\omega(k)\simeq\omega_0+v_g(k-k_0)$, con $v_g=(\dd\omega/\dd k)_{k_0}$. Al sustituir en~\eqref{eq:gen} y sacar de la integral la fase de $k_0$,
+\begin{equation}\label{eq:paq}
+q(x,t)\simeq\Ree\left[A(x-v_gt)\;\ee^{\ii(k_0x-\omega_0t)}\right].
+\end{equation}
+La \key{portadora} es la onda de número $k_0$, cuyas crestas avanzan con la velocidad de fase. La \key{envolvente} $A$ delimita la zona donde hay oscilación.
+
+\propiedades{Velocidad de grupo y deformación}
+La envolvente se mueve sin deformarse con la \key{velocidad de grupo}
+\begin{formula}{Velocidad de grupo}
+\begin{equation}
+v_g=\frac{\dd\omega}{\dd k}
+\end{equation}
+\end{formula}
+La energía está donde la amplitud no es nula, así que viaja con $v_g$. En la cadena monoatómica $v_g=v\cos(k\ell_0/2)$ para $k>0$. Vale $v$ para ondas largas y cero en el borde de la zona, donde $k=\pm\pi/\ell_0$ son el mismo modo, una onda estacionaria.
+
+La aproximación~\eqref{eq:paq} deja de valer con el tiempo, porque $v_g$ no es la misma en todo el paquete. Cuanto más estrecho es un pulso, más valores de $k$ necesita, ya que las anchuras cumplen $\Delta x\,\Delta k\ge\frac12$, y antes se deforma.
+
+\ejemplo{Dos pulsos en la misma cadena}
+El pulso de anchura $2\ell_0$ llega retrasado, con una altura del 74\,\% respecto al caso sin dispersión y con una estela de oscilaciones cortas, que son las componentes de $k$ grande, más lentas. El de anchura $14\ell_0$ conserva el 99.99\,\% de su altura, porque solo contiene valores de $k$ en la zona en que la dispersión es lineal.
+
+\gfig{02_cadena_monoatomica_c}{Contenido en ondas planas de dos pulsos gaussianos. El estrecho en el espacio es ancho en $k$.}
+
+\gfig{02_cadena_monoatomica_d}{Los dos pulsos tras recorrer 200 sitios, comparados con una cuerda sin dispersión (punteado).}
+
+\conexiones
+Da significado a la pendiente de \verc{dispersion}. En la cadena diatómica habrá modos en los que $v_g$ y $v_f$ tienen signos opuestos \ver{optica}. Con esto quedan reunidas las herramientas que se aplican en el tema siguiente.
+
+\preguntas
+\preg{¿Puede ser $v_f$ mayor que $v_g$?}{Sí, y es lo habitual en una cadena. Las crestas aparecen en la parte trasera del paquete, avanzan hasta la delantera y desaparecen. No transportan energía por sí mismas.}
+
+\begin{cadena}[Síntesis del tema]
+Simetría de traslación \flecha ondas planas \flecha número de onda $k$ \flecha ecuación de movimiento \flecha $\omega(k)$ \flecha zona de Brillouin \flecha Fourier: estado inicial en ondas planas \flecha cada una con su fase \flecha paquete con velocidad $\dd\omega/\dd k$.
+\end{cadena}
+
+\anexo
+\ejer{1. Cuerda finita.} En una cuerda con $q(0,t)=q(L,t)=0$ probamos $q=A(x)Q(t)$. La ecuación de ondas da $\ddot Q/Q=v^2A''/A$. El primer miembro depende solo de $t$ y el segundo solo de $x$, luego ambos son una constante, $-\omega^2$. Entonces $A''=-k^2A$ con $\omega=vk$, y los extremos fijos dejan $A_n=\sin k_nx$ con $k_n=n\pi/L$:
+\[q(x,t)=\sum_{n=1}^\infty\sin(k_nx)\Ree\left[C_n\ee^{-\ii\omega_nt}\right].\]
+Con $\int_0^L\sin k_nx\,\sin k_mx\,\dd x=\frac L2\delta_{nm}$ se proyectan las condiciones iniciales:
+\[\Ree C_n=\frac2L\!\int_0^L\!\!f\sin k_nx\,\dd x,\ \ \Imm C_n=\frac2{L\omega_n}\!\int_0^L\!\!g\sin k_nx\,\dd x .\]
+La serie es infinita porque la cuerda es continua. Una cuerda real está hecha de átomos y solo tiene un número finito de modos.
+
+\ejer{2. Transformada discreta.} En el anillo de $N$ masas, con $k_n=2\pi n/(N\ell_0)$, la ortogonalidad es una suma geométrica:
+\[\sum_{j=0}^{N-1}\ee^{\ii(k_n-k_{n'})j\ell_0}=\frac{1-\ee^{2\pi\ii(n-n')}}{1-\ee^{2\pi\ii(n-n')/N}}=N\,\delta_{nn'}.\]
+El numerador es cero salvo si $n=n'$, y en ese caso todos los sumandos valen uno. Por tanto $\tilde q_n=\sum_jq_j\,\ee^{-\ii k_nj\ell_0}$ y $q_j=\frac1N\sum_n\tilde q_n\,\ee^{\ii k_nj\ell_0}$. El algoritmo FFT hace estas sumas con un número de operaciones proporcional a $N\log N$, frente a $N^3$ para diagonalizar la matriz.
+
+\ejer{3. Suma de dos ondas.} Dos ondas de igual amplitud con $(k_1,\omega_1)$ y $(k_2,\omega_2)$ próximos suman
+\[2A\cos\Big(\frac{\Delta k}2x-\frac{\Delta\omega}2t\Big)\sin(\bar kx-\bar\omega t),\]
+con $\Delta k=k_2-k_1$ y $\bar k$ el valor medio. El seno es la portadora, con velocidad $\bar\omega/\bar k$. El coseno varía despacio y es la envolvente, con velocidad $\Delta\omega/\Delta k$, que tiende a $\dd\omega/\dd k$. Es el paquete más sencillo posible, con solo dos valores de $k$.
+
+\ejer{4. Anchura de un pulso gaussiano.} La transformada de $f=\ee^{-x^2/2\sigma^2}$ es proporcional a $\ee^{-\sigma^2k^2/2}$. Las desviaciones típicas de $|f|^2$ y $|\tilde f|^2$ son $\Delta x=\sigma/\sqrt2$ y $\Delta k=1/(\sqrt2\,\sigma)$, y su producto es $\frac12$, el mínimo posible. La simulación 2 obtiene $0.500$ para los dos pulsos.
+\end{multicols}

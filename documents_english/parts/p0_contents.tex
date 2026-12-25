@@ -1,0 +1,79 @@
+\noindent{\sffamily\bfseries\fontsize{14}{17}\selectfont\color{tinta}Jesús García Izquierdo - https://github.com/jesus-garcia-izquierdo/diatomic-chain}\par\vspace{1.5mm}
+\noindent{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{tinta}Vibrations of the diatomic chain}\par\vspace{1mm}\noindent\textcolor{grisc}{\rule{\linewidth}{.8pt}}\par\vspace{1mm}
+\noindent\begin{minipage}[t][163mm][t]{.50\linewidth}\vspace{0pt}
+\begin{multicols}{2}\indicegeneral\end{multicols}
+\end{minipage}\hfill\begin{minipage}[t][163mm][t]{.475\linewidth}\vspace{0pt}
+{\sffamily\bfseries\large What each chapter covers}\par\vspace{2mm}
+{\hyphenpenalty=10000\sffamily\footnotesize
+\begin{tikzpicture}[x=1cm,y=1cm,tt/.style={draw=#1,fill=#1!7,rounded corners=1mm,line width=.9pt,align=center,inner sep=1.8mm}]
+\node[tt=t1,text width=4.9cm] (a) at (2.7,0) {\textbf{\textcolor{t1}{1 Normal modes}}\\[1pt]\mbox{$\Kk\vec A_\alpha=\omega_\alpha^2\Mm\vec A_\alpha$}\\a coupled system is equivalent to \modo{independent oscillators}};
+\node[tt=t2,text width=4.9cm] (b) at (10.2,0) {\textbf{\textcolor{t2}{2 Symmetry and Fourier}}\\[1pt]\mbox{$A_j=\ee^{\ii kj\ell_0}$}\\the modes of a periodic medium are \simet{plane waves}};
+\node[tt=t3,text width=9.6cm] (c) at (6.45,-3.35) {\textbf{\textcolor{t3}{3 The diatomic chain}}\\[2pt]
+\mbox{$\displaystyle\omega_\pm^2(k)=\frac K\mu\pm K\sqrt{\frac1{\mu^2}-\frac{4}{m_1m_2}\sin^2\frac{ka}{2}}$}\\[2pt] \acu{acoustic} and \opt{optical} branches, and a band of forbidden frequencies\\[2.5mm]\limpio
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x in {0,1.2,...,6.1}{\muelle{\x}{\x+.95}{0}}
+\foreach \x in {1.08,3.48,5.88}{\ligera{\x}{0}}\foreach \x in {2.28,4.68}{\pesada{\x}{0}}
+\end{tikzpicture}};
+\node[tt=t4,text width=4.9cm] (d) at (2.7,-7) {\textbf{\textcolor{t4}{4 Phonons and heat capacity}}\\[1pt]\mbox{$C_V=N\!\int\! g(\omega)\,c(\omega,T)\,\dd\omega$}\\how many modes there are and how many are \ter{active}};
+\node[tt=t5,text width=4.9cm] (e) at (10.2,-7) {\textbf{\textcolor{t5}{5 Simulations}}\\[1pt]\mbox{$m_i\ddot q_i=F_i$}\\the same quantities obtained without using the modes};
+\begin{scope}[every node/.style={font=\sffamily\scriptsize,align=center,fill=white,inner sep=1pt}]
+\draw[fl] (a)--node{symmetry} (b);
+\draw[fl] (a.south)--node{diagonalise} (a.south|-c.north);
+\draw[fl] (b.south)--node{one block\\for each $k$} (b.south|-c.north);
+\draw[fl] (d.north|-c.south)--node{slope of $\omega(k)$} (d.north);
+\draw[fl] (e.north|-c.south)--node{packets, forces,\\thermal motion} (e.north);
+\draw[fl] (e)--node{checks} (d);
+\end{scope}
+\end{tikzpicture}}\par\vspace{3mm}
+{\sffamily\bfseries\large Colour code}\par\vspace{1mm}
+{\sffamily\small\renewcommand\arraystretch{1.2}\begin{tabular}{@{}l@{\hspace{3mm}}l@{\hspace{7mm}}l@{\hspace{3mm}}l@{}}
+\tikz\fill[cmod](0,0)rectangle(.5,.25);&\modo{Normal mode}, eigenvector&\tikz\fill[cacu](0,0)rectangle(.5,.25);&\acu{Acoustic branch}, heavy mass\\
+\tikz\fill[csim](0,0)rectangle(.5,.25);&\simet{Symmetry}, wave number, Fourier&\tikz\fill[copt](0,0)rectangle(.5,.25);&\opt{Optical branch}, light mass\\
+\tikz\fill[cter](0,0)rectangle(.5,.25);&\ter{Temperature}, phonons&&\\
+\end{tabular}}\par\vspace{2.5mm}
+{\sffamily\bfseries\large Path through each concept}\par\vspace{1mm}
+{\sffamily\fontsize{7.3}{9}\selectfont\setlength\tabcolsep{0pt}\begin{tabular}{@{}*{4}{l@{\hspace{1.3mm}$\rightarrow$\hspace{1.3mm}}}l@{}}
+\etiq{Concept}&\etiq{Elements}&\etiq{Properties}&\etiq{Connections}&\etiq{Questions}\\[1pt]
+what it is&what it is made of&what follows from it&what it links to&doubts and answers\\
+\end{tabular}}
+\end{minipage}
+% ---------------- introduction ----------------
+\clearpage\gdef\nomparte{Introduction}\colorlet{pc}{tinta}
+\newcommand\intro[1]{\par\addvspace{9pt plus 2pt}{\noindent\sffamily\bfseries\large\color{tinta}#1\par}\nobreak\vspace{2.5pt}{\color{gris!60}\hrule height .6pt}\nobreak\vspace{4pt}\nobreak\noindent\ignorespaces}
+\begin{multicols}{3}
+\intro{Vibrations of a crystal}
+A crystal contains of the order of $10^{23}$ atoms per cubic centimetre, and each one is bound to its neighbours. If we move an atom, the force it exerts on the adjacent ones sets them in motion, and these act in turn on the next ones. The Newton equations of all the atoms are coupled and cannot be solved one by one. The problem we address is to describe this collective motion and to predict from it quantities that are measured in a laboratory: the speed of sound, the frequencies absorbed by the material, the heat capacity.
+
+The solution comes in two steps. The first one is general and holds for any system that oscillates close to a stable equilibrium: there is a change of coordinates that turns the $N$ coupled equations into $N$ independent oscillators, the \modo{normal modes} \ver{modo}. The second one is specific to crystals. A crystal is identical to itself when it is translated by one cell, and this \simet{symmetry} forces the modes to be plane waves \ver{onda}. Each mode is identified by a wave number $k$, which states how the phase of the oscillation changes from one cell to the next, and all that remains is to find its frequency.
+
+\intro{Importance of the dispersion relation}
+The function that assigns to each wave number its frequency, $\omega(k)$, is called the \textbf{dispersion relation} \ver{dispersion}. It connects the two periodicities of a wave. If we fix the time and move through space, we see an oscillation of wavelength $\lambda=2\pi/k$. If we fix a point and let time pass, we see an oscillation of period $2\pi/\omega$. In a given medium the two cannot be chosen separately: the equations of motion determine which $\omega$ corresponds to each $k$.
+
+This function contains almost all the physics of harmonic vibrations, and each of its geometric properties corresponds to an observable quantity.
+
+Its \textbf{slope} is the velocity at which energy travels, $v_g=\dd\omega/\dd k$. At the origin it coincides with the speed of sound. Where the curve is horizontal, energy does not propagate \ver{paquete}.
+
+Its \textbf{values} are the only frequencies at which the crystal can sustain a vibration. If one end is driven at a frequency that the curve does not reach, the vibration dies out within a few cells \ver{evanescente}.
+
+Its \textbf{inverse} counts the states. If the curve is almost flat over an interval $\dd\omega$, many values of $k$ fall in it and there are many modes with almost the same frequency. This count is the density of states \ver{densidad}, and it yields all the thermodynamic quantities.
+
+Its \textbf{parameters}, finally, are the masses and the elastic constants. By measuring $\omega(k)$, for instance with inelastic neutron scattering, one deduces the forces between atoms, which cannot be observed directly.
+
+\intro{Scope of the method}
+The scheme is common to any wave in a homogeneous or periodic medium. The problem of the electrons in a crystal, for example, also consists in finding a relation $E(k)=\hbar\omega(k)$, whose shape determines whether the material conducts. The table lists several cases.
+
+\fig{\small\begin{tabular}{ll}\toprule
+Medium & $\omega(k)$\\\midrule
+Continuous string & $v|k|$, with $v=\sqrt{T/\mu_0}$\\
+Light in vacuum & $c|k|$\\
+Free quantum particle & $\hbar k^2/2m$\\
+Monatomic chain & $2\sqrt{K/m}\;|\sin(k\ell_0/2)|$\\
+Diatomic chain & two branches, $\omega_-(k)$ and $\omega_+(k)$\\\bottomrule
+\end{tabular}}{Dispersion relations of several media.}
+
+\intro{Choice of the diatomic chain}
+A chain of identical atoms has a single branch: it describes sound, but nothing else. Most crystals have several different atoms in each cell, and this adds phenomena that the monatomic chain does not show. The chain with two alternating masses $m_1$ and $m_2$ is the simplest case in which all of them appear: an \acu{acoustic branch}, in which the two atoms of the cell move together; an \opt{optical branch}, in which they move in opposition; a band gap between them; and a \ter{heat capacity} that neither the Debye model nor the Einstein model reproduces on its own. It can also be solved exactly, so that every simulation can be compared with a formula.
+
+\intro{Units}
+The formulas are written in the International System. In numerical calculations it is convenient that the quantities be of order one, so mass is measured in units of $m_1$, length in units of $a$ and frequency in units of $\sqrt{K/m_1}$, and we set $\hbar=\kB=1$. Frequencies, energies and temperatures then share the same unit: $\kB T=0.5$ means $\kB T=0.5\,\hbar\sqrt{K/m_1}$. The reference chain of the whole work is $m_1=1$, $m_2=2$, $K=1$, $a=1$, and the exercises of chapter 3 translate its results to a real crystal.
+\end{multicols}

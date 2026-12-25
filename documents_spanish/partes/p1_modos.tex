@@ -1,0 +1,280 @@
+\parte{1}{Modos normales}
+\begin{esquema}\begin{tikzpicture}[x=1cm,y=1cm]
+\path (0,0) rectangle (27.75,-3.9);
+\node[caja=pc,fill=pc!7,anchor=west,text width=5.2cm] (s) at (0,-1.75) {\key{SISTEMA ACOPLADO}\\$N$ grados de libertad\\cerca de un equilibrio estable\\[2pt]\mbox{$\Mm\ddot{\vec q}+\Kk\vec q=0$}};
+\node[caja,anchor=west,text width=4.7cm] (o) at (7.4,-.75) {\textbf{Coordenadas originales $q_i$}\\cada ecuación contiene a las demás};
+\node[caja=pc,fill=pc!7,anchor=west,text width=4.7cm] (n) at (7.4,-2.75) {\key{Coordenadas normales $Q_\alpha$}\\\mbox{$\ddot Q_\alpha+\omega_\alpha^2Q_\alpha=0$}, sin acoplar};
+\draw[fl](s.east)--(o.west);\draw[fl](s.east)--(n.west);
+\draw[fl=pc](o.south)--node[right]{$\vec q=\Aa\vec Q$}(n.north);
+\node[anchor=north west,draw=pc!60,rounded corners=1mm,line width=.8pt,text width=13.6cm,inner sep=2mm] at (13.7,0) {\limpio\begin{minipage}{6.6cm}\raggedright\key{Dos masas y tres muelles}\\[1mm]
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[line width=1.4pt](0,-.35)--(0,.35);\muelle{0}{1.6}{0}\fill[cacu](1.8,0)circle(.2);\muelle{2}{4}{0}\fill[copt](4.2,0)circle(.2);\muelle{4.4}{6}{0}\draw[line width=1.4pt](6,-.35)--(6,.35);
+\node at(.8,.32){$K$};\node at(3,.32){$K'$};\node at(5.2,.32){$K$};
+\draw[fl=cacu](1.8,.38)--(2.5,.38)node[above,pos=.5]{$q_1$};\draw[fl=copt](4.2,.38)--(4.9,.38)node[above,pos=.5]{$q_2$};
+\end{tikzpicture}\\[1mm]
+$K'$ une las dos ecuaciones. Al sumarlas y restarlas se separan.\end{minipage}\hfill
+\begin{minipage}{6.7cm}\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y/\s/\n/\w in {0/1/simétrico/$\omega_1=\sqrt{K/m}$,-1.45/-1/antisimétrico/$\omega_2=\sqrt{(K+2K')/m}$}{
+\draw[line width=1pt](0,\y-.25)--(0,\y+.25);\draw[line width=1pt](3,\y-.25)--(3,\y+.25);\draw[gris](0,\y)--(3,\y);
+\fill[cacu](.9,\y)circle(.16);\fill[copt](2.1,\y)circle(.16);
+\draw[fl=cmod](.9,\y+.3)--(1.45,\y+.3);\draw[fl=cmod](2.1,\y+.3)--({2.1+.55*\s},\y+.3);
+\node[anchor=west]at(3.1,\y+.2){\modo{\n}};\node[anchor=west]at(3.1,\y-.25){\w};}
+\end{tikzpicture}\end{minipage}};
+\end{tikzpicture}\end{esquema}
+\vspace{1mm}\autoalto
+\noindent\colesq[114]{\altoesq}{.325}{%
+\begin{blq}{1}{Oscilación pequeña: energías cuadráticas}
+Se desarrolla $U$ en torno a su mínimo. El término lineal se anula, porque en el equilibrio no hay fuerza, y queda
+\[T=\tfrac12\dot{\vec q}^{\,t}\Mm\dot{\vec q},\qquad U=\tfrac12\vec q^{\,t}\Kk\vec q\]
+\key{Inercia} $\Mm$: real, simétrica, definida positiva.\\
+\key{Rigidez} $K_{ij}=\partial^2U/\partial q_i\partial q_j$: real, simétrica, semidefinida positiva.\\[1mm]
+\centering\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[eje](-2.6,0)--(3,0)node[below left]{$q$};\draw[eje](0,0)--(0,1.75)node[right]{$U$};
+\draw[cur,gris]plot[domain=-1.55:2.55,samples=60](\x,{.55*\x*\x-.13*\x*\x*\x});
+\draw[cur,cmod,densely dashed]plot[domain=-1.7:1.7,samples=60](\x,{.55*\x*\x});
+\node[gris]at(2.35,.95){$U(q)$};\node at(-2.3,1.2){\modo{$\frac12Kq^2$}};
+\end{tikzpicture}\par
+\end{blq}\vfill
+\begin{blq}{2}{Modo normal: autovalores}
+Todas las coordenadas oscilan con la misma frecuencia, $\vec q=\vec A\,\ee^{-\ii\omega t}$:
+\[(\Kk-\omega^2\Mm)\vec A=0\ \Rightarrow\ \fm{\det(\Kk-\omega^2\Mm)=0}\]
+Hay $N$ frecuencias $\omega_\alpha\ge0$ y $N$ autovectores $\vec A_\alpha$. Índice griego: modo. Índice latino: coordenada.
+\end{blq}\vfill
+\begin{blq}{3}{Modo normal: ortogonalidad}
+\[\vec A_\alpha^{\,t}\Mm\vec A_\beta=\delta_{\alpha\beta},\qquad\vec A_\alpha^{\,t}\Kk\vec A_\beta=\omega_\alpha^2\delta_{\alpha\beta}\]
+Es un producto escalar que pesa cada coordenada con su inercia.
+\end{blq}}\hfill
+\colesq[105]{\altoesq}{.325}{%
+\begin{blq}{4}{Coordenada normal: energía}
+\[T=\tfrac12\sum_\alpha\dot Q_\alpha^2,\qquad U=\tfrac12\sum_\alpha\omega_\alpha^2Q_\alpha^2\]
+La energía de cada modo es constante. El acoplamiento depende de las coordenadas elegidas, no es una propiedad del sistema.
+\end{blq}\vfill
+\begin{blq}{5}{Coordenada normal: condiciones iniciales}
+$Q_\alpha=\vec A_\alpha^{\,t}\Mm\vec q$ mide cuánto modo $\alpha$ contiene $\vec q$.
+\[\vec q(t)=\sum_\alpha\vec A_\alpha\Ree\!\left[C_\alpha\ee^{-\ii\omega_\alpha t}\right],\quad C_\alpha=Q_\alpha(0)+\ii\frac{\dot Q_\alpha(0)}{\omega_\alpha}\]
+Si $\omega_\alpha=0$ el sistema se traslada: $Q_\alpha=Q_\alpha(0)+\dot Q_\alpha(0)t$.
+\end{blq}\vfill
+\begin{blq}{6}{Dos osciladores: intercambio de energía}
+\mini{.66}{01_osciladores_c}
+\end{blq}\vfill
+\begin{blq}{7}{Respuesta forzada: oscilador por modo}
+\[\Mm\ddot{\vec q}+\hat C\dot{\vec q}+\Kk\vec q=\vec f(t)\]
+Si $\Aa^t\hat C\Aa$ es diagonal, $\ddot Q_\alpha+\gamma_\alpha\dot Q_\alpha+\omega_\alpha^2Q_\alpha=F_\alpha$. Si no lo es, se resuelve a frecuencia fija:
+\[(\Kk-\ii\omega\hat C-\omega^2\Mm)\,\vec q(\omega)=\vec f\]
+\end{blq}}\hfill
+\colesq[114]{\altoesq}{.325}{%
+\begin{blq}{8}{Hibridación: repulsión de niveles}
+\[\omega_{1,2}^2=\frac{k_1+k_2}2\mp\sqrt{\Big(\frac{k_1-k_2}2\Big)^2+K'^2}\]
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[eje](0,0)--(6.8,0)node[below left]{$k_1$};\draw[eje](0,0)--(0,3.5)node[right]{$\omega^2$};
+\draw[gui](.4,.5)--(6.2,3.2);\draw[gui](.4,1.85)--(6.2,1.85)node[right]{$k_2$};
+\draw[cur,cacu]plot[domain=.4:6.2,samples=60](\x,{(.5+(\x-.4)*2.7/5.8+1.85)/2-sqrt(((.5+(\x-.4)*2.7/5.8-1.85)/2)^2+.15)});
+\draw[cur,copt]plot[domain=.4:6.2,samples=60](\x,{(.5+(\x-.4)*2.7/5.8+1.85)/2+sqrt(((.5+(\x-.4)*2.7/5.8-1.85)/2)^2+.15)});
+\draw[<->](3.3,1.46)--(3.3,2.24);\node[anchor=west,fill=white,inner sep=.5pt]at(3.4,1.62){$2|K'|$};
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+El acoplamiento aleja las frecuencias. Si eran iguales, las separa en $2|K'|$. Este mecanismo abre la banda prohibida de la cadena diatómica.
+\end{blq}\vfill
+\begin{blq}{9}{Hibridación: grado de mezcla}
+\[\tan2\theta=\frac{2K'}{k_1-k_2}\]
+$|K'|\ll|k_1-k_2|$: cada modo conserva su carácter.\\ $|K'|\gg|k_1-k_2|$: mezcla completa, $\vec A\propto(1,\pm1)$.
+\end{blq}}
+\clearpage\begin{multicols}{3}
+\concepto{pequena}{Oscilación pequeña}
+\definicion
+Una \key{oscilación pequeña} es el movimiento de un sistema alrededor de una posición de equilibrio estable, con desplazamientos tan reducidos que las fuerzas son proporcionales a ellos. Casi cualquier sistema admite esta descripción si se aparta poco del equilibrio, y en ella las ecuaciones de movimiento son lineales, lo que permite resolverlas de forma general.
+
+\elementos{Coordenadas, matriz de inercia y matriz de rigidez}
+El sistema tiene $N$ grados de libertad y se describe con las coordenadas generalizadas $\vec q=(q_1,\dots,q_N)$, con el origen en el equilibrio. La energía cinética es una forma cuadrática de las velocidades,
+\begin{equation}
+T=\frac12\sum_{ij}M_{ij}(\vec q)\,\dot q_i\dot q_j,\quad M_{ij}=\sum_am_a\frac{\partial\vec x_a}{\partial q_i}\cdot\frac{\partial\vec x_a}{\partial q_j},
+\end{equation}
+donde $\vec x_a$ es la posición de la partícula $a$. La energía potencial puede ser una función complicada, pero para movimientos pequeños basta su desarrollo de Taylor
+\begin{equation}
+U=U(0)+\sum_i\frac{\partial U}{\partial q_i}\Big|_0q_i+\frac12\sum_{ij}\frac{\partial^2U}{\partial q_i\partial q_j}\Big|_0q_iq_j+\dots
+\end{equation}
+El primer término es una constante y no produce fuerza. El segundo se anula, porque en el equilibrio la fuerza es cero. El primero que cuenta es el cuadrático, y sus coeficientes forman la \key{matriz de rigidez} $K_{ij}$. En $T$ las velocidades ya son pequeñas, así que se toma $M_{ij}$ en $\vec q=0$, que es la \key{matriz de inercia}.
+
+\propiedades{Ecuación de movimiento y signo de las matrices}
+Las ecuaciones de Euler-Lagrange de $L=T-U$ son lineales:
+\begin{formula}{Ecuación de las oscilaciones pequeñas}
+\begin{equation}\label{eq:mov}\Mm\ddot{\vec q}+\Kk\vec q=0\end{equation}
+\end{formula}
+Tiene la forma de la ecuación de un muelle, $m\ddot q+Kq=0$, con matrices en lugar de números. Las dos matrices son reales y simétricas. $\Mm$ es definida positiva, porque la energía cinética es positiva si algo se mueve. $\Kk$ es semidefinida positiva, porque el equilibrio es estable y $U$ no puede disminuir al alejarse de él.
+
+\conexiones
+La dificultad de~\eqref{eq:mov} está en los elementos no diagonales, que hacen que la ecuación de $q_1$ contenga a $q_2$. Si $\Mm$ y $\Kk$ fueran diagonales tendríamos $N$ problemas de una sola variable. El siguiente paso es buscar movimientos en los que todas las coordenadas evolucionen a la vez y de forma sencilla.
+
+\preguntas
+\preg{¿Hasta qué amplitud es válida?}{Hasta que los términos cúbicos de $U$ dejan de ser despreciables frente a los cuadráticos. En un cristal a temperatura ambiente los átomos se desplazan un pequeño porcentaje de su separación, y la aproximación es buena.}
+
+\concepto{modo}{Modo normal}
+\definicion
+Un \key{modo normal} es un movimiento en el que todas las coordenadas oscilan con la misma frecuencia y con amplitudes relativas fijas. Interesa porque es el movimiento más sencillo que admite un sistema acoplado, y porque cualquier otro se obtiene sumando modos.
+
+\elementos{Frecuencia normal y autovector}
+Escribimos el modo como $\vec q(t)=\vec A\,\ee^{-\ii\omega t}$, donde $\omega$ es la \modo{frecuencia normal} y el vector $\vec A$ contiene las amplitudes. El desplazamiento físico es la parte real. Cada derivada temporal multiplica por $-\ii\omega$, y~\eqref{eq:mov} se convierte en un problema algebraico:
+\begin{formula}{Autovalores generalizados}
+\begin{equation}\label{eq:autov}
+\Kk\vec A_\alpha=\omega_\alpha^2\,\Mm\vec A_\alpha,\qquad \det(\Kk-\omega^2\Mm)=0
+\end{equation}
+\end{formula}
+La condición sobre el determinante es necesaria: si $\Kk-\omega^2\Mm$ tuviera inversa, la única solución sería $\vec A=0$, el sistema en reposo. El determinante es un polinomio de grado $N$ en $\omega^2$, y sus raíces son las $N$ frecuencias normales. El índice griego $\alpha$ numera los modos, y los latinos, las coordenadas.
+
+\propiedades{Frecuencias reales y autovectores ortogonales}
+Como $\Mm$ es definida positiva, existe $\Mm^{1/2}$ con inversa. Con $\vec e=\Mm^{1/2}\vec A$, la ecuación~\eqref{eq:autov} pasa a ser un problema de autovalores ordinario,
+\begin{equation}\label{eq:D}
+\hat D\,\vec e_\alpha=\omega_\alpha^2\,\vec e_\alpha,\qquad \hat D=\Mm^{-1/2}\Kk\,\Mm^{-1/2}.
+\end{equation}
+$\hat D$ es real y simétrica, y el teorema espectral garantiza $N$ autovectores reales y ortonormales. Sus autovalores son no negativos, porque $\vec e^{\,t}\hat D\vec e=\vec A^t\Kk\vec A=2U\ge0$. Al deshacer el cambio,
+\begin{equation}\label{eq:orto}
+\vec A_\alpha^{\,t}\Mm\vec A_\beta=\delta_{\alpha\beta},\qquad \vec A_\alpha^{\,t}\Kk\vec A_\beta=\omega_\alpha^2\delta_{\alpha\beta}.
+\end{equation}
+La primera igualdad es una ortogonalidad con una métrica distinta de la habitual: el producto escalar de dos configuraciones pesa cada coordenada con su inercia.
+
+\conexiones
+Los modos diagonalizan a la vez las dos matrices de \verc{pequena}. Al haber $N$ autovectores ortogonales, forman una base, y cualquier configuración se puede expresar en ella. Las componentes en esa base son las coordenadas normales.
+
+\preguntas
+\preg{¿Qué ocurre si dos frecuencias coinciden?}{Cualquier combinación de sus autovectores es también un modo. Se eligen dos que cumplan~\eqref{eq:orto}, y hay infinitas elecciones válidas.}
+
+\concepto{coordenada}{Coordenada normal}
+\definicion
+Una \key{coordenada normal} $Q_\alpha$ es la cantidad del modo $\alpha$ que contiene una configuración del sistema. Describir el movimiento con estas coordenadas, en lugar de con las originales, elimina el acoplamiento.
+
+\elementos{Cambio de base y proyección}
+Cualquier configuración se escribe como suma de modos,
+\begin{equation}
+\vec q=\sum_\alpha\vec A_\alpha Q_\alpha=\Aa\vec Q,
+\end{equation}
+con $\Aa$ la matriz que tiene los $\vec A_\alpha$ por columnas. Para despejar $Q_\alpha$ se multiplica por $\vec A_\alpha^{\,t}\Mm$, y por~\eqref{eq:orto} solo sobrevive un término:
+\begin{equation}\label{eq:proy}
+Q_\alpha=\vec A_\alpha^{\,t}\Mm\,\vec q .
+\end{equation}
+No hace falta invertir $\Aa$, porque $\Aa^{-1}=\Aa^t\Mm$.
+
+\propiedades{Separación de las energías y solución general}
+Al sustituir en $T$ y $U$ y usar~\eqref{eq:orto},
+\begin{equation}
+T=\tfrac12\sum_\alpha\dot Q_\alpha^2,\qquad U=\tfrac12\sum_\alpha\omega_\alpha^2Q_\alpha^2 .
+\end{equation}
+El Lagrangiano es una suma de términos independientes, y cada coordenada normal es un oscilador armónico:
+\begin{formula}{Oscilador de cada modo}
+\begin{equation}
+\ddot Q_\alpha+\omega_\alpha^2Q_\alpha=0,\qquad Q_\alpha(t)=\Ree\!\left[C_\alpha\,\ee^{-\ii\omega_\alpha t}\right]
+\end{equation}
+\end{formula}
+Como $Q_\alpha(0)=\Ree C_\alpha$ y $\dot Q_\alpha(0)=\omega_\alpha\Imm C_\alpha$, las condiciones iniciales determinan
+\begin{equation}\label{eq:C}
+C_\alpha=Q_\alpha(0)+\ii\,\frac{\dot Q_\alpha(0)}{\omega_\alpha}.
+\end{equation}
+La energía de cada modo es $E_\alpha=\frac12\omega_\alpha^2|C_\alpha|^2$ y no cambia con el tiempo. En la aproximación armónica los modos no intercambian energía.
+
+\begin{cuidado}
+Si $\omega_\alpha=0$, la expresión~\eqref{eq:C} no se puede usar. La ecuación es $\ddot Q_\alpha=0$ y el modo se desplaza a velocidad constante, $Q_\alpha(t)=Q_\alpha(0)+\dot Q_\alpha(0)t$. Ocurre siempre que el sistema se pueda trasladar sin deformar ningún muelle.
+\end{cuidado}
+
+\conexiones
+El acoplamiento de \verc{pequena} parecía una propiedad física, pero depende de las coordenadas elegidas: el cambio $\vec q\to\vec Q$ no altera el sistema y lo hace desaparecer. El caso más sencillo en el que se ve es el de dos osciladores.
+
+\preguntas
+\preg{¿Por qué aparece $\Mm$ en la proyección?}{Porque los autovectores son ortogonales respecto a $\Mm$. Con masas iguales, $\Mm$ es proporcional a la identidad y se recupera el producto escalar habitual.}
+
+\concepto{dos}{Dos osciladores acoplados}
+\definicion
+El sistema de \key{dos osciladores acoplados} está formado por dos masas unidas a sendas paredes y unidas también entre sí. Es el sistema más pequeño con acoplamiento, y contiene ya todos los elementos del caso general.
+
+\elementos{Masas, muelles y ecuaciones}
+Las dos masas $m$ se unen a las paredes con muelles $K$ y entre sí con un muelle $K'$. Sus ecuaciones son
+\begin{equation}
+\begin{aligned}
+m\ddot q_1&=-Kq_1-K'(q_1-q_2),\\ m\ddot q_2&=-Kq_2+K'(q_1-q_2),
+\end{aligned}
+\end{equation}
+es decir, $\Mm=m\mathbb 1$ y una matriz $\Kk$ con $K+K'$ en la diagonal y $-K'$ fuera de ella.
+
+\propiedades{Modos simétrico y antisimétrico}
+Al sumar las ecuaciones desaparece $K'$, y al restarlas queda una ecuación solo para la diferencia. Las frecuencias son
+\begin{equation}
+\omega_1=\sqrt{\frac Km},\qquad\omega_2=\sqrt{\frac{K+2K'}m},
+\end{equation}
+con $\vec A_1\propto(1,1)$ y $\vec A_2\propto(1,-1)$. En el modo \modo{simétrico} el muelle central conserva su longitud y su constante no interviene. En el \modo{antisimétrico} se estira el doble de lo que se mueve cada masa, y de ahí el término $2K'$.
+
+\gfig{01_osciladores_a}{Posiciones con $m=K=1$, $K'=0.15$ y solo la primera masa desplazada. Líneas: solución por modos. Puntos: integración de las ecuaciones de Newton.}
+
+\gfig{01_osciladores_b}{El mismo movimiento en coordenadas normales: dos oscilaciones puras de frecuencias próximas.}
+
+Si solo se desplaza la primera masa, los dos modos empiezan en fase y se van desfasando. Al cabo de medio periodo $\pi/(\omega_2-\omega_1)$ están en oposición y es la segunda masa la que se mueve. La energía pasa de una masa a otra con periodo $2\pi/(\omega_2-\omega_1)=44.8$, mientras que la de cada modo permanece constante.
+
+\gfig{01_osciladores_c}{Energía de cada masa y de cada modo. Las masas la intercambian y los modos no.}
+
+\conexiones
+Confirma en un caso concreto la conservación de la energía de cada \verc{coordenada}. Aquí las dos masas son iguales, y por eso los modos las mezclan a partes iguales. El concepto siguiente estudia qué ocurre cuando los osciladores son distintos.
+
+\preguntas
+\preg{¿Por qué la suma y la diferencia resuelven este caso y no todos?}{Porque el sistema no cambia al intercambiar las dos masas. Con masas o muelles distintos la combinación correcta es otra, y hay que calcularla con~\eqref{eq:autov}.}
+
+\concepto{hibridacion}{Hibridación}
+\definicion
+La \key{hibridación} es la mezcla de dos oscilaciones independientes en dos modos nuevos cuando se introduce un acoplamiento entre ellas. Va siempre acompañada de una separación de las frecuencias, la \key{repulsión de niveles}.
+
+\elementos{Rigideces y acoplamiento}
+Consideramos dos osciladores de masa unidad y rigideces $k_1$ y $k_2$, con un acoplamiento $K'$ fuera de la diagonal de $\Kk$. Para que el equilibrio siga siendo estable debe cumplirse $K'^2\le k_1k_2$.
+
+\propiedades{Separación de niveles y ángulo de mezcla}
+La ecuación~\eqref{eq:autov} da
+\begin{formula}{Repulsión de niveles}
+\begin{equation}\label{eq:hibr}
+\omega^2_{1,2}=\frac{k_1+k_2}2\mp\sqrt{\Big(\frac{k_1-k_2}2\Big)^2+K'^2}
+\end{equation}
+\end{formula}
+La raíz es siempre mayor que $|k_1-k_2|/2$, así que el acoplamiento aleja las dos frecuencias. Los modos son los originales girados un ángulo $\theta$, con $\tan2\theta=2K'/(k_1-k_2)$. Si las rigideces son muy distintas, $\theta\approx K'/(k_1-k_2)$ es pequeño y cada modo conserva casi todo su carácter. Si son iguales, cualquier acoplamiento, por pequeño que sea, los mezcla por completo, $\vec A\propto(1,\pm1)$, y separa los niveles en $\omega_2^2-\omega_1^2=2|K'|$.
+
+\gfig[.88]{01_osciladores_d}{Frecuencias al variar la rigidez de un oscilador. Las curvas acopladas evitan el cruce que tendrían sin $K'$.}
+
+\conexiones
+Con $k_1=k_2=K+K'$ y acoplamiento $-K'$ se recuperan las frecuencias de \verc{dos}. El mismo mecanismo abre la banda prohibida de la cadena diatómica \ver{banda}. Hasta aquí el sistema oscila por sí solo; falta ver cómo responde a una fuerza.
+
+\preguntas
+\preg{¿Importa el signo de $K'$?}{No para las frecuencias, que dependen de $K'^2$. Sí para los modos: decide cuál de los dos, el simétrico o el antisimétrico, tiene la frecuencia menor.}
+
+\concepto{forzada}{Respuesta forzada}
+\definicion
+La \key{respuesta forzada} es el movimiento de un sistema sobre el que actúa una fuerza externa. Interesa sobre todo el caso de una fuerza periódica, porque su respuesta indica qué frecuencias admite el sistema.
+
+\elementos{Fuerza externa y fricción}
+Con una fuerza $\vec f(t)$ y un rozamiento proporcional a la velocidad, de matriz $\hat C$,
+\begin{equation}
+\Mm\ddot{\vec q}+\hat C\dot{\vec q}+\Kk\vec q=\vec f(t).
+\end{equation}
+
+\propiedades{Separación por modos y estado estacionario}
+Si la matriz $\Aa^t\hat C\Aa$ es diagonal, con elementos $\gamma_\alpha$, los modos siguen separados. Cada uno es un oscilador amortiguado sobre el que actúa su propia fuerza $F_\alpha=\vec A_\alpha^{\,t}\vec f$:
+\begin{equation}
+\ddot Q_\alpha+\gamma_\alpha\dot Q_\alpha+\omega_\alpha^2Q_\alpha=F_\alpha(t).
+\end{equation}
+Si no lo es, conviene trabajar a frecuencia fija. Con $\vec f\,\ee^{-\ii\omega t}$, el movimiento libre se amortigua y queda un estado estacionario que oscila a la frecuencia de la fuerza. Su amplitud se obtiene de un sistema lineal:
+\begin{equation}\label{eq:resp}
+(\Kk-\ii\omega\hat C-\omega^2\Mm)\,\vec q(\omega)=\vec f .
+\end{equation}
+
+\conexiones
+La matriz de~\eqref{eq:resp} es la de \verc{modo} con fricción. Sin ella dejaría de tener inversa en cada frecuencia normal, y la amplitud crecería sin límite. Con esta ecuación se estudia en el tema 5 qué frecuencias atraviesan la cadena \ver{simfuerza}. Los sistemas de este tema tienen pocos grados de libertad; para tratar los de un cristal hace falta aprovechar su simetría.
+
+\preguntas
+\preg{¿Qué indica que la amplitud sea compleja?}{Su módulo es la amplitud del movimiento y su argumento, el retraso respecto a la fuerza.}
+
+\begin{cadena}[Síntesis del tema]
+Equilibrio estable \flecha matrices $\Mm$ y $\Kk$ \flecha $\det(\Kk-\omega^2\Mm)=0$ \flecha frecuencias y autovectores \flecha coordenadas normales \flecha osciladores independientes \flecha condiciones iniciales \flecha $\vec q(t)$.
+\end{cadena}
+
+\anexo
+\ejer{1. Dos péndulos acoplados.} Dos péndulos de longitud $\ell_p$ y masa $m$ se unen con un muelle $K$ que está en su longitud natural cuando ambos cuelgan verticales. La energía cinética es $\frac12m\ell_p^2(\dot\theta_1^2+\dot\theta_2^2)$, luego $\Mm=m\ell_p^2\,\mathbb 1$. A segundo orden, la gravedad aporta $\frac12mg\ell_p(\theta_1^2+\theta_2^2)$ y el muelle $\frac12K\ell_p^2(\theta_1-\theta_2)^2$, y resulta
+\[\Kk=\begin{pmatrix}mg\ell_p+K\ell_p^2&-K\ell_p^2\\-K\ell_p^2&mg\ell_p+K\ell_p^2\end{pmatrix}.\]
+Los modos son $\vec A\propto(1,\pm1)$, con $\omega_1=\sqrt{g/\ell_p}$ y $\omega_2=\sqrt{g/\ell_p+2K/m}$. La normalización $\vec A^t\Mm\vec A=1$ da el factor $1/(\sqrt{2m}\,\ell_p)$.
+
+\ejer{2. Tres osciladores con acoplamiento igual.} Con masas unidad y $U=\frac12\sum_iq_i^2-\varepsilon(q_1q_2+q_2q_3+q_1q_3)$, el determinante se factoriza: $(\omega^2-1+2\varepsilon)(\omega^2-1-\varepsilon)^2=0$. Hay un modo $\vec A_1=\frac1{\sqrt3}(1,1,1)$ con $\omega_1=\sqrt{1-2\varepsilon}$ y dos degenerados con $\omega=\sqrt{1+\varepsilon}$. Para estos solo se exige que las componentes sumen cero, y una elección ortogonal es $\frac1{\sqrt2}(1,-1,0)$ y $\frac1{\sqrt6}(1,1,-2)$. El equilibrio es estable si $-1\le\varepsilon\le\frac12$.
+
+\ejer{3. Molécula lineal.} Tres masas $m$, $m'$, $m$ unidas por dos muelles $K$ tienen $\Mm=\mathrm{diag}(m,m',m)$ y $U=\frac12K(q_1-q_2)^2+\frac12K(q_2-q_3)^2$. Los modos son $(1,1,1)$ con $\omega_1=0$, la traslación libre; $(1,0,-1)$ con $\omega_2=\sqrt{K/m}$, con el centro quieto; y $(1,-2m/m',1)$ con $\omega_3=\sqrt{(K/m)(1+2m/m')}$, en el que el centro se mueve contra los extremos y el centro de masas no se desplaza. El primero y el tercero anticipan las dos ramas de la cadena diatómica.
+
+\ejer{4. Oscilación transversal.} Dos masas unidas por tres muelles de longitud natural $\ell_n$, estirados hasta $\ell_0$, se desplazan en perpendicular a la línea. Con $\sqrt{\ell_0^2+y^2}\simeq\ell_0+y^2/2\ell_0$, la energía es la de los osciladores de \ver{dos} con una rigidez efectiva $K(1-\ell_n/\ell_0)$ en los tres muelles. Las frecuencias son $\omega_1=\sqrt{(K/m)(1-\ell_n/\ell_0)}$ y $\omega_2=\sqrt3\,\omega_1$. Si $\ell_0<\ell_n$ la rigidez es negativa y la línea recta no es un equilibrio estable.
+\end{multicols}

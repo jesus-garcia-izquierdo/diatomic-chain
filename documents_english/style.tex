@@ -1,0 +1,134 @@
+% ---------- colours ----------
+\definecolor{tinta}{HTML}{1C1F24}\definecolor{gris}{HTML}{6B7280}\definecolor{grisc}{HTML}{E5E7EB}
+% thematic code, fixed throughout the document
+\definecolor{cmod}{HTML}{7A2FB5}   % normal modes, eigenvectors
+\definecolor{csim}{HTML}{1B7F3B}   % symmetry, wave number, Fourier
+\definecolor{cacu}{HTML}{1D4FBF}   % acoustic branch, heavy mass
+\definecolor{copt}{HTML}{D9480F}   % optical branch, light mass
+\definecolor{cter}{HTML}{946000}   % temperature, phonons, heat capacity
+\definecolor{cofe}{HTML}{B3261E}   % warning boxes
+% colour of each chapter
+\definecolor{t1}{HTML}{7A2FB5}\definecolor{t2}{HTML}{1B7F3B}\definecolor{t3}{HTML}{8E1B3A}\definecolor{t4}{HTML}{946000}\definecolor{t5}{HTML}{0F6674}
+\colorlet{pc}{t1}
+\color{tinta}
+\newcommand\modo[1]{\textcolor{cmod}{\textbf{#1}}}\newcommand\simet[1]{\textcolor{csim}{\textbf{#1}}}
+\newcommand\acu[1]{\textcolor{cacu}{\textbf{#1}}}\newcommand\opt[1]{\textcolor{copt}{\textbf{#1}}}
+\newcommand\ter[1]{\textcolor{cter}{\textbf{#1}}}\newcommand\key[1]{\textcolor{pc}{\textbf{#1}}}
+% ---------- mathematics ----------
+\newcommand\Mm{\hat M}\newcommand\Kk{\hat K}\newcommand\Aa{\hat A}
+\renewcommand\vec[1]{\boldsymbol{#1}}
+\newcommand\kB{k_{\mathrm B}}\newcommand\dd{\mathrm d}\newcommand\ee{\mathrm e}\newcommand\ii{\mathrm i}
+\DeclareMathOperator\Ree{Re}\DeclareMathOperator\Imm{Im}
+% ---------- text ----------
+\setlength\parindent{1em}\setlength\parskip{0pt}\linespread{1.035}
+\setlength\columnsep{6.5mm}\setlength\multicolsep{0pt}
+\emergencystretch=1.5em\tolerance=1500\hbadness=6000\vbadness=10000
+\clubpenalty=10000\widowpenalty=10000\raggedbottom\frenchspacing\raggedcolumns
+\setlength\abovedisplayskip{5pt plus 2pt minus 2pt}\setlength\belowdisplayskip{5pt plus 2pt minus 2pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\setlist{nosep,leftmargin=1.2em}
+% ---------- pages ----------
+\pagestyle{fancy}\fancyhf{}\renewcommand\headrulewidth{0pt}
+\newcommand\nomparte{Contents}\newcommand\numparte{0}
+\fancyfoot[L]{\sffamily\scriptsize\textcolor{gris}{\asignatura}}
+\fancyfoot[C]{\sffamily\scriptsize\textcolor{pc}{\nomparte}}
+\fancyfoot[R]{\sffamily\scriptsize\bfseries\textcolor{pc}{\thepage}}
+\AddToShipoutPictureBG{\ifnum\numparte>0 \AtPageUpperLeft{%
+ \begin{tikzpicture}[overlay]
+ \fill[pc] (\paperwidth-6mm,{-6mm-22mm*(\numparte-1)}) rectangle ++(6mm,-21mm);
+ \node[text=white,font=\sffamily\bfseries\large] at (\paperwidth-3mm,{-16.5mm-22mm*(\numparte-1)}) {\numparte};
+ \end{tikzpicture}}\fi}
+% ---------- table of contents ----------
+\newcommand\tocp[4]{\par\ifnum#1=4 \columnbreak\fi\needspace{4\baselineskip}\vspace{4pt}{\sffamily\bfseries\color{t#1}\makebox[1.3em][l]{#1}\parbox[t]{\dimexpr\linewidth-3.4em}{\raggedright #2}\hfill\hyperlink{parte#1}{#3}\par}\vspace{1.5pt}}
+\newcommand\tocs[4]{\par{\sffamily\footnotesize\makebox[2.3em][l]{\textcolor{t#4}{#1}}\parbox[t]{\dimexpr\linewidth-4.1em}{\raggedright #2}\hfill\textcolor{gris}{#3}\par}}
+\makeatletter\newcommand\indicegeneral{\@starttoc{toc}}\makeatother
+\newcounter{sec}\newcounter{fig}\newcounter{tema}
+\newcommand\parte[2]{\clearpage\colorlet{pc}{t#1}\setcounter{tema}{#1}\setcounter{sec}{0}\setcounter{fig}{0}\setcounter{equation}{0}%
+ \gdef\numparte{#1}\gdef\nomparte{#2}\hypertarget{parte#1}{}%
+ \addtocontents{toc}{\protect\tocp{#1}{#2}{\thepage}{}}%
+ \noindent\begin{tikzpicture}\fill[pc] (0,0) rectangle (\linewidth,.86);
+ \node[text=white,font=\sffamily\bfseries\Large,anchor=west] at (.25,.43) {#1};
+ \node[text=white,font=\sffamily\bfseries\Large,anchor=west] at (1.05,.43) {#2};\end{tikzpicture}\par\vspace{2mm}}
+\renewcommand\theequation{\arabic{tema}.\arabic{equation}}
+% ---------- FIXED STRUCTURE OF EVERY SECTION: from the general to the particular ----------
+% \concepto{key}{Name}     opens the section; the title is always the name of the object
+%   \definicion              1. Concept       what it is
+%   \elementos{...}          2. Elements      what it is made of
+%   \propiedades{...}        3. Properties    what follows from it
+%   \conexiones              4. Connections   \verc{key} = Name [n.m], \ver{key} = [n.m]
+%   \preguntas \preg{?}{a}   5. Questions     with their answer
+% If a phase is missing or out of order, the .log shows a line with the word ESTRUCTURA.
+\newcounter{fase}\newcounter{fasesum}\def\cactual{}
+\makeatletter
+\def\vacio{}\newcommand\cierraconcepto{\ifx\cactual\vacio\else\ifnum\value{fasesum}=31\else\typeout{ESTRUCTURA: en "\cactual" faltan fases (suma \arabic{fasesum} de 31)}\fi\fi}
+\newcommand\marcafase[2]{\ifnum#1<\value{fase}\typeout{ESTRUCTURA: en "\cactual" la fase #1 esta desordenada}\fi
+ \ifnum#1=\value{fase}\else\addtocounter{fasesum}{#2}\fi\setcounter{fase}{#1}}
+\newcommand\concepto[2]{\cierraconcepto\gdef\cactual{#1}\setcounter{fase}{0}\setcounter{fasesum}{0}%
+ \par\vskip 0pt plus 4\baselineskip\penalty0\vskip 0pt plus -4\baselineskip\stepcounter{sec}\addvspace{11pt plus 3pt}\edef\sn{\arabic{tema}.\arabic{sec}}%
+ \addtocontents{toc}{\protect\tocs{\sn}{#2}{\thepage}{\arabic{tema}}}%
+ {\noindent\phantomsection\def\@currentlabel{\sn}\def\@currentlabelname{#2}\label{#1}\sffamily\bfseries\large\color{pc}\raggedright\sn\enspace #2\par}\nobreak\vspace{2.5pt}{\color{pc!45}\hrule height .6pt}\nobreak\vspace{4pt}\nobreak}
+\makeatother
+\newcommand\ver[1]{\hyperref[#1]{\textcolor{pc}{\sffamily\footnotesize\bfseries[\ref*{#1}]}}}
+\newcommand\verc[1]{\hyperref[#1]{\textcolor{pc}{\sffamily\footnotesize\bfseries\nameref*{#1} [\ref*{#1}]}}}
+\newcommand\etiq[1]{\tcbox[on line,colback=pc,colframe=pc,boxrule=0pt,arc=.7mm,boxsep=0pt,left=1.1mm,right=1.1mm,top=.75mm,bottom=.75mm]{\sffamily\bfseries\fontsize{6.8}{7}\selectfont\textcolor{white}{\MakeUppercase{#1}}}}
+\newcommand\definicion{\marcafase{1}{1}\par\noindent\etiq{Concept}\enspace\ignorespaces}
+\newcommand\fasetit[2]{\par\addvspace{6pt plus 2pt}{\noindent\raggedright\hangindent=1em\etiq{#1}\enspace{\sffamily\bfseries\small #2}\par}\nobreak\vspace{1.5pt}\nobreak\noindent\ignorespaces}
+\newcommand\elementos[1]{\marcafase{2}{2}\fasetit{Elements}{#1}}
+\newcommand\propiedades[1]{\marcafase{3}{4}\fasetit{Properties}{#1}}
+\newcommand\conexiones{\marcafase{4}{8}\par\addvspace{6pt plus 2pt}\noindent\etiq{Connections}\enspace\ignorespaces}
+\newcommand\preguntas{\marcafase{5}{16}\par\addvspace{6pt plus 2pt}\noindent\etiq{Questions}\enspace\ignorespaces}
+\newcommand\preg[2]{{\sffamily\bfseries\footnotesize\textcolor{pc}{#1}}\enspace #2\par\noindent\ignorespaces}
+\newcommand\ejemplo[1]{\par\addvspace{3pt}\noindent{\sffamily\bfseries\footnotesize\textcolor{gris}{#1.}}\enspace\ignorespaces}
+\newcommand\anexo{\cierraconcepto\gdef\cactual{}\par\addvspace{11pt plus 3pt}\addtocontents{toc}{\protect\tocs{\arabic{tema}.A}{Worked exercises}{\thepage}{\arabic{tema}}}%
+ {\noindent\sffamily\bfseries\large\color{pc}\arabic{tema}.A\enspace Worked exercises\par}\nobreak\vspace{2pt}\nobreak}
+\newcommand\ejer[1]{\par\addvspace{5pt plus 2pt}\noindent{\sffamily\bfseries\small\textcolor{pc}{#1}}\enspace\ignorespaces}
+% ---------- boxes ----------
+\tcbset{base/.style={enhanced,arc=1.2mm,boxrule=.5pt,left=2mm,right=2mm,top=1.2mm,bottom=1.2mm,before skip=6pt plus 2pt,after skip=6pt plus 2pt,parbox=false,fonttitle=\sffamily\bfseries\small}}
+\newtcolorbox{formula}[1]{base,colback=pc!5,colframe=pc!55,coltitle=pc,title={#1},attach title to upper={\par},fontupper=\setlength\parindent{0pt}\setlength\abovedisplayskip{2pt}\setlength\belowdisplayskip{1pt}}
+\newtcolorbox{idea}{base,colback=white,frame hidden,boxrule=0pt,borderline west={1.2mm}{0pt}{pc},left=3mm,colbacktitle=white,coltitle=pc,title=Idea,attach title to upper={\enspace}}
+\newtcolorbox{cuidado}{base,colback=cofe!4,frame hidden,boxrule=0pt,borderline west={1.2mm}{0pt}{cofe},left=3mm,coltitle=cofe,title=Caution,attach title to upper={\enspace}}
+\newtcolorbox{cadena}[1][Complete chain]{base,colback=black!3,colframe=black!25,coltitle=tinta,fontupper=\setlength\parindent{0pt},title={#1},attach title to upper={\par}}
+\newcommand\flecha{\unskip\ \textcolor{pc}{$\Rightarrow$}\ \ignorespaces}
+% ---------- figures: drawing and caption below, inseparable ----------
+\newcommand\fig[2]{\par\stepcounter{fig}\addvspace{6pt plus 2pt}\noindent\begin{minipage}{\linewidth}\centering\sffamily\footnotesize #1\par\vspace{3pt}
+ \parbox{.96\linewidth}{\scriptsize\textcolor{pc}{\textbf{Figure \arabic{tema}.\arabic{fig}.}} #2}\end{minipage}\par\addvspace{6pt plus 2pt}}
+\tikzset{>={Stealth[length=1.8mm]},eje/.style={->,line width=.7pt,tinta},cur/.style={line width=1.1pt},gui/.style={densely dashed,gris,line width=.5pt},
+ pto/.style={circle,fill=#1,inner sep=1.3pt},pto/.default=tinta,
+ act/.style={decorate,decoration={snake,amplitude=.7mm,segment length=2.6mm,post length=2mm},->,cacu,line width=.9pt},
+ pas/.style={decorate,decoration={snake,amplitude=.5mm,segment length=2mm},csim,line width=.9pt},
+ caja/.style={draw=#1,rounded corners=1mm,line width=.8pt,align=center,inner sep=1.5mm},caja/.default=tinta,
+ fl/.style={->,line width=.8pt,#1},fl/.default=tinta}
+% ---------- dense diagram ----------
+\newcommand\num[1]{\tikz[baseline=(n.base)]\node[circle,fill=pc,text=white,font=\sffamily\bfseries\scriptsize,inner sep=1pt,minimum size=3.9mm](n){#1};}
+\newtcolorbox{blq}[2]{enhanced,arc=1mm,boxrule=.6pt,colback=white,colframe=pc!60,left=1.6mm,right=1.6mm,top=.8mm,bottom=.8mm,boxsep=0pt,before skip=0pt,after skip=0pt,
+ fontupper=\sffamily\fontsize{8.3}{10.4}\selectfont,before upper={\setlength\parindent{0pt}\setlength\parskip{1.5pt}\setlength\abovedisplayskip{1.5pt}\setlength\belowdisplayskip{1.5pt}\setlength\abovedisplayshortskip{1pt}\setlength\belowdisplayshortskip{1pt}\raggedright{\hyphenpenalty=10000\num{#1}\hspace{1mm}\bfseries\color{pc}\fontsize{9.2}{11}\selectfont #2\par}}}
+\newlength\altoesq
+% diagram column: measures its natural height and, if it does not fit, shrinks it keeping the width
+\newsavebox\cajaesq\newlength\natesq\newlength\ancesq
+\newif\ifnocabe\newcounter{pct}
+% optional #1: initial size in % (lowered one by one if it does not fit). Fixing it speeds up compilation
+\newcommand\colesq[4][112]{\setcounter{pct}{#1}\stepcounter{pct}\nocabetrue
+ \loop\ifnocabe\addtocounter{pct}{-1}\pgfmathsetmacro\esc{\value{pct}/100}%
+  \pgfmathsetlength\ancesq{#3*\linewidth/\esc}%
+  \sbox\cajaesq{\begin{minipage}[t]{\ancesq}\vspace{0pt}#4\end{minipage}}\setlength\natesq{\esc\dimexpr\ht\cajaesq+\dp\cajaesq\relax}%
+  \ifdim\natesq>\dimexpr#2\relax\ifnum\value{pct}<80 \nocabefalse\fi\else\nocabefalse\fi
+ \repeat
+ \typeout{ESQUEMA \arabic{tema}: escala \esc\space alto \the\natesq\space de \the\dimexpr#2\relax}%
+ \pgfmathsetlength\natesq{(#2)/\esc}%
+ \scalebox{\esc}{\begin{minipage}[t][\natesq][s]{\ancesq}\vspace{0pt}#4\end{minipage}}}
+\newenvironment{esquema}{\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\fontsize{8.6}{10.6}\selectfont\noindent}{\par}
+\newcommand\fm[1]{\tcbox[on line,colback=pc!9,colframe=pc!9,boxrule=0pt,arc=.7mm,boxsep=0pt,left=1mm,right=1mm,top=.7mm,bottom=.7mm]{$#1$}}
+\renewcommand\arraystretch{1.15}
+\newcommand\autoalto{\par\setlength\altoesq{\dimexpr\textheight-\pagetotal-3.5mm\relax}}
+
+% removes from a nested drawing the options inherited from the enclosing node
+\newcommand\limpio{\tikzset{anchor=center,every picture/.append style={sharp corners}}}
+% small figure inside a block of the diagram
+\newcommand\mini[2]{\par{\centering\includegraphics[width=#1\linewidth]{#2}\par}}
+% ---------- chain of atoms ----------
+\newcommand\muelle[3]{\draw[decorate,decoration={zigzag,segment length=1.7mm,amplitude=.9mm,pre length=.8mm,post length=.8mm},line width=.6pt,gris,sharp corners] (#1,#3)--(#2,#3);}
+\newcommand\ligera[2]{\draw[copt,fill=white,line width=1pt] (#1,#2) circle (.15);}
+\newcommand\pesada[2]{\fill[cacu] (#1,#2) circle (.22);}
+% ---------- figure computed with Python (folder simulations/) ----------
+% \gfig[scale]{file}{caption}
+\newcommand\gfig[3][1]{\fig{\includegraphics[scale=#1,max width=\linewidth]{#2}}{#3}}

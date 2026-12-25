@@ -1,0 +1,19 @@
+{
+  "heat_capacity": {
+    "T=0.5": {
+      "value": 1.9562174522175118,
+      "standard_error": 0.0225528600748789
+    },
+    "T=1.0": {
+      "value": 1.9959359553528857,
+      "standard_error": 0.025229011557886493
+    },
+    "T=1.5": {
+      "value": 1.9964237322381386,
+      "standard_error": 0.024401620084287715
+    }
+  },
+  "heat_capacity_exact_ring": 1.9921875,
+  "relative_displacement_max_rel_dev": 0.022198183734436827,
+  "zero_point_bond_fluctuation": 0.5453524647190416
+}

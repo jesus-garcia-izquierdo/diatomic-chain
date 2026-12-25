@@ -1,0 +1,16 @@
+{
+  "sound_velocity": 0.408248290463863,
+  "acoustic_top": 1.0,
+  "optical_bottom": 1.4142135623730951,
+  "optical_top": 1.7320508075688772,
+  "gap": 0.41421356237309515,
+  "ring_vs_bloch_max_diff": 2.428586589678112e-08,
+  "max_optical_group_speed": 0.16339938965230172,
+  "SI_example": {
+    "omega_optical_top_rad_s": 35992629543025.43,
+    "nu_THz": 5.728404906647884,
+    "hbar_omega_meV": 23.690779112807988,
+    "temperature_K": 274.9200755282204,
+    "sound_velocity_m_s": 4958.268978380422
+  }
+}

@@ -1,0 +1,292 @@
+\parte{3}{The diatomic chain}
+\begin{esquema}\begin{tikzpicture}[x=1cm,y=1cm]
+\path (0,0) rectangle (27.75,-3.5);
+\node[anchor=north west,draw=pc!60,fill=pc!4,rounded corners=1mm,line width=.8pt,inner sep=2mm,text width=11.4cm] (a) at (0,0) {\limpio\key{DIATOMIC CHAIN}: alternating masses $m_1<m_2$, springs $K$\\[1mm]
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[csim!14](1,-.75)rectangle(4,.75);
+\muelle{0}{1.6}{0}\muelle{1.9}{3.2}{0}\muelle{3.65}{4.95}{0}\muelle{5.25}{6.55}{0}\muelle{7}{8.3}{0}\muelle{8.6}{9.9}{0}
+\ligera{1.75}{0}\pesada{3.42}{0}\ligera{5.1}{0}\pesada{6.78}{0}\ligera{8.45}{0}
+\node at(1.75,.45){$u_{1,n}$};\node at(3.42,.47){$u_{2,n}$};\node at(5.2,.45){$u_{1,n+1}$};\node at(6.9,.47){$u_{2,n+1}$};\node at(2.55,-.5){cell $n$};
+\draw[<->](1.75,-.95)--(5.1,-.95)node[midway,below]{$a=2\ell_0$};
+\end{tikzpicture}};
+\node[caja,anchor=west,text width=6.1cm] (b) at (12.8,-.85) {\textbf{Between cells}: translational symmetry\\the phase $\ee^{\ii ka}$, with \mbox{$-\pi/a<k\le\pi/a$}};
+\node[caja,anchor=west,text width=6.1cm] (c) at (12.8,-2.55) {\textbf{Within the cell}: two atoms\\two amplitudes $e_1$, $e_2$ to be determined};
+\node[caja=pc,fill=pc!7,anchor=west,text width=6.3cm] (d) at (21,-1.7) {\key{One $2\times2$ problem for each $k$}\\[1pt]\mbox{$\hat D(k)\,\vec e=\omega^2\vec e$}\\$N$ values of $k$ times 2 branches: $2N$ modes};
+\draw[fl](a.east|-b.west)--(b.west);\draw[fl](a.east|-c.west)--(c.west);\draw[fl](b.east)--(d.west);\draw[fl](c.east)--(d.west);
+\end{tikzpicture}\end{esquema}
+\vspace{1mm}\autoalto
+\noindent\colesq[125]{\altoesq}{.325}{%
+\begin{blq}{1}{Lattice with a basis: Bloch's theorem}
+Translating by $\ell_0$ swaps the masses and is no longer a symmetry. Translating by $a$ is.
+\[u_{s,n}=\frac{e_s}{\sqrt{m_s}}\,\ee^{\ii(kna-\omega t)}\]
+\end{blq}\vfill
+\begin{blq}{2}{Dynamical matrix: elements}
+\[\hat D=\begin{pmatrix}\dfrac{2K}{m_1}&-\dfrac{K(1+\ee^{-\ii ka})}{\sqrt{m_1m_2}}\\[2.5mm]-\dfrac{K(1+\ee^{\ii ka})}{\sqrt{m_1m_2}}&\dfrac{2K}{m_2}\end{pmatrix}\]
+Diagonal: each atom with its neighbours fixed. Off-diagonal: coupling between the two.
+\end{blq}\vfill
+\begin{blq}{3}{Branch: dispersion relation}
+\[\fm{\omega_\pm^2=\frac K\mu\pm K\sqrt{\frac1{\mu^2}-\frac{4}{m_1m_2}\sin^2\!\frac{ka}2}}\]
+with $1/\mu=1/m_1+1/m_2$.\\[1.5mm]
+\centering\renewcommand\arraystretch{1.3}\begin{tabular}{@{}lll@{}}&$k\to0$&$k=\pi/a$\\\hline
+\acu{acoustic}&$v_s|k|$&$\sqrt{2K/m_2}$\\\opt{optical}&$\sqrt{2K/\mu}$&$\sqrt{2K/m_1}$\\\end{tabular}\par
+\end{blq}}\hfill
+\colesq[125]{\altoesq}{.325}{%
+\begin{blq}{4}{Acoustic and optical branches: shape}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[eje](-3.5,0)--(3.8,0)node[above]{$k$};\draw[eje](0,0)--(0,4.6)node[right]{$\omega$};
+\fill[black!9](-3.1,2.2)rectangle(3.1,3.11);\node at(0,2.65){forbidden frequencies};
+\draw[cur,cacu]plot[domain=-180:180,samples=90]({3.1*\x/180},{2.2*sqrt(1.5-sqrt(2.25-2*sin(\x/2)^2))});
+\draw[cur,copt]plot[domain=-180:180,samples=90]({3.1*\x/180},{2.2*sqrt(1.5+sqrt(2.25-2*sin(\x/2)^2))});
+\draw[gui](0,0)--(2.2,2.0);\node[gris]at(1.95,.75){$v_s|k|$};\draw[gris,line width=.4pt](1.6,.95)--(1.2,1.1);
+\node[below]at(-3.1,0){$-\pi/a$};\node[below]at(3.1,0){$\pi/a$};
+\node at(2.3,4.05){\opt{optical}};\node at(-2.75,.8){\acu{acoustic}};
+\end{tikzpicture}\end{adjustbox}\par
+\end{blq}\vfill
+\begin{blq}{5}{Acoustic and optical branches: motion}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y/\c/\t/\r/\da/\db/\dc/\dd in {0/cacu/{$k\to0$}/{$u_2=u_1$}/.55/.55/.55/.55,-.85/cacu/{$k=\pi/a$}/{$u_1=0$}/0/.55/0/-.55,-1.7/copt/{$k=0$}/{$m_1u_1=-m_2u_2$}/.55/-.3/.55/-.3,-2.55/copt/{$k=\pi/a$}/{$u_2=0$}/.55/0/-.55/0}{
+\node[anchor=east,text=\c]at(-.3,\y){\t};\draw[gris!60](0,\y-.1)--(4.2,\y-.1);
+\draw[\c,fill=white,line width=1pt](.4,\y-.1)circle(.13);\fill[\c](1.5,\y-.1)circle(.19);\draw[\c,fill=white,line width=1pt](2.6,\y-.1)circle(.13);\fill[\c](3.7,\y-.1)circle(.19);
+\foreach \px/\d in {.4/\da,1.5/\db,2.6/\dc,3.7/\dd}{\ifdim\d pt=0pt\else\draw[->,\c,line width=.8pt](\px,\y+.22)--++(\d,0);\fi}
+\node[anchor=west]at(4.3,\y){\r};}
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+With opposite charges, the optical mode at $k=0$ is an oscillating dipole and absorbs light.
+\end{blq}}\hfill
+\colesq[125]{\altoesq}{.325}{%
+\begin{blq}{6}{Acoustic branch: speed of sound}
+\[v_s=a\sqrt{\frac K{2(m_1+m_2)}}\]
+Total mass of the cell and two springs in series.
+\end{blq}\vfill
+\begin{blq}{7}{Band gap: origin}
+With $m_1=m_2$ the branches are the folded monatomic one and touch at $k=\pi/a$. The mass difference couples those two modes and splits them:
+\[\omega_\pm^2=\underbrace{K\Big(\frac1{m_1}+\frac1{m_2}\Big)}_{\text{mean}}\pm\underbrace{K\Big(\frac1{m_1}-\frac1{m_2}\Big)}_{\text{coupling }K'}\]
+It is hybridisation with $k_1=k_2$. With equal masses there is no band gap.
+\end{blq}\vfill
+\begin{blq}{8}{Evanescent wave: attenuation}
+If $\omega$ is forbidden, $k=\pi/a+\ii\kappa$ and $u_n\propto(-1)^n\ee^{-\kappa na}$.\\[1mm]
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[eje](0,0)--(6.6,0)node[below left]{$na$};\draw[eje](0,-1.05)--(0,1.25)node[right]{$u_n$};
+\draw[gui]plot[domain=0:6,samples=40](\x,{exp(-\x/1.7)});\draw[gui]plot[domain=0:6,samples=40](\x,{-exp(-\x/1.7)});
+\foreach \n in {0,...,9}{\draw[pc,line width=.8pt](\n*.65,0)--(\n*.65,{exp(-\n*.65/1.7)*(1-2*mod(\n,2))});\fill[pc](\n*.65,{exp(-\n*.65/1.7)*(1-2*mod(\n,2))})circle(.085);}
+\node at(4.6,.75){\fm{\kappa_{\max}a=\ln(m_2/m_1)}};
+\end{tikzpicture}\end{adjustbox}\par
+\end{blq}}
+\clearpage\begin{multicols}{3}
+\concepto{red}{Lattice with a basis}
+\definicion
+A \key{lattice with a basis} is a crystal formed by the repetition of a cell that contains more than one atom. The diatomic chain is the simplest one: two alternating masses $m_1<m_2$, separated by a distance $\ell_0$ and joined by equal springs $K$.
+
+\elementos{Unit cell and basis}
+The translation by $\ell_0$ takes each light mass to the position of a heavy one. The operator that represents it does not commute with $\Mm$ and is no longer a symmetry. The shortest translation that leaves the chain unchanged is $a=2\ell_0$. The crystal is described by a \key{unit cell} of length $a$ and a \key{basis} of two atoms, $s=1,2$. The displacement of atom $s$ in cell $n$ is $u_{s,n}$.
+
+\propiedades{Bloch's theorem}
+The symmetry argument applies in the same way, but from cell to cell. In going from cell $n$ to $n+1$ the mode only acquires a phase $\ee^{\ii ka}$. Within the cell symmetry says nothing, and two amplitudes remain to be determined:
+\begin{formula}{Bloch's theorem}
+\begin{equation}\label{eq:bloch}
+u_{s,n}(t)=\frac{e_s}{\sqrt{m_s}}\;\ee^{\ii(kna-\omega t)}
+\end{equation}
+\end{formula}
+The factor $1/\sqrt{m_s}$ is the change $\vec e=\Mm^{1/2}\vec A$ of~\eqref{eq:D}, and it makes the matrix of the problem Hermitian. The Brillouin zone is now $-\pi/a<k\le\pi/a$, half of that with a single mass.
+
+\conexiones
+It generalises the \verc{onda}, which is the case of one atom per cell. The \verc{brillouin} is halved, but at each $k$ there are two modes, so the total number is preserved. To find them, the equation of motion is written within the cell.
+
+\preguntas
+\preg{Does it matter which two atoms are chosen as the cell?}{No. Choosing the adjacent pair changes the relative phase of $e_1$ and $e_2$, but not the frequencies nor the motion of the atoms.}
+
+\concepto{matriz}{Dynamical matrix}
+\definicion
+The \key{dynamical matrix} $\hat D(k)$ is the matrix whose eigenvalues are the squared frequencies of the modes with wave number $k$. Its size is the number of atoms per cell, not that of the crystal.
+
+\elementos{Equations of the cell}
+Each atom is joined to its two neighbours, which are always of the other kind:
+\begin{equation}\label{eq:diat}
+\begin{aligned}
+m_1\ddot u_{1,n}&=-K(2u_{1,n}-u_{2,n}-u_{2,n-1}),\\
+m_2\ddot u_{2,n}&=-K(2u_{2,n}-u_{1,n}-u_{1,n+1}).
+\end{aligned}
+\end{equation}
+Substituting~\eqref{eq:bloch}, the atoms of the adjacent cells contribute a factor $\ee^{\pm\ii ka}$ and the dependence on $n$ disappears. We are left with $\hat D(k)\,\vec e=\omega^2\vec e$, where
+\begin{equation}\label{eq:Dk}
+\hat D(k)=\begin{pmatrix}\dfrac{2K}{m_1}&-\dfrac{K(1+\ee^{-\ii ka})}{\sqrt{m_1m_2}}\\[3mm]-\dfrac{K(1+\ee^{\ii ka})}{\sqrt{m_1m_2}}&\dfrac{2K}{m_2}\end{pmatrix}.
+\end{equation}
+
+\propiedades{Trace, determinant and number of modes}
+The sum of the two eigenvalues is the trace, $2K/\mu$, with the reduced mass $1/\mu=1/m_1+1/m_2$, and it does not depend on $k$. Their product is the determinant:
+\begin{equation}\label{eq:det}
+\omega_+^2\,\omega_-^2=\frac{2K^2(1-\cos ka)}{m_1m_2}=\frac{4K^2}{m_1m_2}\sin^2\frac{ka}2 .
+\end{equation}
+The matrix of size $2N$ has been divided into $N$ blocks of size $2$, one for each allowed $k$, and there are $2N$ modes in total.
+
+\conexiones
+It is the matrix $\hat D$ of \verc{modo}, written in the basis of plane waves. With its trace and its determinant the quadratic equation is solved at once, and each solution is a branch.
+
+\preguntas
+\preg{What size would it have in a three-dimensional crystal?}{$3p\times3p$ with $p$ atoms per cell, because each atom moves in three directions. This gives $3p$ branches: 3 acoustic and $3p-3$ optical.}
+
+\concepto{rama}{Branch}
+\definicion
+A \key{branch} is each of the continuous curves $\omega(k)$ that form the dispersion relation of a crystal with a basis. The diatomic chain has two.
+
+\elementos{Lower and upper branches}
+The equation $\det(\hat D-\omega^2)=0$ is quadratic in $\omega^2$ and its solutions are
+\begin{formula}{Dispersion relation of the diatomic chain}
+\begin{equation}\label{eq:disp}
+\omega_\pm^2(k)=\frac K\mu\pm K\sqrt{\frac1{\mu^2}-\frac4{m_1m_2}\sin^2\frac{ka}2}
+\end{equation}
+\end{formula}
+The minus sign gives the \acu{acoustic branch} and the plus sign the \opt{optical branch}.
+
+\gfig{03_dispersion_a}{The two branches for $m_2/m_1=2$ and the frequencies of a ring of 24 atoms, obtained by diagonalising the $24\times24$ matrices without using the symmetry.}
+
+\propiedades{Values at the centre and at the edge}
+Since the trace does not depend on $k$, if one branch rises the other one falls. The exact formulas and the frequencies of the full ring agree to within $2\times10^{-8}$. The extreme values are
+\fig{\small\renewcommand\arraystretch{1.35}\begin{tabular}{lll}\toprule&$k\to0$&$k=\pi/a$\\\midrule
+\acu{Acoustic}&$v_s|k|$&$\sqrt{2K/m_2}$\\\opt{Optical}&$\sqrt{2K/\mu}$&$\sqrt{2K/m_1}$\\\bottomrule\end{tabular}}{Frequencies of the two branches at the centre and at the edge of the zone.}
+
+\conexiones
+The branches are the \verc{dispersion} of a lattice with a basis. Each one corresponds to a different kind of motion, studied separately: first the acoustic one and then the optical one.
+
+\preguntas
+\preg{Can the two branches cross?}{Not if $m_1\ne m_2$. The root of~\eqref{eq:disp} would vanish only if $(m_1+m_2)^2=4m_1m_2\sin^2(ka/2)$, which requires equal masses and $k=\pi/a$.}
+
+\concepto{acustica}{Acoustic branch}
+\definicion
+The \key{acoustic branch} is the branch whose frequency vanishes as $k\to0$. In it the two atoms of the cell move in the same direction, and for long waves it is sound.
+
+\elementos{Amplitude ratio}
+The first row of~\eqref{eq:Dk} gives the relative motion of the two atoms in any mode,
+\begin{equation}\label{eq:coc}
+\frac{u_2}{u_1}=\frac{2K-m_1\omega^2}{K(1+\ee^{-\ii ka})}.
+\end{equation}
+In the acoustic branch it equals $1$ as $k\to0$ and grows towards the zone edge, where $u_1=0$ and only the \acu{heavy} mass moves.
+
+\gfig{04_mode_shapes_b}{Amplitude ratio along each branch: positive in the acoustic one and negative in the optical one.}
+
+\propiedades{Speed of sound}
+As $k\to0$ the product~\eqref{eq:det} tends to zero. With $\omega_+^2\simeq2K/\mu$ we obtain $\omega_-\simeq v_s|k|$ and
+\begin{formula}{Speed of sound}
+\begin{equation}\label{eq:vs}
+v_s=a\sqrt{\frac{K}{2(m_1+m_2)}}
+\end{equation}
+\end{formula}
+A long wave displaces the cell almost as a block. What counts is the total mass, $m_1+m_2$, and the stiffness of the two springs of the cell placed in series, $K/2$. At exactly $k=0$ all the atoms move alike and the frequency is zero: it is the free translation of the whole chain.
+
+\conexiones
+For long waves it behaves like the string of the \verc{continuo}, with density $(m_1+m_2)/a$. In the remaining branch the two atoms move in opposite directions.
+
+\preguntas
+\preg{Why is there always a branch that starts at zero?}{Because displacing the whole crystal costs no energy. This occurs in any crystal, and in three dimensions there are three such branches, one for each direction.}
+
+\concepto{optica}{Optical branch}
+\definicion
+The \key{optical branch} is the branch whose frequency does not vanish at $k=0$. In it the two atoms of the cell move against each other.
+
+\elementos{Relative motion}
+At $k=0$ the frequency is $\omega_+(0)=\sqrt{2K/\mu}$, the highest of the whole chain, and~\eqref{eq:coc} gives $u_2/u_1=-m_1/m_2$, that is,
+\begin{equation}
+m_1u_1+m_2u_2=0 .
+\end{equation}
+The centre of mass of the cell is at rest and all the cells oscillate in phase. At the zone edge only the \opt{light} mass moves.
+
+\gfig{04_mode_shapes_c}{Displacements in the limiting cases, with the light mass in white and the heavy one in colour. The first is drawn with $k=2\pi/6a$ so that the wave is visible.}
+
+\propiedades{Coupling to light and negative group velocity}
+If the atoms are ions of opposite charge, the motion at $k=0$ forms an electric dipole that oscillates and couples to light. An infrared photon of the same frequency has a wave number tens of thousands of times smaller than the zone edge, because the speed of light is much larger than $v_s$, so it only excites modes with $k\simeq0$. Hence the name of the branch.
+
+The frequency decreases as $k$ increases, hence $v_g<0$ for $k>0$. The energy of an optical packet travels in the direction opposite to that of its crests.
+
+\gfig{03_dispersion_c}{Group velocity of the two branches. In the optical one its sign is opposite to that of $k$.}
+
+\conexiones
+The group velocities of the two branches have opposite signs, and that of the optical \verc{paquete} is checked in chapter 5 \ver{simpaquete}. Between the maximum of the \verc{acustica} and the minimum of the optical one there is an interval without modes.
+
+\preguntas
+\preg{Is there an optical branch in a crystal of a single element?}{Yes, if the cell contains more than one atom. Diamond has two carbon atoms per cell and three optical branches, although they do not absorb infrared light to first order because the atoms do not have different charges.}
+
+\concepto{banda}{Band gap}
+\definicion
+A \key{band gap} is an interval of frequencies in which the crystal has no modes. In the diatomic chain it extends from $\sqrt{2K/m_2}$ to $\sqrt{2K/m_1}$.
+
+\elementos{Modes at the zone edge}
+At $k=\pi/a$ we have $1+\ee^{\ii ka}=0$ and matrix~\eqref{eq:Dk} is diagonal. The two atoms are decoupled. In the acoustic branch only the heavy mass moves and in the optical one only the light mass, and in both cases the moving ones alternate their direction from one cell to the next. The mass at rest receives equal and opposite forces from its two neighbours.
+
+\gfig{04_mode_shapes_a}{Fraction of the kinetic energy carried by the light mass. In the acoustic branch it goes from $1/3$ to zero, and in the optical one from $2/3$ to one.}
+
+\propiedades{Origin and width}
+We start from $m_1=m_2$. In that case the chain is the monatomic one described with a cell of twice the size, and its curve appears folded into the smaller zone. What we call acoustic and optical branches are two pieces of the same curve, which join at $k=\pi/a$. There, two different standing waves have the same frequency, one with its nodes at atoms 1 and the other with its nodes at atoms 2. In the basis $(e_1\pm e_2)/\sqrt2$ the matrix at that point is
+\begin{equation}
+\hat D=\begin{pmatrix}K/\mu&K'\\K'&K/\mu\end{pmatrix},\quad K'=K\Big(\frac1{m_1}-\frac1{m_2}\Big).
+\end{equation}
+The mass difference acts as a coupling, lifts the degeneracy and splits the levels by $\omega_+^2-\omega_-^2=2K'$. Far from the edge the frequencies that are coupled are very different and the effect is small.
+
+\gfig{03_dispersion_b}{Opening of the band gap as the masses become different, with $m_1+m_2$ fixed.}
+
+\gfig{03_dispersion_d}{Allowed bands as a function of the mass ratio, with $m_1$ and $K$ fixed.}
+
+\conexiones
+It is the \verc{hibridacion} of two oscillators with $k_1=k_2=K/\mu$. The same mechanism opens the energy gaps of the electrons in a crystal. The absence of modes does not prevent a force from being applied at that frequency, and what happens then is an evanescent wave.
+
+\preguntas
+\preg{Do the masses have to be different?}{No. It is enough that the translation by $\ell_0$ is no longer a symmetry. With equal masses and alternating springs $K_1\ne K_2$ it also appears, as shown in exercise 2.}
+
+\concepto{evanescente}{Evanescent wave}
+\definicion
+An \key{evanescent wave} is a vibration whose amplitude decays exponentially away from the source. It is the response of the crystal to a forbidden frequency.
+
+\elementos{Complex wave number}
+We solve for $k$ as a function of $\omega$. From the sum and the product of the eigenvalues,
+\begin{equation}\label{eq:s}
+\sin^2\frac{ka}2=s(\omega),\quad s(\omega)=\frac{m_1m_2}{4K^2}\,\omega^2\Big(\frac{2K}\mu-\omega^2\Big).
+\end{equation}
+Inside the bands $0\le s\le1$ and $k$ is real. In the gap $s>1$ and there is no real $k$, but there is a complex one, $k=\pi/a+\ii\kappa$. The wave $\ee^{\ii kna}$ is then $(-1)^n\ee^{-\kappa na}$, with
+\begin{equation}\label{eq:kappa}
+\cosh\kappa a=2s(\omega)-1 .
+\end{equation}
+
+\propiedades{Maximum attenuation}
+The attenuation is maximum where $s$ is, at $\omega^2=K/\mu$. There $s=(m_1+m_2)^2/4m_1m_2$, from which $\cosh\kappa a=\frac12(m_2/m_1+m_1/m_2)$ and
+\begin{formula}{Maximum attenuation in the band gap}
+\begin{equation}\label{eq:ln}
+\kappa_{\max}\,a=\ln\frac{m_2}{m_1}
+\end{equation}
+\end{formula}
+For each cell the amplitude is multiplied by $m_1/m_2$. The result does not depend on $K$, which only sets the frequency scale. Above $\omega_+(0)$ something similar happens with $s<0$, and $\cosh\kappa a=1-2s$ grows without limit.
+
+\conexiones
+It extends the \verc{rama} to complex values of $k$. It is checked in chapter 5 by applying a force at one end, following \verc{forzada}. With all the frequencies known, the next chapter uses them to compute how much energy the chain stores at a given temperature.
+
+\preguntas
+\preg{Where does the energy applied at a forbidden frequency go?}{It stays close to the source. In the steady state without friction, the force returns in one half cycle the energy it delivers in the other, and the mean work is zero.}
+
+\begin{cadena}[Chapter summary]
+Two atoms per cell \flecha Bloch's theorem \flecha $2\times2$ matrix \flecha branches $\omega_\pm(k)$ \flecha slope at the origin: sound \flecha splitting at the edge: band gap \flecha complex $k$: attenuation.
+\end{cadena}
+
+\anexo
+\ejer{1. Long-wave limit.} We expand~\eqref{eq:disp} for $ka\ll1$. With $\sin^2(ka/2)\simeq k^2a^2/4$ and $\sqrt{1-x}\simeq1-x/2$,
+\[\omega_-^2\simeq\frac K\mu\cdot\frac12\cdot\frac{4\mu^2}{m_1m_2}\cdot\frac{k^2a^2}4=\frac{K\mu}{2m_1m_2}\,k^2a^2 ,\]
+and since $\mu/m_1m_2=1/(m_1+m_2)$, we obtain~\eqref{eq:vs}. In a numerical calculation with very small $k$ it is not advisable to subtract the two terms of~\eqref{eq:disp}, which are almost equal, because the significant digits are lost. One computes $\omega_+^2$ and uses the product~\eqref{eq:det}.
+
+\ejer{2. Different springs.} If the bonds within the cell and between cells have constants $K_1$ and $K_2$, it is enough to replace in~\eqref{eq:Dk} $2K$ by $\sigma=K_1+K_2$ and $K(1+\ee^{\pm\ii ka})$ by $K_1+K_2\ee^{\pm\ii ka}$:
+\[\omega_\pm^2=\frac\sigma{2\mu}\pm\sqrt{\frac{\sigma^2}{4\mu^2}-\frac{4K_1K_2}{m_1m_2}\sin^2\frac{ka}2}.\]
+With equal masses, at $k=\pi/a$ this gives $\omega_\pm^2=(\sigma\pm|K_1-K_2|)/m$, and there is a band gap if $K_1\ne K_2$. The program solves this general case.
+
+\ejer{3. Group velocity.} Differentiating~\eqref{eq:disp}, the root $R=\sqrt{1/\mu^2-(4/m_1m_2)\sin^2(ka/2)}$ goes to the denominator:
+\[\frac{\dd\omega_\pm}{\dd k}=\mp\frac{Ka\sin ka}{2\,m_1m_2\,\omega_\pm R}.\]
+The signs are opposite in the two branches. At $k=\pi/a$ both velocities vanish if $m_1\ne m_2$. With equal masses $R=0$ as well and the limit is finite: the curve crosses the edge without becoming horizontal.
+
+\ejer{4. Orders of magnitude.} With the masses of sodium and chlorine ($22.99$ and $35.45$ u), $a=5.64$ Å and a spring of $K=15$ N/m, chosen only to set the scale, we obtain:
+
+\fig{\small\begin{tabular}{ll}\toprule
+$\omega_+(0)$ & $3.6\times10^{13}$ rad/s ($5.7$ THz)\\
+$\hbar\omega_+(0)$ & $24$ meV\\
+$\hbar\omega_+(0)/\kB$ & $275$ K\\
+$v_s$ & $5.0$ km/s\\\bottomrule\end{tabular}}{Scales of a chain with the masses of NaCl.}
+
+These are typical values for an ionic crystal: far infrared, energy comparable to the thermal energy at room temperature and a speed of sound of a few kilometres per second.
+
+\ejer{5. Projection on the modes.} The vectors $\vec e_b(k)$, with $b=\pm$, are orthonormal for each $k$. The projection~\eqref{eq:proy} of a state of the chain is
+\[Q_{b}(k)=\frac1{\sqrt N}\sum_{n,s}\sqrt{m_s}\;e_{s,b}^*(k)\,u_{s,n}\,\ee^{-\ii kna},\]
+a Fourier transform over the cells followed by a change of basis within the cell. The total energy is $\frac12\sum_{k,b}(|\dot Q_b|^2+\omega_b^2|Q_b|^2)$, a sum of $2N$ oscillators.
+\end{multicols}

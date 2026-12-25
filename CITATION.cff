@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Si utilizas este programa, cítalo con los datos siguientes."
+title: "Vibraciones de la cadena diatómica en Python: modos normales, relación de dispersión, densidad de estados y calor específico"
+authors:
+  - family-names: "García Izquierdo"
+    given-names: "Jesús"
+version: 2.0.0
+date-released: 2026-12-25
+license: MIT
+repository-code: "https://github.com/jesus-garcia-izquierdo/diatomic-chain"
+keywords:
+  - phonons
+  - condensed matter physics
+  - lattice dynamics
+  - density of states
+  - heat capacity
+  - Debye model
+  - Einstein model
+  - normal modes
+  - dispersion relation
+  - Langevin dynamics

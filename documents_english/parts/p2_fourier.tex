@@ -1,0 +1,329 @@
+\parte{2}{Symmetry and Fourier}
+\begin{esquema}\begin{tikzpicture}[x=1cm,y=1cm]
+\path (0,0) rectangle (27.75,-3.7);
+\node[caja=pc,fill=pc!7,anchor=west,text width=5cm] (s) at (0,-1.7) {\key{SYMMETRY}\\transformation $\hat S$ that leaves\\the energies $T$ and $U$ unchanged\\[2pt]\mbox{$\Kk\hat S=\hat S\Kk,\ \ \Mm\hat S=\hat S\Mm$}};
+\node[caja,anchor=west,text width=4.3cm] (r) at (7,-.7) {\textbf{Reflection}\\\mbox{$s=\pm1$}: symmetric and antisymmetric modes};
+\node[caja=pc,fill=pc!7,anchor=west,text width=4.3cm] (t) at (7,-2.75) {\key{Translation}\\\mbox{$s=\ee^{\ii k\ell_0}$}: plane waves};
+\draw[fl](s.east)--(r.west);\draw[fl](s.east)--(t.west);
+\node[anchor=north west,draw=pc!60,rounded corners=1mm,line width=.8pt,text width=14.9cm,inner sep=2mm] (c) at (12.4,0) {\begin{minipage}{7cm}\raggedright\limpio\key{Chain of equal masses}\\[1mm]
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x in {0,1.5,3,4.5}{\muelle{\x+.18}{\x+1.32}{0}}
+\foreach \x/\n in {0/j-1,1.5/j,3/j+1,4.5/j+2}{\fill[csim](\x,0)circle(.19);\node at(\x,-.45){$\n$};}
+\draw[<->](1.5,.45)--(3,.45)node[midway,above]{$\ell_0$};\node at(3.75,.3){$K$};\node at(4.5,.4){$m$};
+\end{tikzpicture}\\[1mm]
+Translating by one site changes nothing: all the masses oscillate alike and only the phase varies.\end{minipage}\hfill
+\begin{minipage}{7.6cm}\raggedright\limpio\key{Evolution of any state}\\[2mm]
+\begin{tikzpicture}[every node/.style={draw=csim,rounded corners=1mm,inner sep=1.6mm}]
+\node(a){$q(x,0)$};\node[right=1.2cm of a](b){$C(k)$};\node[right=2.1cm of b](d){$q(x,t)$};
+\draw[fl](a)--node[above,draw=none,inner sep=1pt]{\scriptsize Fourier}(b);\draw[fl](b)--node[above,draw=none,inner sep=1pt]{$\times\,\ee^{-\ii\omega(k)t}$}(d);
+\end{tikzpicture}\\[2mm]
+The medium enters only through $\omega(k)$.\end{minipage}};
+\draw[fl](t.east)--(t.east-|c.west);
+\end{tikzpicture}\end{esquema}
+\vspace{1mm}\autoalto
+\noindent\colesq[125]{\altoesq}{.325}{%
+\begin{blq}{1}{Plane wave: eigenvector of the translation}
+\[\fm{A_j=\ee^{\ii kx_j},\quad x_j=j\ell_0}\]
+$k$: change of phase per unit length. It labels the modes instead of $\alpha$. $\lambda=2\pi/k$.
+\end{blq}\vfill
+\begin{blq}{2}{Dispersion relation: meaning}
+\centering\renewcommand\arraystretch{1.25}\begin{tabular}{@{}ll@{}}
+\key{Feature of $\omega(k)$}&\key{Quantity}\\\hline
+ratio $\omega/k$&phase velocity\\
+slope $\dd\omega/\dd k$&velocity of the energy\\
+curvature&deformation of a pulse\\
+missing values&forbidden frequencies\\
+\end{tabular}\par\raggedright
+\end{blq}\vfill
+\begin{blq}{3}{Monatomic chain: dispersion}
+\[\omega(k)=\omega_c\Big|\sin\frac{k\ell_0}2\Big|,\qquad\omega_c=2\sqrt{K/m}\]
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[eje](-3.3,0)--(3.6,0)node[below]{$k$};\draw[eje](0,0)--(0,2.5)node[right]{$\omega$};
+\draw[gui](0,0)--(1.75,2.4)node[right]{$v|k|$};
+\draw[cur,cmod]plot[domain=-180:180,samples=80]({2.8*\x/180},{1.75*abs(sin(\x/2))});
+\draw[gui](-2.8,0)--(-2.8,1.75)(2.8,0)--(2.8,1.75);
+\node[below]at(-2.8,0){$-\pi/\ell_0$};\node[below]at(2.6,0){$\pi/\ell_0$};\node[above]at(-2.6,1.75){$\omega_c$};
+\end{tikzpicture}\end{adjustbox}\par
+\end{blq}}\hfill
+\colesq[125]{\altoesq}{.325}{%
+\begin{blq}{4}{Brillouin zone: distinct wave numbers}
+$k$ and $k+2\pi/\ell_0$ move the masses alike. It is enough to take
+\[-\pi/\ell_0<k\le\pi/\ell_0\]
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[gris!70,line width=.5pt]plot[domain=0:6,samples=200](\x,{.55*cos(\x*288)});
+\draw[cur,csim]plot[domain=0:6,samples=100](\x,{.55*cos(\x*72)});
+\foreach \j in {0,...,6}{\fill(\j,{.55*cos(\j*72)})circle(.075);}
+\end{tikzpicture}\end{adjustbox}\par\raggedright
+With $N$ masses in a ring, $k=2\pi n/N\ell_0$: there are $N$ values, as many as modes.
+\end{blq}\vfill
+\begin{blq}{5}{Fourier transform: change of basis}
+\[\tilde f(k)=\frac1{\sqrt{2\pi}}\int f(x)\,\ee^{-\ii kx}\,\dd x\]
+It is an inner product: it compares $f$ with each plane wave.\\[1mm]\setlength\tabcolsep{.7mm}
+\centering\begin{tabular}{@{}lll@{}}
+&discrete $x$&continuous $x$\\\hline
+finite&$k$ discrete, finite&$k$ discrete, infinite\\
+infinite&$k$ continuous, bounded&$k$ continuous\\
+\end{tabular}\par\raggedright
+\end{blq}\vfill
+\begin{blq}{6}{Continuum limit: long waves}
+If $k\ell_0\ll1$, the wave does not resolve the masses:
+\[\frac{\partial^2q}{\partial t^2}=v^2\frac{\partial^2q}{\partial x^2},\quad v=\ell_0\sqrt{\frac Km}=\sqrt{\frac T{\mu_0}}\]
+\end{blq}}\hfill
+\colesq[125]{\altoesq}{.325}{%
+\begin{blq}{7}{Wave packet: envelope and carrier}
+$C(k)$ concentrated near $k_0$:
+\[q(x,t)=\Ree\big[A(x-v_gt)\,\ee^{\ii(k_0x-\omega_0t)}\big]\]
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[eje](0,0)--(7.6,0)node[below]{$x$};
+\draw[pc,line width=.9pt]plot[domain=.2:7.2,samples=400](\x,{1*exp(-((\x-3.6)/1.35)^2)*cos(\x*760)});
+\draw[gui]plot[domain=.2:7.2,samples=80](\x,{1*exp(-((\x-3.6)/1.35)^2)});
+\draw[fl](4.3,1.05)--(5.3,1.05)node[right]{$v_g$ envelope};
+\draw[fl=pc](4.3,-.95)--(5.3,-.95)node[right]{$v_f$ crests};
+\end{tikzpicture}\end{adjustbox}\par
+\end{blq}\vfill
+\begin{blq}{8}{Wave packet: velocities}
+\[\fm{v_g=\frac{\dd\omega}{\dd k}}\ \text{energy}\qquad\quad\fm{v_f=\frac\omega k}\ \text{phase}\]
+In the monatomic chain $v_g=v\cos(k\ell_0/2)$ if $k>0$: it is the speed of sound for long waves and zero at the zone edge.
+\end{blq}\vfill
+\begin{blq}{9}{Wave packet: width and deformation}
+\[\Delta x\,\Delta k\ge\tfrac12\]
+A narrow pulse contains many values of $k$, each with its own velocity, and is deformed sooner.
+\end{blq}}
+\clearpage\begin{multicols}{3}
+\concepto{simetria}{Symmetry}
+\definicion
+A \key{symmetry} is a transformation of coordinates that leaves the system as it was. A long chain has as many equations as atoms, and diagonalising a matrix of that size is not a reasonable strategy. Symmetry makes it possible to know the eigenvectors before solving anything.
+
+\elementos{Operator of the transformation}
+We represent the transformation by a matrix $\hat S$ that acts on the configurations. It is a symmetry if the energies of $\hat S\vec q$ are those of $\vec q$, which in terms of matrices means that it commutes with the two matrices of the system:
+\begin{equation}
+\Kk\hat S=\hat S\Kk,\qquad\Mm\hat S=\hat S\Mm .
+\end{equation}
+
+\propiedades{Common eigenvectors}
+If we apply $\hat S$ to the eigenvalue equation,
+\begin{equation}
+\Kk(\hat S\vec A_\alpha)=\hat S\Kk\vec A_\alpha=\omega_\alpha^2\,\Mm(\hat S\vec A_\alpha),
+\end{equation}
+so $\hat S\vec A_\alpha$ is a mode with the same frequency. If that frequency is not repeated, it has to be the same mode up to a factor, $\hat S\vec A_\alpha=s_\alpha\vec A_\alpha$. If it is repeated, a basis can be chosen in which this also holds. The modes are eigenvectors of the symmetry.
+
+\ejemplo{Reflection}
+In two identical oscillators, the exchange of the masses is a symmetry. Applied twice it is the identity, hence $s^2=1$ and $s=\pm1$. Its eigenvectors are precisely the symmetric and antisymmetric modes.
+
+\conexiones
+It explains why the sum and the difference solved \verc{dos}. In a long chain the useful symmetry is translation, and its eigenvectors are the plane waves.
+
+\preguntas
+\preg{Is symmetry enough to solve the problem?}{It fixes the shape of the modes, not their frequencies. For these one must go back to the equations of motion.}
+
+\concepto{onda}{Plane wave}
+\definicion
+A \key{plane wave} is an oscillation in which all the points have the same amplitude and the phase changes in proportion to the position. In a medium that does not change under translation, the normal modes are plane waves.
+
+\elementos{Wave number, wavelength and frequency}
+In a chain of equal masses separated by $\ell_0$, the translation by one site is $(\hat S\vec A)_j=A_{j+1}$. Being an eigenvector requires $A_{j+1}=sA_j$ for every $j$, hence $A_j=s^jA_0$. If $|s|\ne1$ the amplitude would grow without limit towards one of the sides, so $s$ is a phase, $s=\ee^{\ii k\ell_0}$, and
+\begin{formula}{Plane wave in a chain}
+\begin{equation}\label{eq:plana}
+q_j(t)=\Ree\!\left[C\,\ee^{\ii(kx_j-\omega t)}\right],\qquad x_j=j\ell_0
+\end{equation}
+\end{formula}
+The \simet{wave number} $k$ states how much the phase changes per unit length. The \key{wavelength} is the distance over which the phase completes a cycle, $\lambda=2\pi/k$, and the \key{period} is the time in which it does so, $2\pi/\omega$.
+
+\propiedades{Phase velocity and direction}
+A crest is a point of constant phase, $kx-\omega t=\text{const}$, and it advances with the \key{phase velocity}
+\begin{equation}
+v_f=\frac\omega k .
+\end{equation}
+With $\omega>0$, the wave travels to the right if $k>0$ and to the left if $k<0$. The atoms do not travel with it: each one oscillates around its position.
+
+\conexiones
+Plane waves are the \modo{normal modes} \ver{modo} of a medium with translational \verc{simetria}, and $k$ replaces the index $\alpha$. The frequency of each one is still unknown, and the function that provides it is the dispersion relation.
+
+\preguntas
+\preg{Is there a plane wave in a finite crystal?}{Exactly, only if it is closed into a ring. With fixed ends the modes are sums of two opposite plane waves, that is, standing waves. Far from the edges the difference does not matter.}
+
+\concepto{dispersion}{Dispersion relation}
+\definicion
+The \key{dispersion relation} is the function $\omega(k)$ that assigns to each wave number the frequency of its mode. It links the periodicity in space, given by $k$, with the periodicity in time, given by $\omega$.
+
+\elementos{Variable, function and parameters}
+The variable $k$ runs over the modes. The function is determined by the equations of motion, and its parameters are the properties of the medium: masses and elastic constants in a crystal, tension and density in a string.
+
+\ejemplo{Continuous string}
+A string of tension $T$ and density $\mu_0$ obeys the wave equation. Substituting a plane wave gives $\omega=v|k|$ with $v=\sqrt{T/\mu_0}$.
+
+\propiedades{Dispersive media}
+If the relation is linear, all the waves travel at the same velocity and a pulse keeps its shape. As soon as it is not, $v_f$ depends on $k$, each component of the pulse advances at a different velocity and the pulse is deformed. The medium is then called \key{dispersive}. A medium made of atoms always is, because a wave with $\lambda$ comparable to the separation between them resolves them one by one.
+
+\conexiones
+It replaces the set of frequencies $\omega_\alpha$ of \verc{modo}: instead of a list there is a function. The simplest case in which it is computed is the monatomic chain.
+
+\preguntas
+\preg{How is it measured in a crystal?}{With inelastic neutron scattering. In the collision, the neutron gives energy and momentum to a vibration, and measuring both yields a point $(k,\omega)$ of the curve.}
+
+\concepto{mono}{Monatomic chain}
+\definicion
+The \key{monatomic chain} is a row of equal masses joined to their neighbours by equal springs. It is the simplest model of a crystal and the starting point for the one with two atoms.
+
+\elementos{Mass, spring and spacing}
+Each mass $m$ is joined to its two neighbours by springs $K$, with spacing $\ell_0$:
+\begin{equation}\label{eq:mono}
+m\ddot q_j=-K(q_j-q_{j-1})-K(q_j-q_{j+1}).
+\end{equation}
+With a plane wave, the neighbours contribute only phase factors, $\ee^{\pm\ii k\ell_0}$, and all the equations reduce to one:
+\begin{equation}
+m\omega^2=K\left(2-\ee^{\ii k\ell_0}-\ee^{-\ii k\ell_0}\right)=2K(1-\cos k\ell_0).
+\end{equation}
+
+\propiedades{Dispersion relation and cut-off frequency}
+With $1-\cos x=2\sin^2(x/2)$ we obtain
+\begin{formula}{Dispersion of the monatomic chain}
+\begin{equation}\label{eq:dispmono}
+\omega(k)=\omega_c\left|\sin\frac{k\ell_0}2\right|,\qquad\omega_c=2\sqrt{\frac Km}
+\end{equation}
+\end{formula}
+There is a \key{cut-off frequency} $\omega_c$: no mode oscillates faster. It is reached at $k=\pi/\ell_0$, where neighbours move in opposition and each spring is deformed as much as possible. The frequencies $\omega(k)$ and $\omega(-k)$ coincide, because they are two identical waves travelling in opposite directions.
+
+\gfig{02_monatomic_chain_a}{Dispersion of the monatomic chain and frequencies of a ring of 16 masses, obtained by diagonalising $\Kk$ without using the symmetry.}
+
+\conexiones
+It is the first \verc{dispersion} computed from the forces. It also holds for transverse vibrations if $K$ is replaced by $K(1-\ell_n/\ell_0)$, with $\ell_n$ the natural length of the springs. The curve repeats itself when $2\pi/\ell_0$ is added to $k$, and this fact leads to the Brillouin zone.
+
+\preguntas
+\preg{Why is $\omega(0)=0$?}{With $k=0$ all the masses move by the same amount, no spring is deformed and there is no force. It is the free translation of the chain.}
+
+\concepto{brillouin}{Brillouin zone}
+\definicion
+The \key{first Brillouin zone} is the interval of wave numbers that contains all the distinct modes, each one only once. It is needed because in a discrete medium there are waves that differ on paper but produce the same motion.
+
+\elementos{Periodicity in $k$ and allowed values}
+Adding $2\pi/\ell_0$ to $k$ does not change the amplitude at any mass, because $\ee^{2\pi\ii j}=1$. The two waves differ between the masses, but there is nothing there to move. Therefore $k$ is restricted to the interval
+\begin{equation}
+-\frac\pi{\ell_0}<k\le\frac\pi{\ell_0}.
+\end{equation}
+If the chain has $N$ masses and is closed into a ring, $q_{j+N}=q_j$ requires $\ee^{\ii kN\ell_0}=1$, that is, $k=2\pi n/(N\ell_0)$ with integer $n$.
+
+\gfig{02_monatomic_chain_b}{Two wave numbers separated by $2\pi/\ell_0$ give the same displacements at all the masses.}
+
+\propiedades{Number of modes and minimum wavelength}
+The zone holds exactly $N$ allowed values, as many as the modes there must be. They are evenly spaced, one every $2\pi/(N\ell_0)$, and this density will be used to count the states in chapter 4 \ver{densidad}. The shortest meaningful wavelength is $2\ell_0$.
+
+\conexiones
+It completes the description of \verc{mono}. The edge of the zone will be the place where the band gap opens when two different masses are introduced \ver{banda}. Now that the modes have been counted, an arbitrary configuration has to be expressed in terms of them.
+
+\preguntas
+\preg{Why is the chain closed into a ring?}{So that translation is an exact symmetry. In a long chain the ends affect a negligible fraction of the atoms, and the properties of the interior do not depend on how they are treated.}
+
+\concepto{fourier}{Fourier transform}
+\definicion
+The \key{Fourier transform} is the change of basis that expresses a function as a sum of plane waves. It is not an additional tool: it is the step $\vec q\to\vec Q$ to normal coordinates when the modes are plane waves.
+
+\elementos{Inner product and basis}
+The inner product of two functions is $\int f^*(x)g(x)\,\dd x$, and it measures how similar they are. If they vary in a similar way the integral is large, and if they are unrelated the contributions cancel out. Plane waves are orthogonal with this product,
+\begin{equation}\label{eq:ortok}
+\int_{-\infty}^\infty\ee^{\ii(k-k')x}\,\dd x=2\pi\,\delta(k-k').
+\end{equation}
+Multiplying $f(x)=\frac1{\sqrt{2\pi}}\int\tilde f(k)\,\ee^{\ii kx}\,\dd k$ by $\ee^{-\ii k'x}$ and integrating, only $k'$ survives:
+\begin{formula}{Fourier transform}
+\begin{equation}
+\tilde f(k)=\frac1{\sqrt{2\pi}}\int_{-\infty}^\infty f(x)\,\ee^{-\ii kx}\,\dd x
+\end{equation}
+\end{formula}
+
+\propiedades{Conservation of the norm and time evolution}
+The factor $1/\sqrt{2\pi}$ in both directions ensures that $\int|f|^2\dd x=\int|\tilde f|^2\dd k$. A finite space makes $k$ discrete, and a discrete space makes $k$ bounded.
+
+In the basis of plane waves time only changes phases. The most general solution is
+\begin{formula}{Evolution of any initial state}
+\begin{equation}\label{eq:gen}
+q(x,t)=\Ree\int C(k)\,\ee^{\ii(kx-\omega(k)t)}\,\dd k
+\end{equation}
+\end{formula}
+and if $q(x,0)=f(x)$ and $\dot q(x,0)=g(x)$,
+\begin{equation}
+C(k)=\frac1{\sqrt{2\pi}}\left[\tilde f(k)+\ii\,\frac{\tilde g(k)}{\omega(k)}\right].
+\end{equation}
+The procedure has three steps: decompose the initial state, multiply each component by $\ee^{-\ii\omega(k)t}$ and add them again.
+
+\conexiones
+The expression of $C(k)$ is that of $C_\alpha$ in \verc{coordenada}, with $k$ instead of $\alpha$. In the ring of $N$ masses the integral is a finite sum \ver{brillouin}, which is the version computed numerically. When only small values of $k$ are involved, the chain can be replaced by a continuous medium.
+
+\preguntas
+\preg{Why complex exponentials instead of sines and cosines?}{Because they are the eigenvectors of translation: when shifted, they are only multiplied by a number. A shifted sine is a mixture of sine and cosine.}
+
+\concepto{continuo}{Continuum limit}
+\definicion
+The \key{continuum limit} is the description of the chain for waves much longer than the spacing between masses. In it the atoms are no longer resolved and the wave equation is recovered.
+
+\elementos{Density and tension}
+The quantities that remain as $\ell_0\to0$ are the linear density $\mu_0=m/\ell_0$ and the product $T=K\ell_0$. The latter is the tension in a string with transverse vibrations, and the elastic modulus of the chain if they are longitudinal.
+
+\propiedades{Wave equation and speed of sound}
+The right-hand side of~\eqref{eq:mono} is a second derivative written with differences, $K[q(x+\ell_0)-2q(x)+q(x-\ell_0)]\simeq K\ell_0^2\,\partial_x^2q$, from which
+\begin{equation}
+\frac{\partial^2q}{\partial t^2}=v^2\frac{\partial^2q}{\partial x^2},\qquad v=\ell_0\sqrt{\frac Km}=\sqrt{\frac T{\mu_0}}.
+\end{equation}
+In the dispersion relation this amounts to replacing the sine by its argument when $k\ell_0\ll1$, which gives $\omega\simeq v|k|$. There is no dispersion, and $v$ is the speed of sound.
+
+\conexiones
+It justifies that sound, with wavelengths of centimetres or metres, is described without mentioning the atoms. When the signal contains short waves the complete expression is needed \ver{mono}, and its effect is seen by following a pulse.
+
+\preguntas
+\preg{When does it stop being valid?}{The difference between the sine and its argument is 1\,\% when $k\ell_0\approx0.5$, that is, for wavelengths of about 13 spacings.}
+
+\concepto{paquete}{Wave packet}
+\definicion
+A \key{wave packet} is a superposition of plane waves with close wave numbers, localised in a region of space. A single plane wave fills the whole chain and does not carry a signal from one place to another. That requires a packet.
+
+\elementos{Carrier and envelope}
+The values of $k$ are concentrated around a central one, $k_0$. In that neighbourhood $\omega(k)\simeq\omega_0+v_g(k-k_0)$, with $v_g=(\dd\omega/\dd k)_{k_0}$. Substituting in~\eqref{eq:gen} and taking the phase of $k_0$ out of the integral,
+\begin{equation}\label{eq:paq}
+q(x,t)\simeq\Ree\left[A(x-v_gt)\;\ee^{\ii(k_0x-\omega_0t)}\right].
+\end{equation}
+The \key{carrier} is the wave of number $k_0$, whose crests advance with the phase velocity. The \key{envelope} $A$ delimits the region where there is oscillation.
+
+\propiedades{Group velocity and deformation}
+The envelope moves without deformation with the \key{group velocity}
+\begin{formula}{Group velocity}
+\begin{equation}
+v_g=\frac{\dd\omega}{\dd k}
+\end{equation}
+\end{formula}
+The energy is where the amplitude is not zero, so it travels with $v_g$. In the monatomic chain $v_g=v\cos(k\ell_0/2)$ for $k>0$. It equals $v$ for long waves and zero at the zone edge, where $k=\pm\pi/\ell_0$ are the same mode, a standing wave.
+
+Approximation~\eqref{eq:paq} breaks down with time, because $v_g$ is not the same throughout the packet. The narrower a pulse is, the more values of $k$ it needs, since the widths satisfy $\Delta x\,\Delta k\ge\frac12$, and the sooner it is deformed.
+
+\ejemplo{Two pulses in the same chain}
+The pulse of width $2\ell_0$ arrives late, with a height that is 74\,\% of that of the dispersionless case and with a tail of short oscillations, which are the slower components of large $k$. The one of width $14\ell_0$ keeps 99.99\,\% of its height, because it only contains values of $k$ in the region where the dispersion is linear.
+
+\gfig{02_monatomic_chain_c}{Plane-wave content of two Gaussian pulses. The one that is narrow in space is wide in $k$.}
+
+\gfig{02_monatomic_chain_d}{The two pulses after travelling 200 sites, compared with a dispersionless string (dotted).}
+
+\conexiones
+It gives meaning to the slope of the \verc{dispersion}. In the diatomic chain there will be modes in which $v_g$ and $v_f$ have opposite signs \ver{optica}. This completes the set of tools applied in the next chapter.
+
+\preguntas
+\preg{Can $v_f$ be larger than $v_g$?}{Yes, and that is the usual situation in a chain. The crests appear at the rear of the packet, advance to the front and disappear. They do not carry energy by themselves.}
+
+\begin{cadena}[Chapter summary]
+Translational symmetry \flecha plane waves \flecha wave number $k$ \flecha equation of motion \flecha $\omega(k)$ \flecha Brillouin zone \flecha Fourier: initial state in plane waves \flecha each with its phase \flecha packet with velocity $\dd\omega/\dd k$.
+\end{cadena}
+
+\anexo
+\ejer{1. Finite string.} In a string with $q(0,t)=q(L,t)=0$ we try $q=A(x)Q(t)$. The wave equation gives $\ddot Q/Q=v^2A''/A$. The left-hand side depends only on $t$ and the right-hand side only on $x$, hence both are a constant, $-\omega^2$. Then $A''=-k^2A$ with $\omega=vk$, and the fixed ends leave $A_n=\sin k_nx$ with $k_n=n\pi/L$:
+\[q(x,t)=\sum_{n=1}^\infty\sin(k_nx)\Ree\left[C_n\ee^{-\ii\omega_nt}\right].\]
+With $\int_0^L\sin k_nx\,\sin k_mx\,\dd x=\frac L2\delta_{nm}$ the initial conditions are projected:
+\[\Ree C_n=\frac2L\!\int_0^L\!\!f\sin k_nx\,\dd x,\ \ \Imm C_n=\frac2{L\omega_n}\!\int_0^L\!\!g\sin k_nx\,\dd x .\]
+The series is infinite because the string is continuous. A real string is made of atoms and has only a finite number of modes.
+
+\ejer{2. Discrete transform.} In the ring of $N$ masses, with $k_n=2\pi n/(N\ell_0)$, orthogonality is a geometric sum:
+\[\sum_{j=0}^{N-1}\ee^{\ii(k_n-k_{n'})j\ell_0}=\frac{1-\ee^{2\pi\ii(n-n')}}{1-\ee^{2\pi\ii(n-n')/N}}=N\,\delta_{nn'}.\]
+The numerator is zero unless $n=n'$, and in that case all the terms equal one. Therefore $\tilde q_n=\sum_jq_j\,\ee^{-\ii k_nj\ell_0}$ and $q_j=\frac1N\sum_n\tilde q_n\,\ee^{\ii k_nj\ell_0}$. The FFT algorithm performs these sums with a number of operations proportional to $N\log N$, compared with $N^3$ for diagonalising the matrix.
+
+\ejer{3. Sum of two waves.} Two waves of equal amplitude with close $(k_1,\omega_1)$ and $(k_2,\omega_2)$ add up to
+\[2A\cos\Big(\frac{\Delta k}2x-\frac{\Delta\omega}2t\Big)\sin(\bar kx-\bar\omega t),\]
+with $\Delta k=k_2-k_1$ and $\bar k$ the mean value. The sine is the carrier, with velocity $\bar\omega/\bar k$. The cosine varies slowly and is the envelope, with velocity $\Delta\omega/\Delta k$, which tends to $\dd\omega/\dd k$. It is the simplest possible packet, with only two values of $k$.
+
+\ejer{4. Width of a Gaussian pulse.} The transform of $f=\ee^{-x^2/2\sigma^2}$ is proportional to $\ee^{-\sigma^2k^2/2}$. The standard deviations of $|f|^2$ and $|\tilde f|^2$ are $\Delta x=\sigma/\sqrt2$ and $\Delta k=1/(\sqrt2\,\sigma)$, and their product is $\frac12$, the minimum possible value. Simulation 2 obtains $0.500$ for both pulses.
+\end{multicols}

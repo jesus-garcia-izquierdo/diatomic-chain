@@ -1,0 +1,338 @@
+\parte{4}{Fonones y calor específico}
+\begin{esquema}\begin{tikzpicture}[x=1cm,y=1cm]
+\path (0,0) rectangle (27.75,-5.45);
+\node[anchor=north west,draw=pc!60,rounded corners=1mm,line width=.8pt,inner sep=2mm,text width=16.6cm] (a) at (0,0) {\limpio\key{DE LA RELACIÓN DE DISPERSIÓN A LA DENSIDAD DE ESTADOS}\\[1mm]
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[eje](0,0)--(5.6,0)node[below]{$k$};\draw[eje](0,0)--(0,3.95)node[right]{$\omega$};
+\draw[cur,cacu]plot[domain=0:180,samples=60]({4.8*\x/180},{2.05*sqrt(1.5-sqrt(2.25-2*sin(\x/2)^2))});
+\draw[cur,copt]plot[domain=0:180,samples=60]({4.8*\x/180},{2.05*sqrt(1.5+sqrt(2.25-2*sin(\x/2)^2))});
+\draw[gui](4.8,2.05)--(14.8,2.05)(4.8,2.9)--(14.8,2.9)(0,3.55)--(14.8,3.55);\node[below]at(4.7,0){$\pi/a$};
+\node at(1.7,.5){\acu{acústica}};\node at(1.5,3.2){\opt{óptica}};
+\begin{scope}[shift={(7.6,0)}]\draw[eje](0,0)--(8.2,0)node[below left]{$g(\omega)$};\draw[eje](0,0)--(0,3.95)node[right]{$\omega$};
+\draw[cur,cacu]plot[domain=0.02:0.9985,samples=160]({min(7,.75*(2*\x*(3-2*\x^2))/(2*3.14159*sqrt(\x^2*(3-\x^2)/2*(1-\x^2*(3-\x^2)/2))))},{2.05*\x});
+\draw[cur,copt]plot[domain=1.4157:1.7312,samples=200]({min(7,.75*abs(2*\x*(3-2*\x^2))/(2*3.14159*sqrt(\x^2*(3-\x^2)/2*(1-\x^2*(3-\x^2)/2))))},{2.05*\x});
+\draw[densely dashed,line width=1pt,t5](.585,0)--(.585,3.95);\node[t5,anchor=west]at(.75,.45){Debye: $g=a/\pi v_s$, constante};
+\node[anchor=west]at(.75,2.47){$g=0$ en la banda prohibida};\node[anchor=west]at(2.5,1.4){van Hove: $g\sim|\omega-\omega_0|^{-1/2}$};
+\end{scope}
+\end{tikzpicture}};
+\node[anchor=north west,draw=pc!60,fill=pc!4,rounded corners=1mm,line width=.8pt,inner sep=2mm,text width=10.1cm] at (17.3,0) {\limpio\key{UN MODO, UN OSCILADOR CUÁNTICO}\\[1mm]
+\begin{minipage}{5.6cm}\raggedright Energías $\hbar\omega(n+\frac12)$.\\$n$: número de \ter{fonones}.\\[1mm]
+$\displaystyle\langle n\rangle=\frac1{\ee^{\hbar\omega/\kB T}-1}$\\[1.5mm]
+$\kB T\gg\hbar\omega$: comportamiento clásico, el modo aporta $\kB$.\\[1mm]$\kB T\ll\hbar\omega$: modo \textbf{congelado}, no aporta.\end{minipage}\hfill
+\begin{minipage}{4.1cm}\centering\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[gris]plot[domain=-1.65:1.65,samples=40](\x,{\x*\x*1.2});
+\foreach \n in {0,...,3}{\draw[cter,line width=1pt]({-sqrt((.4+.8*\n)/1.2)},{.4+.8*\n})--({sqrt((.4+.8*\n)/1.2)},{.4+.8*\n});}
+\draw[<->](1.75,1.2)--(1.75,2)node[midway,right]{$\hbar\omega$};
+\end{tikzpicture}\end{minipage}\\[1.5mm]
+\centering\fm{C_V=N\int_0^\infty g(\omega)\,c(\omega,T)\,\dd\omega}};
+\end{tikzpicture}\end{esquema}
+\vspace{1mm}\autoalto
+\noindent\colesq[118]{\altoesq}{.325}{%
+\begin{blq}{1}{Función de Einstein: calor de un modo}
+\[c=\kB\frac{(y/2)^2}{\sinh^2(y/2)},\qquad y=\frac{\hbar\omega}{\kB T}\]
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[eje](0,0)--(5.6,0)node[below left]{$\kB T/\hbar\omega$};\draw[eje](0,0)--(0,2)node[right]{$c/\kB$};
+\draw[gui](0,1.5)--(5.4,1.5);\node[left]at(0,1.5){1};\draw(3.6,0)--(3.6,.08);\node[below]at(3.6,0){1};
+\draw[cur,cter]plot coordinates{(0.144,0.000)(0.230,0.000)(0.316,0.002)(0.402,0.016)(0.488,0.051)(0.574,0.112)(0.660,0.193)(0.746,0.285)(0.832,0.381)(0.918,0.476)(1.004,0.566)(1.090,0.649)(1.176,0.725)(1.262,0.793)(1.348,0.855)(1.435,0.910)(1.521,0.959)(1.607,1.003)(1.693,1.043)(1.779,1.078)(1.865,1.110)(1.951,1.138)(2.037,1.164)(2.123,1.187)(2.209,1.208)(2.295,1.227)(2.381,1.244)(2.467,1.260)(2.553,1.274)(2.639,1.288)(2.725,1.300)(2.811,1.311)(2.897,1.321)(2.983,1.330)(3.069,1.339)(3.155,1.347)(3.241,1.355)(3.327,1.362)(3.413,1.368)(3.499,1.374)(3.585,1.380)(3.671,1.385)(3.757,1.390)(3.843,1.395)(3.929,1.399)(4.016,1.403)(4.102,1.407)(4.188,1.411)(4.274,1.414)(4.360,1.418)(4.446,1.421)(4.532,1.424)(4.618,1.426)(4.704,1.429)(4.790,1.431)(4.876,1.434)(4.962,1.436)(5.048,1.438)(5.134,1.440)(5.220,1.442)};
+\end{tikzpicture}\end{adjustbox}\par
+\end{blq}\vfill
+\begin{blq}{2}{Densidad de estados: definición}
+$g(\omega)\,\dd\omega$: modos por celda en $\dd\omega$, con $\int g\,\dd\omega=2$.
+\[\fm{g(\omega)=\frac a\pi\sum_{\text{ramas}}\frac1{|v_g|}}\]
+Donde la rama es horizontal, $g$ diverge.
+\mini{.68}{08_densidad_de_estados_b}
+\end{blq}}\hfill
+\colesq[108]{\altoesq}{.335}{%
+\begin{blq}{3}{Calor específico: temperatura baja}
+Solo están activos los modos acústicos de $k$ pequeño:
+\[\frac{C_V}{N\kB}=\frac\pi3\,\frac{a\,\kB T}{\hbar v_s}\]
+Lineal en una dimensión y $T^3$ en tres.
+\end{blq}\vfill
+\begin{blq}{4}{Calor específico: temperatura alta}
+\[\frac{C_V}{N\kB}=2\left[1-\frac{\hbar^2\langle\omega^2\rangle}{12(\kB T)^2}\right],\quad\langle\omega^2\rangle=\frac K\mu\]
+El valor 2 es la ley de \key{Dulong-Petit}: $\kB$ por cada modo.
+\end{blq}\vfill
+\begin{blq}{5}{Calor específico: ramas activas}
+\centering\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\shade[left color=cacu!35,right color=copt!35](0,0)rectangle(8,.4);\draw[eje](0,0)--(8.3,0)node[below]{$T$};
+\node at(1.2,.75){acústica, $k$ pequeño};\node at(4.1,.75){acústica entera};\node at(6.8,.75){las dos ramas};
+\node at(1.1,-.35){$C_V\propto T$};\node at(4,-.35){$\simeq N\kB$};\node at(6.6,-.35){$\to2N\kB$};
+\end{tikzpicture}\end{adjustbox}\par
+\mini{.62}{09_calor_especifico_c}
+\end{blq}}\hfill
+\colesq[99]{\altoesq}{.315}{%
+\begin{blq}{6}{Modelos de Einstein y de Debye: hipótesis}
+\key{Einstein}: todos los modos con $\omega_E=\sqrt{\langle\omega^2\rangle}$. Correcto a $T$ alta.\\
+\key{Debye}: $\omega=v_s|k|$ hasta $\omega_D=2\pi v_s/a$. Exacto a $T$ baja.\\
+\key{Combinado}: Debye para la rama acústica y Einstein para la óptica.
+\end{blq}\vfill
+\begin{blq}{7}{Modelos de Einstein y de Debye: error máximo}
+\mini{.66}{09_calor_especifico_a}
+\centering\renewcommand\arraystretch{1.25}\begin{tabular}{@{}lllll@{}}
+$m_2/m_1$&1&2&5&20\\\hline
+Debye&14\,\%&11\,\%&9\,\%&37\,\%\\
+Combinado&4\,\%&6\,\%&10\,\%&13\,\%\\
+\end{tabular}\par\raggedright
+Los parámetros se deducen de $m_1$, $m_2$ y $K$. No se ajusta ninguno.
+\end{blq}\vfill
+\begin{blq}{8}{Temperatura de Debye efectiva}
+$\Theta_D(T)$ que haría exacto el modelo a cada $T$. Si dependiera poco de $T$, Debye sería buena aproximación.
+\end{blq}}
+\clearpage\begin{multicols}{3}
+\concepto{fonon}{Fonón}
+\definicion
+Un \key{fonón} es un cuanto de energía de un modo normal de vibración de un cristal. La cadena equivale a $2N$ osciladores independientes, uno por cada valor de $k$ y cada rama, y en mecánica cuántica la energía de un oscilador solo cambia en cantidades fijas.
+
+\elementos{Niveles de energía y número de ocupación}
+Las energías de un modo de frecuencia $\omega$ son
+\begin{equation}
+E_n=\hbar\omega\left(n+\tfrac12\right),\qquad n=0,1,2,\dots
+\end{equation}
+Decimos que el modo contiene $n$ \ter{fonones}, cada uno con energía $\hbar\omega$. La separación entre niveles es siempre la misma.
+
+\propiedades{Ocupación media a temperatura $T$}
+Ponemos el cristal en contacto con un baño térmico. En la colectividad canónica, la probabilidad de cada nivel es proporcional a $\ee^{-E_n/\kB T}$, y la función de partición de un modo es una serie geométrica,
+\begin{equation}
+Z=\sum_{n=0}^\infty\ee^{-\hbar\omega(n+1/2)/\kB T}=\frac1{2\sinh(\hbar\omega/2\kB T)}.
+\end{equation}
+La energía media es $\langle E\rangle=\hbar\omega\left(\langle n\rangle+\frac12\right)$ con
+\begin{formula}{Número medio de fonones}
+\begin{equation}
+\langle n\rangle=\frac1{\ee^{\hbar\omega/\kB T}-1}
+\end{equation}
+\end{formula}
+El número de fonones no se conserva: el entorno puede aportarlos o retirarlos, y a temperatura cero no hay ninguno.
+
+\conexiones
+Cada fonón es una excitación de un \verc{modo}, y hereda su número de onda $k$ y su \verc{rama}. La energía media depende de $T$, y su variación da el calor específico del modo.
+
+\preguntas
+\preg{¿Es un fonón una partícula?}{Se comporta como tal en muchos procesos, porque transporta energía y un momento $\hbar k$ definido salvo $2\pi\hbar/a$. Pero no existe fuera del cristal, porque es un movimiento de sus átomos.}
+
+\concepto{einsteinf}{Función de Einstein}
+\definicion
+La \key{función de Einstein} es el calor específico de un oscilador cuántico en función de la temperatura. Indica en qué medida un modo está activo.
+
+\elementos{Cociente de energías}
+La única variable es el cociente entre la separación de los niveles y la energía térmica, $y=\hbar\omega/\kB T$. Al derivar la energía media respecto a $T$,
+\begin{formula}{Función de Einstein}
+\begin{equation}\label{eq:ein}
+c(\omega,T)=\kB\,\frac{(y/2)^2}{\sinh^2(y/2)},\qquad y=\frac{\hbar\omega}{\kB T}
+\end{equation}
+\end{formula}
+
+\propiedades{Límites clásico y cuántico}
+Si $\kB T\gg\hbar\omega$, los niveles están tan juntos que la cuantización no se nota y se recupera el valor clásico $c=\kB$ del teorema de equipartición. Si $\kB T\ll\hbar\omega$, el baño casi nunca puede aportar un cuanto entero, el modo permanece en su estado fundamental y no absorbe calor. Se dice que está \key{congelado}. El paso de un régimen a otro es gradual: a $\kB T=\hbar\omega/2$ el modo aporta ya el 72\,\% de su valor clásico.
+
+\conexiones
+Es la derivada de la energía de los \verc{fonon} de un modo. Como solo depende de $\omega$, para sumar sobre toda la cadena no hace falta saber qué $k$ tiene cada modo, sino cuántos hay a cada frecuencia.
+
+\preguntas
+\preg{¿Por qué a temperatura ambiente muchos sólidos parecen clásicos?}{Porque $\kB T$ a 300 K son 26 meV, comparable o mayor que la energía de sus fonones. El diamante, con fonones de más de 100 meV, sigue lejos del valor clásico.}
+
+\concepto{densidad}{Densidad de estados}
+\definicion
+La \key{densidad de estados} $g(\omega)$ es el número de modos por celda y por unidad de frecuencia. $g(\omega)\,\dd\omega$ cuenta los modos con frecuencia entre $\omega$ y $\omega+\dd\omega$.
+
+\elementos{Modos por intervalo de $k$ y pendiente}
+Los valores de $k$ permitidos están separados $2\pi/(Na)$, así que en un intervalo $\dd k$ hay $Na\,\dd k/2\pi$ por rama. A cada $\dd\omega$ le corresponde $\dd k=\dd\omega/|v_g|$ a la derecha del origen y otro tanto a la izquierda. Por celda resulta
+\begin{formula}{Densidad de estados en una dimensión}
+\begin{equation}\label{eq:g}
+g(\omega)=\frac a\pi\sum_{\text{ramas}}\frac1{|v_g(\omega)|}
+\end{equation}
+\end{formula}
+
+\propiedades{Normalización y expresión exacta}
+Al sumar todas las frecuencias se obtienen los dos modos por celda, $\int g\,\dd\omega=2$. En esta cadena $g$ se puede escribir de forma explícita. De~\eqref{eq:s}, $ka=2\arcsin\sqrt{s(\omega)}$, y al derivar
+\begin{equation}
+g(\omega)=\frac1\pi\,\frac{|s'(\omega)|}{\sqrt{s(1-s)}}\qquad(0<s<1).
+\end{equation}
+
+\gfig{08_densidad_de_estados_a}{Densidad de estados exacta, histograma de las 2000 frecuencias de un anillo de 1000 celdas y modelo de Debye.}
+
+\gfig{08_densidad_de_estados_b}{Número de modos por celda con frecuencia menor que $\omega$. Es uno al llegar a la banda prohibida y dos al final.}
+
+\conexiones
+Contiene la inversa de la velocidad del \verc{paquete}: donde la rama tiene poca pendiente se acumulan muchos modos. En los extremos de cada rama la pendiente se anula, y ese caso requiere un estudio aparte.
+
+\preguntas
+\preg{¿Se pierde información al pasar de $\omega(k)$ a $g(\omega)$?}{Sí. Deja de saberse a qué $k$ corresponde cada modo. Para la termodinámica no importa, pero dos cristales distintos podrían tener la misma $g$.}
+
+\concepto{vanhove}{Singularidad de van Hove}
+\definicion
+Una \key{singularidad de van Hove} es una frecuencia en la que la densidad de estados deja de ser regular porque la velocidad de grupo se anula. En una dimensión $g$ se hace infinita.
+
+\elementos{Extremos de banda}
+En la cadena diatómica hay tres: el techo de la \acu{rama acústica} y los dos bordes de la \opt{óptica}. Cerca de cualquiera de ellos la rama es una parábola, $\omega\simeq\omega_0\pm\alpha(k-k_0)^2$.
+
+\propiedades{Divergencia integrable}
+De la parábola se deduce $|v_g|\propto|\omega-\omega_0|^{1/2}$, y con~\eqref{eq:g}
+\begin{equation}
+g(\omega)\propto\frac1{\sqrt{|\omega-\omega_0|}}.
+\end{equation}
+El número de modos en un intervalo sigue siendo finito, porque la integral de la inversa de una raíz converge.
+
+\gfig{08_densidad_de_estados_c}{Densidad de estados para tres cocientes de masas. Con masas iguales no hay banda prohibida ni singularidades interiores.}
+
+\conexiones
+Las dos singularidades interiores delimitan la \verc{banda}. Con $g(\omega)$ completa se puede calcular ya el calor específico de la cadena.
+
+\preguntas
+\preg{¿Existen también en tres dimensiones?}{Sí, pero más suaves. En tres dimensiones $g$ permanece finita y lo que diverge es su derivada.}
+
+\concepto{calor}{Calor específico}
+\definicion
+El \key{calor específico} de la cadena es la energía necesaria para aumentar su temperatura una unidad, $C_V=\partial\langle E\rangle/\partial T$ a longitud constante. Es la suma del calor específico de todos los modos.
+
+\elementos{Suma sobre los modos}
+Cada modo aporta la función de Einstein, y hay $Ng(\omega)\,\dd\omega$ modos en cada intervalo:
+\begin{formula}{Calor específico de la cadena}
+\begin{equation}\label{eq:CV}
+C_V=N\int_0^\infty g(\omega)\,c(\omega,T)\,\dd\omega
+\end{equation}
+\end{formula}
+
+\propiedades{Límites de temperatura baja y alta}
+\ejemplo{Temperatura baja}
+Si $\kB T$ es mucho menor que la energía de cualquier modo óptico, solo están activos los modos acústicos de frecuencia pequeña. En esa región $v_g=v_s$ y $g=a/\pi v_s$ es constante. La integral se hace en el ejercicio 1 y da
+\begin{equation}\label{eq:baja}
+\frac{C_V}{N\kB}=\frac\pi3\,\frac{a\,\kB T}{\hbar v_s}.
+\end{equation}
+Del cristal solo interviene la velocidad del sonido.
+
+\gfig{09_calor_especifico_b}{Cociente $C_V/T$. A baja temperatura tiende al valor de~\eqref{eq:baja}, que la curva de Einstein no reproduce.}
+
+\ejemplo{Temperatura alta}
+Al desarrollar~\eqref{eq:ein} para $y\ll1$, $c\simeq\kB(1-y^2/12)$, y al sumar sobre los modos
+\begin{equation}
+\frac{C_V}{N\kB}\simeq2\left[1-\frac{\hbar^2\langle\omega^2\rangle}{12(\kB T)^2}\right],\qquad\langle\omega^2\rangle=\frac K\mu .
+\end{equation}
+El primer término es la \key{ley de Dulong-Petit}, $\kB$ por átomo en una dimensión. El segundo depende de la media de $\omega^2$, que es la mitad de la traza de $\hat D(k)$ y se conoce sin calcular ninguna frecuencia.
+
+\ejemplo{Contribución de cada rama}
+A $\kB T=0.1$ la rama óptica aporta el 0.02\,\% del total y a $\kB T=0.5$, el 34\,\%.
+
+\gfig{09_calor_especifico_c}{Contribución de cada rama al calor específico.}
+
+\conexiones
+Reúne la \verc{einsteinf} y la \verc{densidad}. La integral exacta exige conocer toda la relación de dispersión. Antes de que se pudiera medir, se usaron dos modelos que sustituyen $g(\omega)$ por una función sencilla.
+
+\preguntas
+\preg{¿Por qué en tres dimensiones aparece $T^3$?}{Porque el número de modos con frecuencia menor que $\omega$ es proporcional al volumen de una esfera de radio $\omega/v_s$, luego $g\propto\omega^2$. En $d$ dimensiones, $C_V\propto T^d$.}
+
+\concepto{einstein}{Modelo de Einstein}
+\definicion
+El \key{modelo de Einstein} supone que todos los modos tienen la misma frecuencia. Fue la primera explicación de que el calor específico disminuya al enfriar un sólido.
+
+\elementos{Frecuencia de Einstein}
+La densidad de estados es $g=2\,\delta(\omega-\omega_E)$, y $C_V=2N\,c(\omega_E,T)$. Elegimos $\omega_E^2=\langle\omega^2\rangle$, con lo que la primera corrección a temperatura alta es la exacta. Para la cadena de referencia, $\omega_E=1.225$.
+
+\propiedades{Caída exponencial}
+A temperatura baja el modelo predice $C_V\propto\ee^{-\hbar\omega_E/\kB T}$, porque no tiene ningún modo de frecuencia menor que $\omega_E$. A $\kB T=0.01$ da $2\times10^{-49}$ cuando el valor exacto es $0.0257$.
+
+\conexiones
+Es buena aproximación para la \verc{optica}, cuyas frecuencias varían poco, y mala para la acústica. El modelo siguiente hace lo contrario: parte de la rama acústica.
+
+\preguntas
+\preg{¿No bastaría con elegir otra $\omega_E$?}{No. Cualquier valor mayor que cero da una caída exponencial. El fallo está en suponer una sola frecuencia, no en cuál se toma.}
+
+\concepto{debye}{Modelo de Debye}
+\definicion
+El \key{modelo de Debye} supone que la relación lineal del sonido, $\omega=v_s|k|$, vale para todos los modos, hasta una frecuencia máxima que se fija contando modos.
+
+\elementos{Frecuencia y temperatura de Debye}
+Con pendiente constante, la densidad de estados es constante, $g=a/\pi v_s$. Para que haya dos modos por celda debe cortarse en $\omega_D=2\pi v_s/a$. Se define la \key{temperatura de Debye} $\Theta_D=\hbar\omega_D/\kB$. Para la cadena de referencia, $\omega_D=2.565$.
+
+\propiedades{Función de Debye y validez}
+\begin{formula}{Modelo de Debye en una dimensión}
+\begin{equation}
+\frac{C_V}{N\kB}=2\,\mathcal D_1\!\left(\frac{\Theta_D}T\right),\quad\mathcal D_1(x)=\frac1x\int_0^x\frac{(y/2)^2}{\sinh^2(y/2)}\,\dd y
+\end{equation}
+\end{formula}
+Es exacto a temperatura baja, donde solo cuentan los modos de sonido. En la zona intermedia da un valor hasta un 11\,\% menor que el exacto. La cadena real acumula modos en el techo de la rama acústica, $\omega=1$, y no tiene ninguno por encima de $1.73$, mientras que Debye reparte los suyos hasta $2.57$. Los que coloca demasiado arriba se activan a temperaturas mayores que los verdaderos.
+
+\conexiones
+Extiende el \verc{continuo} hasta el borde de la zona, donde ya no es válido. Como cada modelo acierta donde el otro falla, resulta natural combinarlos.
+
+\preguntas
+\preg{¿Por qué la frecuencia de Debye es mayor que la máxima real?}{Porque la rama verdadera se curva por debajo de la recta. Para alojar el mismo número de modos con pendiente $v_s$, la recta tiene que llegar más arriba.}
+
+\concepto{combinado}{Modelo combinado}
+\definicion
+El \key{modelo combinado} trata cada rama según su forma: Debye para la acústica y Einstein para la óptica.
+
+\elementos{Un modo por celda en cada rama}
+La rama acústica tiene un modo por celda, luego su corte es $\pi v_s/a=1.283$, la mitad que antes. La óptica se sustituye por su frecuencia media, $1.597$.
+
+\propiedades{Comparación con el resultado exacto}
+\gfig{09_calor_especifico_a}{Calor específico exacto y de los tres modelos para $m_2/m_1=2$.}
+
+\fig{\small\setlength\tabcolsep{1.6mm}\begin{tabular}{lllll}\toprule
+$\kB T$ & exacto & Debye & Einstein & comb.\\\midrule
+0.01 & 0.0257 & 0.0257 & $2\times10^{-49}$ & 0.0257\\
+0.1 & 0.2629 & 0.2565 & 0.0014 & 0.2565\\
+0.3 & 0.8553 & 0.7654 & 0.5816 & 0.8141\\
+0.5 & 1.3286 & 1.1931 & 1.2411 & 1.3023\\
+1.0 & 1.7764 & 1.6952 & 1.7677 & 1.7684\\
+2.0 & 1.9393 & 1.9129 & 1.9387 & 1.9372\\\bottomrule\end{tabular}}{$C_V/N\kB$ por celda para $m_2/m_1=2$.}
+
+El error máximo baja del 11\,\% al 6\,\%. Lo que queda procede de tratar como lineal una rama acústica que se curva.
+
+\gfig{09_calor_especifico_d}{Error relativo de cada modelo para $m_2/m_1=2$.}
+
+\ejemplo{Contraste de masas}
+El error de Debye no crece de forma uniforme. Entre $m_2/m_1=1$ y $5$ disminuye del 14 al 9\,\%, porque dos desviaciones de signo contrario se compensan: las singularidades de van Hove colocan modos por debajo de los de Debye, y la rama óptica los coloca por encima. Con masas muy distintas domina la segunda, y llega al 37\,\% para $m_2/m_1=20$. El del modelo combinado no pasa del 13\,\% en ese caso.
+
+\gfig{09b_termodinamica_c}{Error máximo de los modelos en función del cociente de masas.}
+
+\begin{cuidado}
+Que un modelo reproduzca $C_V$ no demuestra que su $g(\omega)$ sea correcta. El calor específico es una integral de $g$ con una función ancha, y las estructuras finas, como la banda prohibida, se pierden. Para verlas hay que medir $\omega(k)$.
+\end{cuidado}
+
+\conexiones
+Une \verc{einstein} y \verc{debye}. Una forma habitual de expresar el error del segundo es una temperatura de Debye que varía con $T$.
+
+\preguntas
+\preg{¿Se ha ajustado algún parámetro?}{No. Las tres frecuencias se calculan a partir de $m_1$, $m_2$ y $K$. Si se ajustaran a la curva exacta el error sería menor, pero los parámetros perderían su significado.}
+
+\concepto{theta}{Temperatura de Debye efectiva}
+\definicion
+La \key{temperatura de Debye efectiva} $\Theta_D(T)$ es la que haría exacto el modelo de Debye a cada temperatura $T$. Resume en una sola curva cuánto se aparta un material del modelo.
+
+\elementos{Los dos extremos}
+A temperatura baja, $\kB\Theta_D(0)=2\pi\hbar v_s/a$. A temperatura alta, como la media de $\omega^2$ en el modelo es $\omega_D^2/3$, $\kB\Theta_D(\infty)=\hbar\sqrt{3\langle\omega^2\rangle}$.
+
+\propiedades{Variación con la temperatura}
+Si Debye fuera correcto saldría una constante. El cociente $\Theta_D(\infty)/\Theta_D(0)$ vale $0.83$ para $m_2/m_1=2$ y $1.83$ para $m_2/m_1=20$. El paso de un valor menor que uno a otro mayor es el cambio de signo del error del \verc{debye}.
+
+\gfig{09b_termodinamica_b}{Temperatura de Debye que reproduce el calor específico exacto, para cuatro cocientes de masas.}
+
+\conexiones
+Cierra la comparación de los modelos con el resultado exacto \ver{calor}. Todo lo anterior se ha deducido de los modos normales. El tema siguiente comprueba estos resultados con cálculos que no los utilizan.
+
+\preguntas
+\preg{¿Qué valor aparece en las tablas de materiales?}{El que se obtiene ajustando los datos a una temperatura o en un intervalo concreto. Por eso distintas fuentes dan valores distintos para un mismo sólido.}
+
+\begin{cadena}[Síntesis del tema]
+Cada modo es un oscilador cuántico \flecha $\langle n\rangle$ fonones \flecha función de Einstein \flecha densidad de estados $\propto1/|v_g|$ \flecha integral \flecha $C_V\propto T$ a baja temperatura y $2N\kB$ a alta \flecha comparación con los modelos.
+\end{cadena}
+
+\anexo
+\ejer{1. Límite de baja temperatura.} Con $g=a/\pi v_s$ constante y el cambio $y=\hbar\omega/\kB T$ en~\eqref{eq:CV}, el límite superior se puede llevar a infinito porque el integrando decae como $\ee^{-y}$:
+\[\frac{C_V}{N\kB}=\frac a{\pi v_s}\,\frac{\kB T}\hbar\int_0^\infty\frac{y^2\,\ee^y}{(\ee^y-1)^2}\,\dd y .\]
+Integramos por partes, $\int_0^\infty2y\,(\ee^y-1)^{-1}\dd y$, y desarrollamos $1/(\ee^y-1)=\sum_{n\ge1}\ee^{-ny}$. Cada término da $2/n^2$, y la suma es $2\cdot\pi^2/6=\pi^2/3$. El resultado es~\eqref{eq:baja}.
+
+\ejer{2. Energía, energía libre y entropía.} Las demás magnitudes se obtienen sumando sobre los modos la función de un oscilador. Con $F=-\kB T\ln Z$ y $S=-\partial F/\partial T$,
+\[u=\frac{\hbar\omega}2\coth\frac y2,\quad f=\kB T\ln\!\Big(2\sinh\frac y2\Big),\quad s=\frac{u-f}T.\]
+A $T=0$ cada modo conserva $\hbar\omega/2$. La energía de punto cero de la cadena de referencia es $1.091\,\hbar\sqrt{K/m_1}$ por celda, el valor común de $U$ y $F$ en el origen.
+
+\gfig{09b_termodinamica_a}{Energía, energía libre y producto $TS$ por celda para $m_2/m_1=2$.}
+
+\ejer{3. Orden de largo alcance.} En una cadena infinita a $T>0$, y en el límite clásico, las elongaciones de los muelles son variables gaussianas independientes, cada una con varianza $\kB T/K$ por equipartición. La separación entre dos átomos de la misma clase distantes $r$ celdas es la suma de $2r$ elongaciones, y
+\begin{equation}\label{eq:orden}
+\big\langle(u_{1,n+r}-u_{1,n})^2\big\rangle=\frac{2r\,\kB T}K
+\end{equation}
+crece sin límite con $r$. Los átomos no conservan una posición fija respecto a otros muy lejanos. Esto no impide que haya fonones, porque la dispersión depende de las distancias entre vecinos. En tres dimensiones la suma equivalente converge y el cristal sí es estable.
+
+\ejer{4. Temperatura de activación de la rama óptica.} Con las masas del NaCl y $K=15$ N/m \ver{optica}, $\hbar\omega_+(0)/\kB=275$ K. A 27 K, $y=10.2$ y la función de Einstein vale $\kB y^2\ee^{-y}\simeq0.004\,\kB$: el modo está congelado. A 275 K, $y=1$ y aporta $0.92\,\kB$.
+\end{multicols}

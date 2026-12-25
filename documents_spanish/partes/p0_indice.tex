@@ -1,0 +1,79 @@
+\noindent{\sffamily\bfseries\fontsize{14}{17}\selectfont\color{tinta}Jesús García Izquierdo - https://github.com/jesus-garcia-izquierdo/diatomic-chain}\par\vspace{1.5mm}
+\noindent{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{tinta}Vibraciones de la cadena diatómica}\par\vspace{1mm}\noindent\textcolor{grisc}{\rule{\linewidth}{.8pt}}\par\vspace{1mm}
+\noindent\begin{minipage}[t][163mm][t]{.50\linewidth}\vspace{0pt}
+\begin{multicols}{2}\indicegeneral\end{multicols}
+\end{minipage}\hfill\begin{minipage}[t][163mm][t]{.475\linewidth}\vspace{0pt}
+{\sffamily\bfseries\large Qué estudia cada tema}\par\vspace{2mm}
+{\hyphenpenalty=10000\sffamily\footnotesize
+\begin{tikzpicture}[x=1cm,y=1cm,tt/.style={draw=#1,fill=#1!7,rounded corners=1mm,line width=.9pt,align=center,inner sep=1.8mm}]
+\node[tt=t1,text width=4.9cm] (a) at (2.7,0) {\textbf{\textcolor{t1}{1 Modos normales}}\\[1pt]\mbox{$\Kk\vec A_\alpha=\omega_\alpha^2\Mm\vec A_\alpha$}\\un sistema acoplado equivale a \modo{osciladores independientes}};
+\node[tt=t2,text width=4.9cm] (b) at (10.2,0) {\textbf{\textcolor{t2}{2 Simetría y Fourier}}\\[1pt]\mbox{$A_j=\ee^{\ii kj\ell_0}$}\\los modos de un medio periódico son \simet{ondas planas}};
+\node[tt=t3,text width=9.6cm] (c) at (6.45,-3.35) {\textbf{\textcolor{t3}{3 La cadena diatómica}}\\[2pt]
+\mbox{$\displaystyle\omega_\pm^2(k)=\frac K\mu\pm K\sqrt{\frac1{\mu^2}-\frac{4}{m_1m_2}\sin^2\frac{ka}{2}}$}\\[2pt] ramas \acu{acústica} y \opt{óptica}, y una banda de frecuencias prohibidas\\[2.5mm]\limpio
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x in {0,1.2,...,6.1}{\muelle{\x}{\x+.95}{0}}
+\foreach \x in {1.08,3.48,5.88}{\ligera{\x}{0}}\foreach \x in {2.28,4.68}{\pesada{\x}{0}}
+\end{tikzpicture}};
+\node[tt=t4,text width=4.9cm] (d) at (2.7,-7) {\textbf{\textcolor{t4}{4 Fonones y calor específico}}\\[1pt]\mbox{$C_V=N\!\int\! g(\omega)\,c(\omega,T)\,\dd\omega$}\\cuántos modos hay y cuántos están \ter{activos}};
+\node[tt=t5,text width=4.9cm] (e) at (10.2,-7) {\textbf{\textcolor{t5}{5 Simulaciones}}\\[1pt]\mbox{$m_i\ddot q_i=F_i$}\\las mismas magnitudes obtenidas sin usar los modos};
+\begin{scope}[every node/.style={font=\sffamily\scriptsize,align=center,fill=white,inner sep=1pt}]
+\draw[fl] (a)--node{simetría} (b);
+\draw[fl] (a.south)--node{diagonalizar} (a.south|-c.north);
+\draw[fl] (b.south)--node{un bloque\\por cada $k$} (b.south|-c.north);
+\draw[fl] (d.north|-c.south)--node{pendiente de $\omega(k)$} (d.north);
+\draw[fl] (e.north|-c.south)--node{paquetes, fuerzas,\\movimiento térmico} (e.north);
+\draw[fl] (e)--node{comprueba} (d);
+\end{scope}
+\end{tikzpicture}}\par\vspace{3mm}
+{\sffamily\bfseries\large Código de colores}\par\vspace{1mm}
+{\sffamily\small\renewcommand\arraystretch{1.2}\begin{tabular}{@{}l@{\hspace{3mm}}l@{\hspace{7mm}}l@{\hspace{3mm}}l@{}}
+\tikz\fill[cmod](0,0)rectangle(.5,.25);&\modo{Modo normal}, autovector&\tikz\fill[cacu](0,0)rectangle(.5,.25);&\acu{Rama acústica}, masa pesada\\
+\tikz\fill[csim](0,0)rectangle(.5,.25);&\simet{Simetría}, número de onda, Fourier&\tikz\fill[copt](0,0)rectangle(.5,.25);&\opt{Rama óptica}, masa ligera\\
+\tikz\fill[cter](0,0)rectangle(.5,.25);&\ter{Temperatura}, fonones&&\\
+\end{tabular}}\par\vspace{2.5mm}
+{\sffamily\bfseries\large Recorrido de cada concepto}\par\vspace{1mm}
+{\sffamily\fontsize{7.3}{9}\selectfont\setlength\tabcolsep{0pt}\begin{tabular}{@{}*{4}{l@{\hspace{1.3mm}$\rightarrow$\hspace{1.3mm}}}l@{}}
+\etiq{Concepto}&\etiq{Elementos}&\etiq{Propiedades}&\etiq{Conexiones}&\etiq{Preguntas}\\[1pt]
+qué es&de qué se compone&qué se deduce&con qué enlaza&dudas y respuesta\\
+\end{tabular}}
+\end{minipage}
+% ---------------- introduccion ----------------
+\clearpage\gdef\nomparte{Introducción}\colorlet{pc}{tinta}
+\newcommand\intro[1]{\par\addvspace{9pt plus 2pt}{\noindent\sffamily\bfseries\large\color{tinta}#1\par}\nobreak\vspace{2.5pt}{\color{gris!60}\hrule height .6pt}\nobreak\vspace{4pt}\nobreak\noindent\ignorespaces}
+\begin{multicols}{3}
+\intro{Vibraciones de un cristal}
+Un cristal contiene del orden de $10^{23}$ átomos por centímetro cúbico, y cada uno está unido a sus vecinos. Si movemos un átomo, la fuerza que ejerce sobre los de al lado los pone en movimiento, y estos actúan a su vez sobre los siguientes. Las ecuaciones de Newton de todos los átomos están acopladas y no se pueden resolver una a una. El problema que planteamos es describir ese movimiento colectivo y, a partir de él, predecir magnitudes que se miden en un laboratorio: la velocidad del sonido, las frecuencias que el material absorbe, el calor específico.
+
+La solución llega en dos pasos. El primero es general y sirve para cualquier sistema que oscile cerca de un equilibrio estable: existe un cambio de coordenadas que convierte las $N$ ecuaciones acopladas en $N$ osciladores independientes, los \modo{modos normales} \ver{modo}. El segundo es propio de los cristales. Un cristal es igual a sí mismo cuando se traslada una celda, y esa \simet{simetría} obliga a que los modos sean ondas planas \ver{onda}. Cada modo queda identificado por un número de onda $k$, que indica cómo varía la fase de la oscilación de una celda a la siguiente, y solo falta saber con qué frecuencia oscila.
+
+\intro{Importancia de la relación de dispersión}
+La función que asigna a cada número de onda su frecuencia, $\omega(k)$, se llama \textbf{relación de dispersión} \ver{dispersion}. Une las dos periodicidades de una onda. Si fijamos el tiempo y recorremos el espacio, vemos una oscilación de longitud de onda $\lambda=2\pi/k$. Si fijamos un punto y dejamos pasar el tiempo, vemos una oscilación de periodo $2\pi/\omega$. En un medio dado las dos no se pueden elegir por separado: las ecuaciones de movimiento fijan qué $\omega$ corresponde a cada $k$.
+
+Esta función contiene casi toda la física de las vibraciones armónicas, y cada una de sus propiedades geométricas corresponde a una magnitud observable.
+
+Su \textbf{pendiente} es la velocidad con la que viaja la energía, $v_g=\dd\omega/\dd k$. En el origen coincide con la velocidad del sonido. Donde la curva es horizontal, la energía no se propaga \ver{paquete}.
+
+Sus \textbf{valores} son las únicas frecuencias a las que el cristal puede vibrar de forma sostenida. Si se fuerza un extremo con una frecuencia que la curva no alcanza, la vibración se atenúa en unas pocas celdas \ver{evanescente}.
+
+Su \textbf{inversa} cuenta los estados. Si en un intervalo $\dd\omega$ la curva es casi plana, muchos valores de $k$ caen en él y hay muchos modos con casi la misma frecuencia. Esa cuenta es la densidad de estados \ver{densidad}, y con ella se obtienen todas las magnitudes termodinámicas.
+
+Sus \textbf{parámetros}, por último, son las masas y las constantes elásticas. Al medir $\omega(k)$, por ejemplo con dispersión inelástica de neutrones, se deducen las fuerzas entre átomos, que no se pueden observar de forma directa.
+
+\intro{Alcance del método}
+El esquema es común a cualquier onda en un medio homogéneo o periódico. El problema de los electrones en un cristal, por ejemplo, consiste también en hallar una relación $E(k)=\hbar\omega(k)$, y de su forma se deduce si el material conduce. La tabla recoge varios casos.
+
+\fig{\small\begin{tabular}{ll}\toprule
+Medio & $\omega(k)$\\\midrule
+Cuerda continua & $v|k|$, con $v=\sqrt{T/\mu_0}$\\
+Luz en el vacío & $c|k|$\\
+Partícula cuántica libre & $\hbar k^2/2m$\\
+Cadena monoatómica & $2\sqrt{K/m}\;|\sin(k\ell_0/2)|$\\
+Cadena diatómica & dos ramas, $\omega_-(k)$ y $\omega_+(k)$\\\bottomrule
+\end{tabular}}{Relaciones de dispersión de varios medios.}
+
+\intro{Elección de la cadena diatómica}
+Una cadena de átomos iguales tiene una sola rama: describe el sonido, pero nada más. La mayoría de los cristales tienen varios átomos distintos en cada celda, y eso añade fenómenos que la cadena monoatómica no presenta. La cadena con dos masas $m_1$ y $m_2$ alternadas es el caso más sencillo en el que aparecen todos ellos: una \acu{rama acústica}, en la que los dos átomos de la celda se mueven juntos; una \opt{rama óptica}, en la que se mueven en oposición; una banda prohibida entre ambas; y un \ter{calor específico} que ni el modelo de Debye ni el de Einstein reproducen por sí solos. Además se resuelve de forma exacta, de modo que cada simulación se puede comparar con una fórmula.
+
+\intro{Unidades}
+Las fórmulas están escritas en el Sistema Internacional. En los cálculos numéricos conviene que las magnitudes sean de orden uno, así que se mide la masa en unidades de $m_1$, la longitud en unidades de $a$ y la frecuencia en unidades de $\sqrt{K/m_1}$, y se toma $\hbar=\kB=1$. Con ello, frecuencias, energías y temperaturas comparten unidad: $\kB T=0.5$ quiere decir $\kB T=0.5\,\hbar\sqrt{K/m_1}$. La cadena de referencia de todo el trabajo es $m_1=1$, $m_2=2$, $K=1$, $a=1$, y en los ejercicios del tema 3 se traducen sus resultados a un cristal real.
+\end{multicols}
